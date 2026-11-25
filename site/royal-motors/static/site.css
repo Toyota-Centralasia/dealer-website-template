@@ -2308,3 +2308,5 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 
 /* Text pages: the long words of their headings break on phones. */
 .article-head h1, .article .heading h2 { overflow-wrap: anywhere; }
+
+/* preview check */

@@ -1,9 +1,11 @@
 import { git, run, siteRoot, siteDir, sites, defaultBranch, conflicts } from './lib.mjs';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 
-const message = process.argv.slice(2).join(' ').trim();
-if (!message) { console.log('ERROR usage: send.mjs "<one line: what changed>"'); process.exit(1); }
+const words = process.argv.slice(2), now = words[0] === '--now';
+const message = words.slice(now ? 1 : 0).join(' ').trim();
+if (!message) { console.log('ERROR usage: send.mjs [--now] "<one line: what changed>"'); process.exit(1); }
 
 const root = siteRoot();
 process.chdir(root);
@@ -74,14 +76,32 @@ if (!url) {
 }
 
 // shortcut: no preview link for a fork's pull request, as Cloudflare's Git connection builds this repo's branches; add one if it builds forks.
-if (!canPush) { console.log(`SENT ${url}`); process.exit(0); }
-
 console.log(`SENT ${url}`);
+if (!canPush || now) process.exit(0);
+
 // Only the sites this branch changes: Cloudflare may build others too, when a push brings in what was published meanwhile.
 const changed = sites().filter((s) => git('diff', '--name-only', `origin/${main}...HEAD`, '--', `site/${s}`).out);
 // Cloudflare's preview alias rule, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
-for (const s of changed) {
+const waiting = new Map(changed.map((s) => {
   const worker = readFileSync(join(siteDir(s), 'wrangler.jsonc'), 'utf8').match(/"name":\s*"([^"]+)"/)[1];
   const alias = branch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 62 - worker.length).replace(/-+$/, '');
-  console.log(`PREVIEW ${s} https://${alias}-${worker}.oasis-9c6.workers.dev`);
+  return [s, { build: `Workers Builds: ${worker}`, link: `https://${alias}-${worker}.oasis-9c6.workers.dev` }];
+}));
+
+// A link is given once Cloudflare has built this commit and the website opens there.
+const sha = git('rev-parse', 'HEAD').out, start = Date.now();
+const opens = (link) => fetch(link, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
+while (waiting.size) {
+  const read = run('gh', ['api', `repos/${repo}/commits/${sha}/check-runs?per_page=100`, '--jq', '.check_runs | map({ name, conclusion })']);
+  const builds = read.ok ? JSON.parse(read.out) : [];
+  const waited = Date.now() - start;
+  for (const [s, { build, link }] of waiting) {
+    const found = builds.find((b) => b.name === build);
+    let line = '';
+    if (found?.conclusion && found.conclusion !== 'success') line = `PREVIEW FAILED ${s}`;
+    else if (found?.conclusion && await opens(link)) line = `PREVIEW ${s} ${link}`;
+    else if (waited > (found ? 300_000 : 90_000)) line = `PREVIEW NONE ${s}`;
+    if (line) { console.log(line); waiting.delete(s); }
+  }
+  if (waiting.size) await sleep(5000);
 }
