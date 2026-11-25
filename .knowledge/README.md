@@ -1,0 +1,45 @@
+# .knowledge: Toyota dealer websites
+
+What people and agents need to know about these sites beyond the code: status, decisions, open questions, and
+every way this folder differs from `.nib`. Everyone who can open the repo reads it, so: plain words, no keys or
+passwords, no money amounts, no personal data.
+
+## Index
+
+| Item | What | State |
+|---|---|---|
+| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-25 |
+| [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-25 |
+| [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | waiting · 2026-11-25, no dealer is connected yet |
+
+States: `active`, `waiting`, `done`, `proposed`, `reference`, `superseded`. Add or update a row in the same
+change as the work.
+
+## Differences from .nib
+
+The same as the TCA websites' (`Toyota-Centralasia/TCA-Website`, which these sites were cloned from), and these sites' own:
+
+- 2026-11-25: many sites in one repo, each a complete Hugo site in `site/<site>/`. Unlike the TCA websites they share one design: the design
+  files are the same in every site, copied by `scripts/mirror.mjs`, and the check compares the sites ("One design, every dealer" in `AGENTS.md`).
+- 2026-11-25: people with write access publish by merging or by pushing straight to `main`, whichever they choose, without a review.
+- 2026-11-25: optimized media is kept in the repo, in each site's `static/media/`, because there is no storage yet.
+- 2026-11-25: every site is kept out of search engines (`noindex` under `[params]` in its `hugo.toml`, which also empties its sitemaps) until
+  its launch.
+- 2026-11-25: no `CLAUDE.md`. Claude Code reads `AGENTS.md`, which imports the rules.
+- 2026-11-25: the send prints `SENT <pull request>` and then one `PREVIEW <site> <link>` line per changed site, not one link.
+- 2026-11-25: each site has its own `wrangler.jsonc`, with the one build command (Hugo), and its own `package.json` and lock file, because
+  Cloudflare reads them from the Worker's root directory, `site/<site>/`.
+- 2026-11-25: `url: models.html` in the front matter of `models/_index`, so that its address has no last slash, like every other page's.
+- 2026-11-25: Hugo does more than join pages for live data. VOLTS and Identity are read when the site is built
+  (`resources.GetRemote` in `layouts/_partials/data/`), a content adapter (`_content.gotmpl`) makes one page per
+  model, and `layouts/_partials/pages/` draws it. This keeps that data in its system (rule
+  10) and the pages built ahead like everything else; the alternative, drawing them in the browser, would hide them
+  from search engines. `data/` holds their labels and the calculator's rates. Shortcodes put live data into a page, and nothing else.
+- 2026-11-25: every address carries its language and the sites use a folder (`models/`), so
+  pages link from the root (`/ru/service`); the check asks for root links.
+- 2026-11-25: `i18n/` in each site, besides the page files per language, holds the frame's texts, so the navigation,
+  footer and dialogs stay one file each.
+- 2026-11-25: `static/index.html` redirects the bare address in the local preview; on Cloudflare `_redirects` does.
+- 2026-11-25: files from other websites, loaded only by `site.js`: the ADP web components (the Tickets forms) from
+  jsDelivr, and CARTO map tiles. The CARTO key is a public key that the browser sends anyway.
+- 2026-11-25: images taken over from the TCA websites were already optimized AVIF and were copied as they were, not through the media command.

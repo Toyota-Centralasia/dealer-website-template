@@ -1,0 +1,25 @@
+{
+  "panelTitle": "Toyota Royal Motors",
+  "flag": "/media/site/uz-flag.avif",
+  "flagAlt": "Флаг Узбекистана",
+  "fallbackImage": "/media/about/hero.avif",
+  "branchImageAlt": "Дилерский центр {branch} — фасад автосалона",
+  "fallbackCardDescription": "Официальный дилер Toyota — продажа автомобилей, сервисное обслуживание и оригинальные запчасти.",
+  "zoom": 13,
+  "mapLabel": "Карта",
+  "tabsLabel": "Дилерские центры",
+  "emptyValue": "---",
+  "detailLabels": {
+    "address": "Адрес:",
+    "phone": "Телефон:",
+    "email": "Email:",
+    "workingHours": "Время работы:"
+  },
+  "directionsText": "Построить маршрут",
+  "cta": {
+    "text": "Связаться с дилером",
+    "modalTitle": "Связаться с дилером",
+    "modalButtonText": "Отправить заявку"
+  },
+  "cartoKey": "cb1_31lf_1_826a3542417d4a2bd8a95890"
+}

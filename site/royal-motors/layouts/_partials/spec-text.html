@@ -1,0 +1,42 @@
+{{- /* A spec row as the page shows it: (dict "row" <row from model.json> "specs" <data/trim-specs.html>).
+The row's template fills {value} and {otherKey}; a [bracketed] part drops out when a value in it is missing; codes are
+named from the row's values, where # stands for a number ("V#" names "V6"). */ -}}
+{{- $row := .row -}}
+{{- $specs := .specs | default dict -}}
+{{- $out := "" -}}
+{{- $own := index $specs $row.key | default "" -}}
+{{- if $own -}}
+  {{- $number := `^\d+(\.\d+)?(–\d+(\.\d+)?)?$` -}}
+  {{- $name := partial "spec-name.html" (dict "value" $own "values" ($row.values | default dict)) -}}
+  {{- if and (not (findRE $number $own)) (eq $name $own) -}}
+    {{- $out = $own -}}
+  {{- else -}}
+    {{- $show := dict -}}
+    {{- range findRE `\{\w+\}` ($row.template | default "{value}") -}}
+      {{- $key := strings.Trim . "{}" -}}
+      {{- $real := cond (eq $key "value") $row.key $key -}}
+      {{- $val := index $specs $real | default "" -}}
+      {{- if not $val -}}{{- $val = "\x00" -}}
+      {{- else if findRE $number $val -}}
+        {{- $parts := slice -}}
+        {{- range split $val "–" }}{{ $digits := len (index (split (printf "%s." .) ".") 1) }}{{ $parts = $parts | append (lang.FormatNumber $digits (float .)) }}{{ end -}}
+        {{- $val = delimit $parts "–" -}}
+      {{- else if and (eq $real $row.key) $row.values -}}
+        {{- $val = partial "spec-name.html" (dict "value" $val "values" $row.values) -}}
+      {{- end -}}
+      {{- $show = merge $show (dict . $val) -}}
+    {{- end -}}
+    {{- $text := $row.template | default "{value}" -}}
+    {{- range findRE `\[[^\]]*\]` $text -}}
+      {{- $part := . -}}
+      {{- $filled := $part -}}
+      {{- range $k, $v := $show }}{{ $filled = replace $filled $k $v }}{{ end -}}
+      {{- $text = replace $text $part (cond (in $filled "\x00") "" (strings.Trim $part "[]")) -}}
+    {{- end -}}
+    {{- range $k, $v := $show }}{{ $text = replace $text $k $v }}{{ end -}}
+    {{- $text = replace $text "\x00" "" -}}
+    {{- $text = replaceRE `^[\s,/]+` "" $text -}}
+    {{- $out = replaceRE `(\d) (\S)` "$1 $2" $text -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

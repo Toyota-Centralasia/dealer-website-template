@@ -1,0 +1,77 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/general-inquiry?production=true",
+    "extraPayload": {
+      "generalTicketType": "GeneralInquiry",
+      "message": "Quick Contact Us"
+    },
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "uz": {
+        "Form submitted successfully.": "Sörovingiz muvaffaqiyatli yuborildi."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "phone": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "name": "name",
+      "localization": {
+        "en": {
+          "label": "Full name",
+          "placeholder": "Full name",
+          "require": "Full name is required",
+          "format": "Proper full name is required"
+        },
+        "ru": {
+          "label": "ФИО",
+          "placeholder": "ФИО",
+          "require": "Ф.И.О имя обязательно",
+          "format": "Введите корректное имя."
+        },
+        "uz": {
+          "label": "F.I.Ş.",
+          "placeholder": "F.I.Ş.",
+          "require": "Töliq ism majburiy",
+          "format": "Töğri ism kiriting."
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "countryCode": "UZ",
+      "localization": {
+        "en": {
+          "label": "Phone number",
+          "placeholder": "Phone number",
+          "require": "Phone number is required",
+          "format": "Phone number format is invalid"
+        },
+        "ru": {
+          "label": "Номер телефона",
+          "placeholder": "Номер телефона",
+          "require": "Номер телефона обязателен.",
+          "format": "Неверный формат номера телефона"
+        },
+        "uz": {
+          "label": "Telefon raqami",
+          "placeholder": "Telefon raqami",
+          "require": "Telefon raqami majburiy.",
+          "format": "Telefon raqami formati notöğri"
+        }
+      }
+    }
+  ]
+}

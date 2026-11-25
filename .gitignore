@@ -1,0 +1,17 @@
+.nib/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Claude Code settings and worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# Local Cloudflare tool state
+.wrangler/
+node_modules/
+
+# Built by Hugo: by the host when it publishes, on this computer only for the preview and the check
+site/*/public/
+site/*/.hugo_build.lock

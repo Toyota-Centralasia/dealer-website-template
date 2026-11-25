@@ -1,0 +1,36 @@
+{{- /* The navigation component. Its links are the "main" menu in hugo.toml, named by nav_<identifier> in i18n/<language>.toml; a link shows once its page exists. An entry with params.live = "models" gets its submenu from VOLTS, with a link to its own page in it. The bar (nav-bar.html) is drawn twice: over the page's banner, and as the white header that slides in while scrolling up. */ -}}
+{{- $page := . -}}
+{{- $here := partial "href.html" $page -}}
+{{- $items := slice -}}
+{{- $letters := 0 -}}
+{{- range site.Menus.main -}}
+  {{- $children := slice -}}
+  {{- $layout := "list" -}}
+  {{- if eq .Params.live "models" -}}
+    {{- $layout = "models" -}}
+    {{- range partialCached "data/models.html" . -}}
+      {{- $children = $children | append (dict "text" .name "href" .href "image" .icon "category" .category) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- range .Children }}{{ $c := . }}{{ with .Page }}{{ $children = $children | append (dict "text" (T (print "nav_" $c.Identifier)) "href" (partial "href.html" .)) }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- $href := "" -}}
+  {{- with .Page }}{{ $href = partial "href.html" . }}{{ end -}}
+  {{- if or $children $href -}}
+    {{- $active := false -}}
+    {{- range $children }}{{ if eq .href $here }}{{ $active = true }}{{ end }}{{ end -}}
+    {{- if eq $href $here }}{{ $active = true }}{{ end -}}
+    {{- $text := T (print "nav_" .Identifier) -}}
+    {{- $letters = add $letters (strings.RuneCount $text) -}}
+    {{- $items = $items | append (dict "text" $text "href" $href "children" $children "layout" $layout "active" $active "id" .Identifier) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* A long row of links (Uzbek) is set smaller so it fits. */ -}}
+{{- $bar := dict "page" $page "items" $items "here" $here "long" (gt $letters 100) -}}
+<a class="skip-link" href="#main">{{ T "skip" }}</a>
+<header class="nav{{ if $page.Params.darkNav }} nav--dark{{ end }}" id="navigation">
+  {{ partial "nav-bar.html" (merge $bar (dict "suffix" "")) }}
+</header>
+<div class="nav-sticky nav--dark" data-sticky inert>
+  {{ partial "nav-bar.html" (merge $bar (dict "suffix" "-sticky")) }}
+</div>

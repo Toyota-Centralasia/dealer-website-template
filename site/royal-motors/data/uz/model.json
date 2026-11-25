@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "title": "{model}",
+    "description": "Özbekistondagi Toyota {model}: komplektatsiyalar, narxlar, texnik tavsiflar, mavjud ranglar va test-drayvga yoziliş."
+  },
+  "price": {
+    "template": "{price} SÖM",
+    "thousandsSeparator": "."
+  },
+  "emptyValue": "---",
+  "hero": {
+    "ctaText": "Narxni biliş"
+  },
+  "specs": {
+    "id": "specs",
+    "title": "Asosiy <span class=\"red\">tavsiflar</span>",
+    "nameLabel": "Model nomi",
+    "hybridBadge": "/media/site/hev.avif",
+    "trimsLabel": "Mavjud komplektatsiyalar",
+    "testDriveCta": {
+      "action": "test-drive",
+      "text": "Test-drayvga yoziliş",
+      "modalTitle": "Test-drayv",
+      "modalButtonText": "Ariza yuboriş"
+    },
+    "contactCta": {
+      "action": "contact-us",
+      "text": "Biz bilan boğlaniş",
+      "modalTitle": "Biz bilan boğlaniş",
+      "modalButtonText": "Yuboriş"
+    },
+    "colorsLabel": "Ranglar",
+    "otherColor": "Suratda boşqa rang",
+    "engineLabel": "Dvigatel va transmissiya",
+    "engine": [
+      {
+        "key": "engine",
+        "icon": "/media/site/spec-icons/engine.avif",
+        "label": "Dvigatel",
+        "template": "{value}",
+        "values": {
+          "i#": "Qatorli # silindrli",
+          "V#": "V şaklidagi # silindrli"
+        }
+      },
+      {
+        "key": "power",
+        "icon": "/media/site/spec-icons/power.avif",
+        "label": "Quvvat",
+        "template": "{value} ot kuçi[ / {motorPower} kVt]"
+      },
+      {
+        "key": "torque",
+        "icon": "/media/site/spec-icons/torque.avif",
+        "label": "Burovçi moment",
+        "template": "{value}[/{motorTorque}] N·m[ / {torqueRpm} ayl/min]"
+      },
+      {
+        "key": "drive",
+        "icon": "/media/site/spec-icons/drive.avif",
+        "label": "Yuritma",
+        "template": "{value}",
+        "values": {
+          "FrontWheel": "Old ğildirak yuritmasi",
+          "RearWheel": "Orqa ğildirak yuritmasi",
+          "FullTimeAllWheel": "Doimiy töliq yuritma",
+          "PartTimeFourWheel": "Ulanadigan töliq yuritma",
+          "OnDemandAllWheel": "Avtomatik ulanadigan töliq yuritma",
+          "ElectricAllWheel": "Elektr töliq yuritma (E-Four)"
+        }
+      },
+      {
+        "key": "transmission",
+        "icon": "/media/site/spec-icons/transmission.avif",
+        "label": "Uzatmalar qutisi",
+        "template": "{value}",
+        "values": {
+          "#AT": "# poğonali avtomat",
+          "#MT": "# poğonali mexanik",
+          "CVT": "Variator (CVT)",
+          "e-CVT": "Elektron variator (e-CVT)"
+        }
+      }
+    ],
+    "detailsText": "Batafsil",
+    "detailsTitle": "Texnik tavsiflar",
+    "details": [
+      {
+        "key": "engine",
+        "icon": "/media/site/spec-icons/engine.avif",
+        "label": "Dvigatel",
+        "template": "{value}",
+        "values": {
+          "i#": "Qatorli # silindrli",
+          "V#": "V şaklidagi # silindrli"
+        }
+      },
+      {
+        "key": "engineType",
+        "icon": "/media/site/spec-icons/engine-type.avif",
+        "label": "Dvigatel turi",
+        "template": "{value}",
+        "values": {
+          "Gasoline": "Benzin",
+          "Hybrid": "Gibrid",
+          "Diesel": "Dizel",
+          "Petrol": "Benzin",
+          "Electric": "Elektr",
+          "Plug-in Hybrid": "Plagin-gibrid"
+        }
+      },
+      {
+        "key": "cylinders",
+        "icon": "/media/site/spec-icons/cylinders.avif",
+        "label": "Silindrlar soni",
+        "template": "{value} ta"
+      },
+      {
+        "key": "transmission",
+        "icon": "/media/site/spec-icons/transmission.avif",
+        "label": "Uzatmalar qutisi",
+        "template": "{value}",
+        "values": {
+          "#AT": "# poğonali avtomat",
+          "#MT": "# poğonali mexanik",
+          "CVT": "Variator (CVT)",
+          "e-CVT": "Elektron variator (e-CVT)"
+        }
+      },
+      {
+        "key": "fuel",
+        "icon": "/media/site/spec-icons/fuel.avif",
+        "label": "Yoqilği turi",
+        "template": "{value}",
+        "values": {
+          "Gasoline": "Benzin",
+          "Petrol": "Benzin",
+          "Hybrid": "Gibrid",
+          "Diesel": "Dizel",
+          "Electric": "Elektr",
+          "Plug-in Hybrid": "Plagin-gibrid",
+          "Petrol, # or more": "Benzin, AI-# va undan yuqori"
+        }
+      },
+      {
+        "key": "fuelTank",
+        "icon": "/media/site/spec-icons/fuel.avif",
+        "label": "Yoqilği baki hajmi",
+        "template": "{value} l"
+      },
+      {
+        "key": "bodyType",
+        "icon": "/media/site/spec-icons/body.avif",
+        "label": "Kuzov turi",
+        "template": "{value}",
+        "values": {
+          "Sedan": "Sedan",
+          "Hatchback": "Xetçbek",
+          "Pickup": "Pikap",
+          "Minivan": "Miniven",
+          "Crossover": "Krossover"
+        }
+      },
+      {
+        "key": "class",
+        "icon": "/media/site/spec-icons/class.avif",
+        "label": "Avtomobil klassi",
+        "template": "{value}",
+        "values": {
+          "Sedan": "Sedan",
+          "Hatchback": "Xetçbek",
+          "Pickup": "Pikap",
+          "Minivan": "Miniven",
+          "Crossover": "Krossover"
+        }
+      },
+      {
+        "key": "doors",
+        "icon": "/media/site/spec-icons/body.avif",
+        "label": "Eşiklar soni",
+        "template": "{value} ta"
+      },
+      {
+        "key": "power",
+        "icon": "/media/site/spec-icons/power.avif",
+        "label": "Quvvat",
+        "template": "{value} ot kuçi[ / {motorPower} kVt]"
+      },
+      {
+        "key": "torque",
+        "icon": "/media/site/spec-icons/torque.avif",
+        "label": "Burovçi moment",
+        "template": "{value}[/{motorTorque}] N·m[ / {torqueRpm} ayl/min]"
+      },
+      {
+        "key": "acceleration",
+        "icon": "/media/site/spec-icons/acceleration.avif",
+        "label": "0–100 km/soat tezlaniş vaqti",
+        "template": "{value} s"
+      },
+      {
+        "key": "topSpeed",
+        "icon": "/media/site/spec-icons/top-speed.avif",
+        "label": "Maksimal tezlik",
+        "template": "{value} km/soat"
+      },
+      {
+        "key": "drive",
+        "icon": "/media/site/spec-icons/drive.avif",
+        "label": "Yuritma turi",
+        "template": "{value}",
+        "values": {
+          "FrontWheel": "Old ğildirak yuritmasi",
+          "RearWheel": "Orqa ğildirak yuritmasi",
+          "FullTimeAllWheel": "Doimiy töliq yuritma",
+          "PartTimeFourWheel": "Ulanadigan töliq yuritma",
+          "OnDemandAllWheel": "Avtomatik ulanadigan töliq yuritma",
+          "ElectricAllWheel": "Elektr töliq yuritma (E-Four)"
+        }
+      },
+      {
+        "key": "fuelConsumption",
+        "icon": "/media/site/spec-icons/fuel-consumption.avif",
+        "label": "Yoqilği sarfi",
+        "template": "{value} l / 100 km"
+      },
+      {
+        "key": "seats",
+        "icon": "/media/site/spec-icons/seats.avif",
+        "label": "Örindiqlar soni",
+        "template": "{value} örin"
+      },
+      {
+        "key": "trunk",
+        "icon": "/media/site/spec-icons/trunk.avif",
+        "label": "Yukxona hajmi",
+        "template": "{value} l[, 3-qator yiğilganda {trunkFolded} l]"
+      },
+      {
+        "key": "length",
+        "icon": "/media/site/spec-icons/length.avif",
+        "label": "Uzunligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "height",
+        "icon": "/media/site/spec-icons/height.avif",
+        "label": "Balandligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "width",
+        "icon": "/media/site/spec-icons/length.avif",
+        "label": "Kengligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "grossWeight",
+        "icon": "/media/site/spec-icons/gross-weight.avif",
+        "label": "Töliq vazni",
+        "template": "{value} kg"
+      },
+      {
+        "key": "climate",
+        "icon": "/media/site/spec-icons/climate.avif",
+        "label": "Klimat-kontrol",
+        "template": "{value}",
+        "values": {
+          "Manual": "Konditsioner",
+          "SingleZone": "Bir zonali",
+          "DualZone": "2 zonali",
+          "ThreeZone": "3 zonali",
+          "FourZone": "4 zonali"
+        }
+      },
+      {
+        "key": "upholstery",
+        "icon": "/media/site/spec-icons/upholstery.avif",
+        "label": "Örindiqlar qoplamasi",
+        "template": "{value}",
+        "values": {
+          "Fabric": "mato",
+          "Leather": "çarm",
+          "SyntheticLeather": "sun’iy çarm",
+          "FabricAndLeather": "mato va çarm",
+          "EcoLeather": "eko-çarm",
+          "SmoothLeather": "silliq çarm"
+        }
+      },
+      {
+        "key": "multimedia",
+        "icon": "/media/site/spec-icons/multimedia.avif",
+        "label": "Multimedia",
+        "template": "[{screen}\" displey][, {audio}][, {speakers} ta dinamik]"
+      },
+      {
+        "key": "airbags",
+        "icon": "/media/site/spec-icons/airbags.avif",
+        "label": "Xavfsizlik yostiqçalari",
+        "template": "{value} ta"
+      },
+      {
+        "key": "connectivity",
+        "icon": "/media/site/spec-icons/connectivity.avif",
+        "label": "Smartfonni ulaş",
+        "template": "{value}",
+        "values": {
+          "Usb": "USB",
+          "Hdmi": "HDMI",
+          "Socket12V": "12V rozetka",
+          "Bluetooth": "Bluetooth",
+          "AppleCarPlay": "Apple CarPlay",
+          "AndroidAuto": "Android Auto",
+          "WirelessCharging": "simsiz quvvatlaş",
+          "WiFi": "Wi-Fi",
+          "UsbC": "USB-C"
+        }
+      },
+      {
+        "key": "serviceInterval",
+        "icon": "/media/site/spec-icons/service.avif",
+        "label": "Texnik xizmat körsatiş oraliği",
+        "template": "{value} km"
+      },
+      {
+        "key": "origin",
+        "icon": "/media/site/spec-icons/origin.avif",
+        "label": "Işlab çiqarilgan mamlakat",
+        "template": "{value}",
+        "values": {
+          "Japan": "Yaponiya",
+          "Thailand": "Tailand",
+          "Turkey": "Turkiya",
+          "China": "Xitoy",
+          "India": "Hindiston",
+          "Indonesia": "Indoneziya",
+          "Kazakhstan": "Qozoğiston",
+          "SouthAfrica": "Janubiy Afrika",
+          "UnitedStates": "AQŞ",
+          "Canada": "Kanada",
+          "UnitedKingdom": "Buyuk Britaniya",
+          "CzechRepublic": "Çexiya"
+        }
+      }
+    ],
+    "comfortLabel": "Qulaylik va texnologiyalar",
+    "safetyLabel": "Xavfsizlik",
+    "safety": {
+      "image": "/media/models/safety.avif",
+      "imageAlt": "Toyota Safety Sense: tungi yölda nazorat hududlari yoritilgan Toyota krossoveri",
+      "items": [
+        {
+          "icon": "collision",
+          "label": "Töqnaşuvning oldini oliş tizimi"
+        },
+        {
+          "icon": "lane",
+          "label": "Harakat bölagida uşlab turiş tizimi"
+        },
+        {
+          "icon": "blind-spot",
+          "label": "Körinmas hududlar monitoringi"
+        },
+        {
+          "icon": "braking",
+          "label": "Favqulodda tormozlaş tizimi"
+        }
+      ]
+    },
+    "dynamicsLabel": "Dinamika va ölçamlar",
+    "dynamics": [
+      {
+        "key": "length",
+        "icon": "/media/site/spec-icons/length.avif",
+        "label": "Uzunligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "height",
+        "icon": "/media/site/spec-icons/height.avif",
+        "label": "Balandligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "width",
+        "icon": "/media/site/spec-icons/length.avif",
+        "label": "Kengligi",
+        "template": "{value} mm"
+      },
+      {
+        "key": "seats",
+        "icon": "/media/site/spec-icons/seats.avif",
+        "label": "Örindiqlar",
+        "template": "{value} örin"
+      },
+      {
+        "key": "fuelTank",
+        "icon": "/media/site/spec-icons/fuel.avif",
+        "label": "Yoqilği baki hajmi",
+        "template": "{value} l"
+      },
+      {
+        "key": "acceleration",
+        "icon": "/media/site/spec-icons/acceleration.avif",
+        "label": "0–100 km/soat tezlaniş",
+        "template": "{value} s"
+      },
+      {
+        "key": "fuelConsumption",
+        "icon": "/media/site/spec-icons/fuel-consumption.avif",
+        "label": "Yoqilği sarfi",
+        "template": "{value} l / 100 km"
+      },
+      {
+        "key": "topSpeed",
+        "icon": "/media/site/spec-icons/top-speed.avif",
+        "label": "Maksimal tezlik",
+        "template": "{value} km/soat"
+      }
+    ],
+    "downloadText": "Tavsiflarni yuklab oliş",
+    "stageLabel": "Avtomobil suratlari",
+    "prevLabel": "Oldingi surat",
+    "nextLabel": "Keyingi surat",
+    "imageAlt": "Toyota {model} — {trim}"
+  },
+  "gallery": {
+    "id": "gallery",
+    "title": "Model <span class=\"red\">fotogalereyasi</span>",
+    "description": "Toyota {model} eksteryeri, interyeri va detallari. Yaqindan köriş uçun suratni bosing.",
+    "openLabel": "Suratni oçiş",
+    "moreLabel": "Köproq surat köriş"
+  },
+  "benefits": [
+    {
+      "icon": "rates",
+      "title": "Qulay stavkalar",
+      "description": "Hamkor banklarning maxsus şartlari."
+    },
+    {
+      "icon": "clock",
+      "title": "Tezkor qaror",
+      "description": "Arizaga eng qisqa muddatda javob."
+    },
+    {
+      "icon": "documents",
+      "title": "Minimal hujjatlar",
+      "description": "Ortiqça qoğozlarsiz oson rasmiylaştiriş."
+    },
+    {
+      "icon": "shield",
+      "title": "Xotirjam yöl",
+      "description": "Xaridning har bir bosqiçida yoningizdamiz."
+    }
+  ],
+  "consultation": {
+    "id": "consultation",
+    "title": "Maslahat oliş",
+    "subtitle": "Mutaxassislarimiz siz bilan boğlanişadi",
+    "buttonText": "Ariza yuboriş",
+    "image": "/media/models/consultation.avif",
+    "imageAlt": "Portfel kötargan erkak ofis binosi oldidagi oq Toyota Land Cruiser 300 yonidan ötmoqda"
+  }
+}

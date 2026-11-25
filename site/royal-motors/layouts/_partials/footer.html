@@ -1,0 +1,83 @@
+{{- /* The footer component. Its link columns are the site's "footer" menu (params.columns splits one into side-by-side columns) and its social links [[params.social]], both in hugo.toml; its phones and addresses are the Identity branches; its texts are in i18n/<language>.toml, a menu entry's under nav_<identifier>. A link shows once its page exists. */ -}}
+{{- $page := . -}}
+{{- $here := partial "href.html" $page -}}
+{{- $f := site.Params.footer -}}
+{{- $dealers := partialCached "data/dealers.html" . -}}
+<footer class="ftr" id="footer">
+  <div class="ftr-rule" aria-hidden="true">{{ partial "icons/triangle.html" "ftr-rule-start" }}{{ partial "icons/triangle.html" "ftr-rule-end" }}</div>
+  <div class="ftr-main">
+    <div class="ftr-about">
+      <div class="ftr-logo"><img src="/media/site/footer-logo.svg" alt="{{ site.Title }}" width="256" height="50" loading="lazy"></div>
+      <div class="ftr-line" aria-hidden="true"></div>
+      <div class="ftr-mission">
+        <h2>{{ T "mission_title" }}</h2>
+        <p>{{ T "mission_text" }}</p>
+      </div>
+    </div>
+    <div class="ftr-columns">
+      {{- range site.Menus.footer }}
+        {{- $links := slice }}
+        {{- range .Children }}{{ $c := . }}{{ with .Page }}{{ $links = $links | append (dict "text" (T (print "nav_" $c.Identifier)) "href" (partial "href.html" .)) }}{{ end }}{{ end }}
+        {{- if $links }}
+        {{- $columns := .Params.columns | default 1 }}
+      <nav class="ftr-links" aria-label="{{ T (print "nav_" .Identifier) }}">
+        <h3>{{ T (print "nav_" .Identifier) }}</h3>
+        <div class="ftr-grid" data-rows="{{ int (math.Ceil (div (float (len $links)) $columns)) }}">
+          {{- range $links }}
+          <a class="nav-link" href="{{ .href }}"{{ if eq .href $here }} aria-current="page"{{ end }}>{{ .text }}<span class="belt"></span></a>
+          {{- end }}
+        </div>
+      </nav>
+        {{- end }}
+      {{- end }}
+    </div>
+    <div class="ftr-contact">
+      <h2>{{ T "contact_us" }}</h2>
+      <div class="ftr-contacts">
+      <div>
+        <h3>{{ T "phone_label" }}</h3>
+        <p>{{ range $i, $d := $dealers }}{{ with $d.branch.Phone }}{{ if $i }}; {{ end }}<a class="nav-link" href="tel:{{ replaceRE `[^+\d]` "" . }}">{{ . }}<span class="belt"></span></a>{{ end }}{{ end }}</p>
+      </div>
+      <div>
+        <h3>{{ T "email_label" }}</h3>
+        <a class="nav-link" href="mailto:{{ $f.email }}">{{ $f.email }}<span class="belt"></span></a>
+      </div>
+      <div>
+        <h3>{{ T "address_label" }}</h3>
+        <ol class="ftr-addresses">
+          {{- range $dealers }}{{ with .branch.Address }}
+          <li>{{ trim . " " }}</li>
+          {{- end }}{{ end }}
+        </ol>
+      </div>
+      </div>
+    </div>
+    <div class="ftr-follow">
+      <button class="btn ftr-cta" type="button" data-dialog="contact-us" data-title="{{ T "call_me" }}" data-source-form="dealer.footer.call"><span>{{ T "call_me" }}</span></button>
+      {{- with site.Params.social }}
+      <div>
+      <h2>{{ T "follow_us" }}</h2>
+      <div class="ftr-social">
+        {{- range . }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="Toyota — {{ .name }}" aria-label="Toyota — {{ .name }}">
+          <img src="/media/site/social/{{ .icon }}-black.avif" alt="" width="35" height="35" loading="lazy">
+          <img src="/media/site/social/{{ .icon }}.avif" alt="" width="35" height="35" loading="lazy">
+        </a>
+        {{- end }}
+      </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="ftr-bottom">
+    <div class="ftr-bottom-in">
+      <div class="ftr-legal">
+        {{- range site.Menus.legal }}{{ $c := . }}{{ with .Page }}
+        <a class="nav-link" href="{{ partial "href.html" . }}">{{ T (print "nav_" $c.Identifier) }}<span class="belt"></span></a>
+        {{- end }}{{ end }}
+      </div>
+      <p>© {{ now.Year }} {{ T "copyright" }}</p>
+    </div>
+  </div>
+</footer>
+{{ partial "dialogs.html" . }}

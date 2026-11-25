@@ -1,0 +1,195 @@
+{
+  "price": {
+    "template": "{price} SÖM",
+    "thousandsSeparator": "."
+  },
+  "emptyValue": "---",
+  "priceLabel": "Narxi:",
+  "imageAlt": "Toyota {model}",
+  "ctaText": "Batafsil",
+  "specs": [
+    {
+      "key": "fuel",
+      "icon": "/media/site/spec-icons/engine-type.avif",
+      "template": "{value}",
+      "values": {
+        "Hybrid": "Gibrid",
+        "Petrol": "Benzin",
+        "Gasoline": "Benzin",
+        "Petrol, # or more": "Benzin",
+        "Diesel": "Dizel",
+        "Electric": "Elektr",
+        "Plug-in Hybrid": "Plagin-gibrid"
+      }
+    },
+    {
+      "key": "seats",
+      "icon": "/media/site/spec-icons/seats.avif",
+      "template": "{value} kişi"
+    },
+    {
+      "key": "engine",
+      "icon": "/media/site/spec-icons/engine.avif",
+      "template": "{value}"
+    },
+    {
+      "key": "transmission",
+      "icon": "/media/site/spec-icons/transmission.avif",
+      "template": "{value}",
+      "values": {
+        "#AT": "Avtomat",
+        "CVT": "Variator",
+        "e-CVT": "Variator",
+        "#MT": "Mexanika"
+      }
+    },
+    {
+      "key": "fuelConsumption",
+      "icon": "/media/site/spec-icons/fuel-consumption.avif",
+      "template": "{value} l / 100 km"
+    },
+    {
+      "key": "power",
+      "icon": "/media/site/spec-icons/power.avif",
+      "template": "{value} ot kuçi"
+    }
+  ],
+  "lineup": {
+    "prevLabel": "Oldingi modellar",
+    "nextLabel": "Keyingi modellar"
+  },
+  "finder": {
+    "buttonText": "Variantlarni körsatiş",
+    "filters": [
+      {
+        "id": "type",
+        "spec": "class",
+        "label": "Avto turi:",
+        "options": [
+          {
+            "id": "suv",
+            "label": "Yöltanlamas",
+            "values": [
+              "SUV",
+              "Crossover"
+            ]
+          },
+          {
+            "id": "sedan",
+            "label": "Sedan",
+            "values": [
+              "Sedan"
+            ]
+          },
+          {
+            "id": "commercial",
+            "label": "Tijorat",
+            "values": [
+              "Pickup",
+              "Van",
+              "Minivan",
+              "Minibus",
+              "Bus",
+              "Truck",
+              "Commercial"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fuel",
+        "spec": "fuel",
+        "label": "Yoqilği:",
+        "options": [
+          {
+            "id": "petrol",
+            "label": "Benzin",
+            "values": [
+              "Petrol",
+              "Gasoline",
+              "Petrol, 92 or more",
+              "Petrol, 95 or more",
+              "Petrol, 98 or more"
+            ]
+          },
+          {
+            "id": "hybrid",
+            "label": "Gibrid",
+            "values": [
+              "Hybrid"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drive",
+        "spec": "drive",
+        "label": "Yuritma:",
+        "options": [
+          {
+            "id": "front",
+            "label": "Old",
+            "values": [
+              "FrontWheel"
+            ]
+          },
+          {
+            "id": "all",
+            "label": "Töliq",
+            "values": [
+              "FullTimeAllWheel",
+              "PartTimeFourWheel",
+              "OnDemandAllWheel",
+              "ElectricAllWheel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bestsellers": {
+    "typeLabel": "Turi",
+    "type": {
+      "key": "class",
+      "template": "{value}",
+      "values": {
+        "Sedan": "Sedan",
+        "Pickup": "Pikap",
+        "Minivan": "Miniven"
+      }
+    },
+    "priceLabel": "Boşlanğiç narxi",
+    "fuelLabel": "Yoqilği",
+    "fuel": {
+      "key": "fuel",
+      "template": "{value}",
+      "values": {
+        "Hybrid": "HEV",
+        "Petrol": "PTL",
+        "Gasoline": "PTL",
+        "Petrol, # or more": "PTL",
+        "Diesel": "DSL"
+      }
+    }
+  },
+  "grid": {
+    "sortAscendingText": "Narx",
+    "sortDescendingText": "Narx",
+    "sortAscendingLabel": "Avval arzonlari",
+    "sortDescendingLabel": "Avval qimmatlari",
+    "resetText": "Barça modellarni körsatiş",
+    "emptyText": "Tanlangan parametrlarga mos model yöq.",
+    "testDriveCta": {
+      "action": "test-drive",
+      "text": "Test-drayv",
+      "modalTitle": "Test-drayvga yoziliş",
+      "modalButtonText": "Ariza yuboriş"
+    },
+    "contactCta": {
+      "action": "consultation",
+      "text": "Maslahat",
+      "modalTitle": "Maslahat oliş",
+      "modalButtonText": "Ariza yuboriş"
+    }
+  }
+}
