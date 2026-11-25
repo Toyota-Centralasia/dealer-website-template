@@ -31,6 +31,9 @@ The files must be on `main` first: without `wrangler.jsonc` in the root director
 
    After the first build, in the Worker's Settings, Build: production branch `main`; build watch
    paths, include `site/<site>/*` in place of `*`; build cache on.
+
+   **Then the same Path and watch path for previews, in Settings, Build, Previews Base.** They are separate from the ones above and start as Path `/` and
+   watch path `*`: the site then builds on every branch, and fails. A preview keeps the settings it was made with: after a change, use a new branch.
 3. Deploy. Open `https://tca-dealer-<site>.oasis-9c6.workers.dev` and click through it. It has `noindex`. Forms there are real: they reach Tickets.
 
 ## Launch one site
