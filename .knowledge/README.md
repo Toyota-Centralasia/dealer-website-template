@@ -10,7 +10,7 @@ passwords, no money amounts, no personal data.
 |---|---|---|
 | [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-25 |
 | [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-25 |
-| [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | waiting · 2026-11-25, no dealer is connected yet |
+| [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-11-25, Royal Motors is connected |
 
 States: `active`, `waiting`, `done`, `proposed`, `reference`, `superseded`. Add or update a row in the same
 change as the work.
@@ -26,7 +26,7 @@ The same as the TCA websites' (`Toyota-Centralasia/TCA-Website`, which these sit
 - 2026-11-25: every site is kept out of search engines (`noindex` under `[params]` in its `hugo.toml`, which also empties its sitemaps) until
   its launch.
 - 2026-11-25: no `CLAUDE.md`. Claude Code reads `AGENTS.md`, which imports the rules.
-- 2026-11-25: the send prints `SENT <pull request>` and then one `PREVIEW <site> <link>` line per changed site, not one link.
+- 2026-11-25: the send prints `SENT <pull request>`, waits for Cloudflare's builds, and then prints one `PREVIEW` line per changed site, not one link; `--now` skips the wait.
 - 2026-11-25: each site has its own `wrangler.jsonc`, with the one build command (Hugo), and its own `package.json` and lock file, because
   Cloudflare reads them from the Worker's root directory, `site/<site>/`.
 - 2026-11-25: `url: models.html` in the front matter of `models/_index`, so that its address has no last slash, like every other page's.

@@ -46,7 +46,7 @@ The dealers' websites look the same. What each one says is its own.
 
 | Site | Dealer | Country | Address | Published at, for now | Languages (default first) |
 |---|---|---|---|---|---|
-| `royal-motors` | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | Not yet | Uzbek, Russian |
+| `royal-motors` | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
 
 A dealer's address is `https://<site>.toyota-centralasia.com`: `baseURL` in `hugo.toml`, from which the search and share tags are built.
 
@@ -91,7 +91,7 @@ of its country, the national site's default first. Identity says which country (
 |---|---|
 | Languages | See Languages above. Requests may come in any language |
 | Preview | `node scripts/preview.mjs <site>`, from port 8300 up (it prints the address) |
-| Hosting | One Cloudflare Worker per site, `tca-dealer-<site>`, on Toyota Central Asia's account (`site/<site>/wrangler.jsonc`). Not connected yet: `.knowledge/hosting.md`. Never run `wrangler` yourself |
+| Hosting | One Cloudflare Worker per site, `tca-dealer-<site>`, on Toyota Central Asia's account (`site/<site>/wrangler.jsonc`), see `.knowledge/hosting.md`. Never run `wrangler` yourself |
 | Media | In the repo, in each site's `static/media/`, published with that site only. No media storage yet (a difference from `.nib`, see `.knowledge/README.md`) |
 | Share image | Each site's own `media/site/share.jpg` (1200 × 630, JPEG so every app shows it), before its launch. The check allows JPEG only in `media/site/` |
 | Folders | Yes, where a topic has several pages (`models/`). So every link and file path starts with `/` and leaves out `.html`. A link to a page also starts with its language: `/ru/service`, `/uz/contacts#branches`; a file doesn't: `/media/...` |
@@ -155,7 +155,7 @@ The sites' own tools, in `scripts/`. They belong to this repo; change them here.
 | `node scripts/media.mjs <site> <file> <folder> <name>` | Optimizes an image, video or PDF into `site/<site>/static/media/<folder>/` and prints the tag |
 | `node scripts/check.mjs` | Compares the dealers' designs, builds every site the way the host will, into `temp/built/<site>/`, then checks them, the media, and that every page and text exists in each language |
 | `node scripts/preview.mjs [site ...]` | Starts the local preview of the sites named, or of every site; it rebuilds on every change and shows drafts. Restart it after a new data file, partial or content adapter, or a change in `hugo.toml` |
-| `node scripts/send.mjs "<what changed>"` | Checks, commits to a branch, opens or updates the pull request (from the person's fork when they can't push), and prints one preview link per changed site at once |
+| `node scripts/send.mjs "<what changed>"` | Checks, commits to a branch, opens or updates the pull request (from the person's fork when they can't push), waits for Cloudflare to build the changed sites, and prints one preview link for each that opens. With `--now` before the text it doesn't wait: to publish at once |
 | `node scripts/doctor.mjs` | Lists any tool missing on this computer, with the command that installs it. Run it when the sync prints `SETUP` |
 
 ## Publishing
@@ -170,8 +170,17 @@ The sites' own tools, in `scripts/`. They belong to this repo; change them here.
 - **Someone without write access** sends for review, as in `.nib`.
 - **Only changed sites are built.** Cloudflare watches each site's folder: a pushed branch builds a preview of the sites it
   changes, and a change on `main` publishes the sites it changes: for a design change, all of them.
-- **Give only the links the send prints:** `SENT <pull request>`, then one `PREVIEW <site> <link>` line per site the branch
-  changes. Name the dealer of each link; for a design change on many dealers give one or two links and say it is on all of them.
+- **The send waits for the previews,** which Cloudflare builds one after another: about a minute a site, starting up to four minutes after the
+  send, eight at most. Run it in the background when your agent can, or give it ten minutes; running it again goes on waiting.
+- **Give only the links the send prints.** After `SENT <pull request>` comes one line per site the branch changes:
+
+  | It prints | Do |
+  |---|---|
+  | `PREVIEW <site> <link>` | Give the link: it was opened and works |
+  | `PREVIEW FAILED <site>` | Say in one line that the changes are sent but this website's preview couldn't be made, and that the websites' admin must look |
+  | `PREVIEW LATE <site>` | Run the send again, in the background. Late twice: as for `FAILED` |
+
+  Name the dealer of each link; for a design change on many dealers give one or two links and say it is on all of them.
 - **After "publish"**, name only the changed websites and their addresses. Then wait until each one's build is done:
   `gh api repos/Toyota-Centralasia/Dealer-Websites/commits/main/check-runs --jq '.check_runs[] | [.name, .status, .conclusion] | @tsv'`
   (`Workers Builds: tca-dealer-<site>`). When one failed, that website still shows its old version, and stays so until it is built again: say in one

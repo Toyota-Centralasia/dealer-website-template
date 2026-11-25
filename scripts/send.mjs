@@ -1,9 +1,11 @@
 import { git, run, siteRoot, siteDir, sites, defaultBranch, conflicts } from './lib.mjs';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 
-const message = process.argv.slice(2).join(' ').trim();
-if (!message) { console.log('ERROR usage: send.mjs "<one line: what changed>"'); process.exit(1); }
+const words = process.argv.slice(2), now = words[0] === '--now';
+const message = words.slice(now ? 1 : 0).join(' ').trim();
+if (!message) { console.log('ERROR usage: send.mjs [--now] "<one line: what changed>"'); process.exit(1); }
 
 const root = siteRoot();
 process.chdir(root);
@@ -73,15 +75,38 @@ if (!url) {
   url = created.out.split('\n').pop();
 }
 
-// shortcut: no preview link for a fork's pull request, as Cloudflare's Git connection builds this repo's branches; add one if it builds forks.
-if (!canPush) { console.log(`SENT ${url}`); process.exit(0); }
-
 console.log(`SENT ${url}`);
+// shortcut: no preview link for a fork's pull request, as Cloudflare's Git connection builds this repo's branches; add one if it builds forks.
+if (!canPush || now) process.exit(0);
+
 // Only the sites this branch changes: Cloudflare may build others too, when a push brings in what was published meanwhile.
 const changed = sites().filter((s) => git('diff', '--name-only', `origin/${main}...HEAD`, '--', `site/${s}`).out);
-// Cloudflare's preview alias rule, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
-for (const s of changed) {
+// Cloudflare builds a site only for a push that changes it, so its build is on that push's commit or a later one.
+// Its preview alias rule, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
+const waiting = new Map(changed.map((s) => {
   const worker = readFileSync(join(siteDir(s), 'wrangler.jsonc'), 'utf8').match(/"name":\s*"([^"]+)"/)[1];
   const alias = branch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 62 - worker.length).replace(/-+$/, '');
-  console.log(`PREVIEW ${s} https://${alias}-${worker}.oasis-9c6.workers.dev`);
+  const since = git('log', '-1', '--first-parent', '--format=%H', `origin/${main}..HEAD`, '--', `site/${s}`).out || git('rev-parse', 'HEAD').out;
+  const commits = git('rev-list', '--first-parent', `${since}^..HEAD`).out.split('\n');
+  return [s, { build: `Workers Builds: ${worker}`, link: `https://${alias}-${worker}.oasis-9c6.workers.dev`, commits }];
+}));
+
+// A link is given once Cloudflare has built it and the website opens there. The builds run one after another.
+const end = Date.now() + 8 * 60_000;
+const opens = (link) => fetch(link, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
+const builds = (sha) => {
+  const read = run('gh', ['api', `repos/${repo}/commits/${sha}/check-runs?per_page=100`, '--jq', '.check_runs | map({ name, conclusion })']);
+  return read.ok ? JSON.parse(read.out) : [];
+};
+while (waiting.size && Date.now() < end) {
+  const read = new Map([...new Set([...waiting.values()].flatMap((w) => w.commits))].map((sha) => [sha, builds(sha)]));
+  for (const [s, { build, link, commits }] of waiting) {
+    const result = commits.flatMap((sha) => read.get(sha)).find((b) => b.name === build)?.conclusion;
+    let line = '';
+    if (result && result !== 'success') line = `PREVIEW FAILED ${s}`;
+    else if (result && await opens(link)) line = `PREVIEW ${s} ${link}`;
+    if (line) { console.log(line); waiting.delete(s); }
+  }
+  if (waiting.size) await sleep(10_000);
 }
+for (const s of waiting.keys()) console.log(`PREVIEW LATE ${s}`);

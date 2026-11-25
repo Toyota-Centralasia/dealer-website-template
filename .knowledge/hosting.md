@@ -1,6 +1,6 @@
 # Hosting: setting up, launching and rolling back
 
-**State: waiting · 2026-11-25.** No dealer is connected to Cloudflare yet. The same way as the TCA websites' four Workers, which are live
+**State: active · 2026-11-25.** Royal Motors is connected and published at https://royal-motors.toyota-centralasia.com. The same way as the TCA websites' four Workers, which are live
 (`Toyota-Centralasia/TCA-Website`, `.knowledge/hosting.md`). For an admin with access to Toyota Central Asia's Cloudflare account and this repo.
 
 ## How it works
@@ -9,6 +9,15 @@
 - Cloudflare builds only the Workers whose watch path matches a pushed file. It ignores the watch paths for a push of 20 or more commits or
   3,000 or more files. So the send names only the sites that differ from `main`. A design change is in every site's folder, so it builds them all.
 - `wrangler deploy` runs `build.command` (Hugo) itself, so Cloudflare's own build command stays empty.
+
+## Royal Motors, as found on 2026-11-25
+
+- Its first Worker was called `dealer-websites`; publishing and a preview worked there. It was replaced the same day by one called
+  `tca-dealer-royal-motors`. A Worker must have the name in its `wrangler.jsonc`, or the send looks for a build and a link that don't exist and
+  prints `PREVIEW LATE`.
+- A Worker can't be renamed here once it is connected, and a new one shows "Hello world" at its address until its first build from `main`.
+- Its address was added in Cloudflare, not through `routes` in `wrangler.jsonc`.
+- Builds run one at a time on the account: four previews took seven minutes from the send, the first starting after four.
 
 ## Set up (once per site)
 

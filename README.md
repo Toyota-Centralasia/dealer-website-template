@@ -5,7 +5,7 @@ plain words (Claude, Codex, Kimi, Cursor or any agent that works with files on y
 
 | Dealer | Country | Address after launch | Published at, for now | Languages |
 |---|---|---|---|---|
-| Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | Not yet | Uzbek, Russian |
+| Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
 
 ## Start here (once per computer)
 

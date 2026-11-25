@@ -1,7 +1,7 @@
 # Status and decisions
 
 **State: active · 2026-11-25.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
-copied for the other dealers ([new-dealer.md](new-dealer.md)). Nothing is published.
+copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
 
 ## Decisions
 
