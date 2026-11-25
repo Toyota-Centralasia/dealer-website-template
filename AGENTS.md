@@ -95,7 +95,7 @@ of its country, the national site's default first. Identity says which country (
 | Media | In the repo, in each site's `static/media/`, published with that site only. No media storage yet (a difference from `.nib`, see `.knowledge/README.md`) |
 | Share image | Each site's own `media/site/share.jpg` (1200 × 630, JPEG so every app shows it), before its launch. The check allows JPEG only in `media/site/` |
 | Folders | Yes, where a topic has several pages (`models/`). So every link and file path starts with `/` and leaves out `.html`. A link to a page also starts with its language: `/ru/service`, `/uz/contacts#branches`; a file doesn't: `/media/...` |
-| Search engines | Kept out until a dealer's launch: `noindex = true` under `[params]` in its `hugo.toml` puts `noindex` on its every page and empties its sitemaps |
+| Search engines | Kept out until a dealer's launch: `noindex = true` under `[params]` in its `hugo.toml` puts `noindex, nofollow` on its every page, leaves out every search and share tag, empties its sitemaps and closes its files in `robots.txt` |
 | Allowed outside files | Loaded by `site.js` only: the Tickets forms (ADP web components from `cdn.jsdelivr.net/npm/adp-web-components`) and CARTO map tiles. Images and files from VOLTS and Identity, through the CDN in front of their storage (`data/remote.html` writes its address) |
 
 ## Live data: VOLTS, Identity, Tickets
@@ -226,10 +226,10 @@ change by itself. Don't make a component or a shortcode of a section.
 
 | Component | File | Its content |
 |---|---|---|
-| Navigation | `layouts/_partials/navigation.html`, its bar `nav-bar.html` | The `main` menu in `hugo.toml`. An entry with `parent` goes in a dropdown under it; `params.live = "models"` fills its dropdown from VOLTS, with a link to its own page. The bar is drawn twice: over the banner, and as the white header that slides in while scrolling up |
+| Navigation | `layouts/_partials/navigation.html`, its bar `nav-bar.html` | The `main` menu in `hugo.toml`. An entry with `parent` goes in a dropdown under it; `params.live = "models"` fills its dropdown from VOLTS. The bar is drawn twice: over the banner, and as the white header that slides in while scrolling up |
 | Language switcher | `layouts/_partials/languages.html` | The site's languages, with `media/site/flags/<language>.avif` |
 | Footer | `layouts/_partials/footer.html` | The `footer` menu (`params.columns` splits it), the `legal` menu, `[params.footer]`, `[[params.social]]` links, texts from `i18n`; phones and addresses from Identity |
-| Toyota button | `class="btn"` (outline: `btn btn--outline`) | Styles in `site.css`; `btn--squeeze` keeps the phone size until 1024px. `site.js` adds the light that runs round its edge and the spinner (`setBusy`). As a link or a button; `data-dialog="contact-us"`, `"consultation"`, `"test-drive"` or `"service-booking"` makes it open that Tickets form in the form dialog (`layouts/_partials/dialogs.html`) |
+| Toyota button | `class="btn"` (outline: `btn btn--outline`) | Styles in `site.css`; `btn--squeeze` keeps the phone size until 1024px. `site.js` adds the light that runs round its edge and the spinner (`setBusy`). As a link or a button; `data-dialog="contact-us"`, `"consultation"`, `"test-drive"` or `"service-booking"` makes it open that Tickets form in the form dialog (`layouts/_partials/dialogs.html`). Its `data-subject` tells staff what was pressed, in Russian in every language; `site.js` adds the website and page. A part or accessory also has `data-payload='{"generalTicketType":"PartInquiry"}'` |
 | Finance calculator | `layouts/_partials/finance-calculator.html`, on every model page | Texts, models, trims and banks in `data/<language>/calculator.json`; rate sheets in `data/rates.json` by model name; each trim's price comes from VOLTS by `voltsTrimCode` |
 | Live data in a page | Shortcodes: `{{< model-lineup >}}`, `{{< model-bestsellers "land-cruiser-300" "rav4-hev" >}}`, `{{< model-finder >}}`, `{{< model-grid >}}`, `{{< model-link "rav4-hev" >}}`, `{{< branches >}}`, `{{< branch "phone" >}}` | VOLTS and Identity; labels in `data/<language>/models.json` and `branches.json` |
 
@@ -238,7 +238,7 @@ In `site.js`, for any page (read the comment above each):
 | Piece | Use |
 |---|---|
 | `openDialog`, `closeDialog` | A `.dialog` fades and zooms in and out, holds the page still, keeps the keyboard inside and gives the focus back. A button with `data-open="<dialog id>"` opens one |
-| `carousel(view, options)` | The one engine for everything that swipes; its physics are Embla's. `[data-swipe="md"]`: one item at a time on phones, with dots. `[data-paged]` and `[data-lineup]`: arrows and a dot per stop. `[data-hero]`: a fading banner with a story bar. `[data-promo-hero]`: the promotions banner. `[data-reviews]`: an endless row, the middle one larger |
+| `carousel(view, options)` | The one engine for everything that swipes; its physics are Embla's. `[data-swipe="md"]`: one item at a time on phones, with dots. `[data-paged]` and `[data-lineup]`: arrows and a dot per stop. `[data-hero]`: a fading banner with a story bar. `[data-promo-hero]`: the promotions banner. `[data-reviews]`: an endless row, the middle one larger, that moves by itself |
 | `[data-album]` | Photos in a dialog: the section lists them, a `[data-photo="3"]` button opens that one |
 | `[data-viewer]` | Photos the arrows cross-fade, beside a card (promotions) |
 | `[data-faces]`, `[data-timeline]`, `[data-faq]` | Tabs of people, the history, the questions |
@@ -246,7 +246,7 @@ In `site.js`, for any page (read the comment above each):
 
 Smaller pieces: `{{< icon "arrow-left" >}}` (an icon from `layouts/_partials/icons/`), `{{< social >}}` (social links over a banner; `{{< social "dark" >}}` on a light one),
 `{{< toyota-mark >}}` (the emblem), and a Tickets form written into a page:
-`<div class="form-embed" data-form="inquiry.json" data-source-form="dealer...."><div class="form-slot"></div><button class="btn" type="button" data-form-submit disabled><span>...</span></button></div>`.
+`<div class="form-embed" data-form="inquiry.json" data-source-form="dealer...." data-subject="..."><div class="form-slot"></div><button class="btn" type="button" data-form-submit disabled><span>...</span></button></div>`.
 
 ## Media folders and sizes
 

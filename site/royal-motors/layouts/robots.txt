@@ -1,4 +1,10 @@
+{{- /* A site kept out of search: its pages stay readable so that search engines see their noindex, and its files, which can't carry one, are closed. */ -}}
 User-agent: *
+{{ if site.Params.noindex -}}
+Disallow: /media/
+Disallow: /forms/
+{{- else -}}
 Allow: /
 
 Sitemap: {{ site.BaseURL }}sitemap.xml
+{{- end }}

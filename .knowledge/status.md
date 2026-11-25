@@ -15,6 +15,7 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). Nothing is publis
 | 2026-11-25 | As few components as on the TCA websites: the navigation, footer, buttons, dialogs, calculator, and what reads live data. The rest is in the pages |
 | 2026-11-25 | Sections the national or main websites have are reused from there: banners, lineup, inquiry, branches with map, timeline, services, warranty, booking, questions, feedback, calculator (national); photo mosaic with its album and the team tabs (main) |
 | 2026-11-25 | Each dealer's address is `https://<site>.toyota-centralasia.com`, the site's folder name first (Royal Motors: `royal-motors.toyota-centralasia.com`) |
+| 2026-11-25 | A form says in its subject what was asked, on which website and page, as staff see only the subject in the CRM; in Russian from both languages. Parts are sent as part inquiries. The support form on the contacts page keeps the subject the visitor chooses |
 | 2026-11-25 | Every page has the national site's phone layout, as the design has only a desktop one |
 
 ## Royal Motors: where it differs from the design
@@ -24,7 +25,9 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). Nothing is publis
 - No "commercial" option in the finder, no "Clearance" and no partner-bank step in the calculator: there is no data for them. "Test drive" on a model
   card only where VOLTS offers one, otherwise "Consultation".
 - Forms ask what Tickets asks. The service page has the service booking form.
-- The contacts page has the dealer's menu and the national questions. Links to all models and to the models page are in the menu.
+- The contacts page has the dealer's menu and the national questions. The menu lists every model, and the models page has its own entry ("Model tanlaş", "Подбор модели").
+- 2026-11-25: the model pages' colours card (07) is hidden, as VOLTS lacks photos and names of many colours. It is still built: `.ks-colors` in
+  `site.css` hides it.
 - History has two more milestones (2023, 2026), from the Uzbekistan site; "Why us" has Uzbekistan's warranty and free maintenance.
 
 ## Royal Motors: placeholders to replace before launch
@@ -32,11 +35,12 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). Nothing is publis
 1. **Team:** names, roles, photos, a line each.
 2. **Reviews:** real ones, with permission.
 3. **Offers and promotions:** which are true, until when, and their terms. Their amounts and gifts are examples.
-4. **Parts:** which ones, and their prices.
-5. **Social links** are the national accounts; the **email** is the design's. Ask the dealer for theirs, and whether they have a website already.
-6. **Uzbek texts** that the national site doesn't have need a native check; the "consent" line under the support form and the legal information are the
+4. **Parts:** which ones, and their prices. A new part needs its own `data-subject`.
+5. **The six pop-ups of "Your way with Toyota"** on the about page: their texts are examples, their photos are from the promotions and home pages.
+6. **Social links** are the national accounts; the **email** is the design's. Ask the dealer for theirs, and whether they have a website already.
+7. **Uzbek texts** that the national site doesn't have need a native check; the "consent" line under the support form and the legal information are the
    national ones.
-7. **Larger photos:** `home/hero/lc300`, `about/hero`, and the six `about/journey` pictures are small on a large screen.
+8. **Larger photos:** `home/hero/lc300`, `about/hero`, and the six `about/journey` pictures are small on a large screen.
 
 ## In VOLTS and Identity, to correct there
 

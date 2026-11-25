@@ -1,4 +1,4 @@
-{{- /* Identity: this dealer's branches, on a map (a photo on phones) beside their details; the tabs change the branch. Write {{< branches >}} inside a section. Its labels are in data/<language>/branches.json. */ -}}
+{{- /* Identity: this dealer's branches, on a map (a photo without coordinates) beside their details; the tabs change the branch. Write {{< branches >}} inside a section. Its labels are in data/<language>/branches.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "branches" -}}
 {{- $dealers := partialCached "data/dealers.html" .Page -}}
 {{- $labels := $c.detailLabels -}}
@@ -56,7 +56,7 @@
           (dict "label" $labels.email "value" $email "href" (cond (ne $email "") (print "mailto:" $email) ""))
           (dict "label" $labels.workingHours "value" (delimit $hours ", "))
         }}
-        <div{{ if $i }} hidden{{ end }}>
+        <div{{ if not $i }} class="is-active"{{ end }}>
           <dl class="dealer-details">
             {{- range $details }}
             {{- $value := .value | default $c.emptyValue }}
@@ -64,7 +64,7 @@
             <div><dt>{{ .label }}</dt><dd>{{ if .href }}<a href="{{ .href | safeURL }}">{{ $value | safeHTML }}</a>{{ else }}{{ $value | safeHTML }}{{ end }}</dd></div>
             {{- end }}
           </dl>
-          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button></div>
+          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button></div>
         </div>
         {{- end }}
       </div>

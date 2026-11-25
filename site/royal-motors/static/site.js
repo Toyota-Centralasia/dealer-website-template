@@ -451,26 +451,44 @@ function carousel(view, { align = 'center', loop = false, contain = true, durati
   return api;
 }
 
-// Round dots under a carousel, one per stop: <div class="dots"> gets its buttons here.
-function dotsFor(api, box) {
+// Round dots under a carousel, one per stop: <div class="dots"> gets its buttons here. slides: how many there are without their copies.
+function dotsFor(api, box, slides = 0) {
   const draw = () => {
-    box.hidden = api.count < 2;
-    if (box.children.length !== api.count) box.innerHTML = Array.from({ length: api.count }, (_, i) => `<button type="button" aria-label="${texts.slide} ${i + 1} / ${api.count}"></button>`).join('');
-    [...box.children].forEach((b, i) => { if (i === api.index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const count = slides || api.count;
+    box.hidden = count < 2;
+    if (box.children.length !== count) box.innerHTML = Array.from({ length: count }, (_, i) => `<button type="button" aria-label="${texts.slide} ${i + 1} / ${count}"></button>`).join('');
+    [...box.children].forEach((b, i) => { if (i === api.index % count) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   };
-  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) api.to([...box.children].indexOf(b)); });
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) api.to(api.index - api.index % box.children.length + [...box.children].indexOf(b)); });
   api.on('select', draw).on('layout', draw);
   draw();
 }
 
+// ---- What moves by itself waits while out of sight, behind a dialog, focused or paused: tells whether it may move, and calls changed when that may have changed.
+function playing(el, changed) {
+  let visible = true, paused = calm.matches, focused = false;
+  const inDialog = el.closest('.dialog'), region = el.closest('[data-story]') || el.parentElement;
+  new IntersectionObserver((seen) => { visible = seen.at(-1).isIntersecting; changed(); }).observe(el);
+  document.addEventListener('dialogs', changed);
+  region.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !focused) { focused = true; changed(); } });
+  region.addEventListener('focusout', (e) => { if (focused && !region.contains(e.relatedTarget)) { focused = false; changed(); } });
+  // Moving content needs a way to stop it (WCAG 2.2.2): a button that shows itself to the keyboard.
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.className = 'story-pause';
+  const name = () => { pause.textContent = paused ? texts.play : texts.pause; };
+  pause.addEventListener('click', () => { paused = !paused; name(); if (!paused) focused = false; changed(); });
+  name();
+  el.after(pause);
+  return () => visible && !paused && !focused && !(dialogs.length && dialogs.at(-1) !== inDialog);
+}
+
 // ---- Story bar: a segment per slide; the active one fills over the slide's time and then moves the carousel on.
-// It starts half a second after a slide arrives, and waits while out of sight, behind a dialog, focused or paused.
+// It starts half a second after a slide arrives.
 function storyBar(bar, api, { duration = 5000 } = {}) {
   bar.innerHTML = api.slides.map((_, i) => `<button type="button" aria-label="${texts.slide} ${i + 1} / ${api.slides.length}"><span></span></button>`).join('');
   const segments = [...bar.children];
-  const inDialog = bar.closest('.dialog');
-  let timer = 0, visible = true, paused = calm.matches, focused = false;
-  const running = () => visible && !paused && !focused && !(dialogs.length && dialogs.at(-1) !== inDialog);
+  let timer = 0;
   const draw = (active) => segments.forEach((s, i) => {
     s.classList.toggle('is-past', i < api.index);
     s.classList.toggle('is-active', i === active);
@@ -487,19 +505,7 @@ function storyBar(bar, api, { duration = 5000 } = {}) {
     s.firstElementChild.addEventListener('transitionend', () => { if (s.classList.contains('is-active')) api.next(); });
   });
   api.on('select', restart);
-  new IntersectionObserver((seen) => { visible = seen.at(-1).isIntersecting; restart(); }).observe(bar);
-  document.addEventListener('dialogs', restart);
-  const region = bar.closest('[data-story]') || bar.parentElement;
-  region.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !focused) { focused = true; restart(); } });
-  region.addEventListener('focusout', (e) => { if (focused && !region.contains(e.relatedTarget)) { focused = false; restart(); } });
-  // Moving content needs a way to stop it (WCAG 2.2.2): a button that shows itself to the keyboard.
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'story-pause';
-  const name = () => { pause.textContent = paused ? texts.play : texts.pause; };
-  pause.addEventListener('click', () => { paused = !paused; name(); if (!paused) focused = false; restart(); });
-  name();
-  bar.after(pause);
+  const running = playing(bar, restart);
   restart();
 }
 
@@ -524,7 +530,7 @@ const scopeToCompany = (node, id) => (Array.isArray(node) ? node.map((n) => scop
 
 // Puts a form in slot and ties it to its submit button. `on` receives ready/loading/success events.
 const FORM_TAGS = { inquiry: 'general-inquiry-form', testDrive: 'test-drive-form', serviceBooking: 'service-booking-form' };
-async function mountForm(slot, button, { structure, sourceForm, payload = {}, modal = false, type = 'inquiry', company = document.body.dataset.company, on = () => {} }) {
+async function mountForm(slot, button, { structure, sourceForm, subject, payload = {}, modal = false, type = 'inquiry', company = document.body.dataset.company, on = () => {} }) {
   const turn = slot.turn = (slot.turn || 0) + 1;
   button.disabled = true;
   slot.replaceChildren();
@@ -537,7 +543,10 @@ async function mountForm(slot, button, { structure, sourceForm, payload = {}, mo
   form.setAttribute('language', document.documentElement.lang);
   form.setAttribute('disable-scroll-to-top', 'true');
   if (scoped) form.structure = scoped;
-  form.extraPayload = { website: document.body.dataset.site, sourceForm, sourcePage: location.pathname, ...payload };
+  const website = document.body.dataset.site, asked = payload.subject || subject;
+  form.extraPayload = { website, sourceForm, sourcePage: location.pathname, ...payload };
+  // The subject is all that staff see of a request in the CRM's list, so it also says which website and page.
+  if (asked && type === 'inquiry') form.extraPayload.subject = `${asked} (${website}${location.pathname})`;
   form.formReadyCallback = () => { slot.classList.add('is-ready'); button.disabled = false; on('ready'); };
   form.loadingChanges = (loading) => { setBusy(button, loading); on('loading', loading); };
   form.successCallback = (response) => { on('success', response); return true; };
@@ -549,7 +558,7 @@ async function mountForm(slot, button, { structure, sourceForm, payload = {}, mo
 // <div class="form-slot"></div><button class="btn" type="button" data-form-submit disabled><span>...</span></button></div>
 function mountEmbed(embed) {
   const d = embed.dataset;
-  return mountForm($('.form-slot', embed), $('[data-form-submit]', embed), { structure: d.form, type: d.formType, sourceForm: d.sourceForm, payload: d.payload ? JSON.parse(d.payload) : {} });
+  return mountForm($('.form-slot', embed), $('[data-form-submit]', embed), { structure: d.form, type: d.formType, sourceForm: d.sourceForm, subject: d.subject, payload: d.payload ? JSON.parse(d.payload) : {} });
 }
 const embeds = $$('[data-form]');
 if (embeds.length) {
@@ -583,7 +592,7 @@ if (formDialog) {
     openDialog(formDialog, { opener: trigger, canClose: () => !busy, onClose: () => { slot.turn++; slot.replaceChildren(); setBusy(button, false); button.disabled = true; } });
     mountForm(slot, button, {
       structure: d.structure || (oneBranch ? 'partial-consultation.json' : kind.structure),
-      sourceForm: d.sourceForm || kind.source, payload, modal: true, type: kind.type,
+      sourceForm: d.sourceForm || kind.source, subject: d.subject || $('h2', formDialog).textContent, payload, modal: true, type: kind.type,
       on: (event, value) => { if (event === 'loading') busy = value; },
     });
   });
@@ -906,28 +915,21 @@ $$('[data-faq]').forEach((faq) => {
 $$('[data-branches]').forEach((box) => {
   const map = $('[data-map]', box), tabs = $$('.dealer-tabs button', box), photos = $$('.dealer-photo', box), about = $('.dealer-about', box);
   const maps = new Map(map ? [[0, map.cloneNode(true)], ...$$('template', box).map((t) => [Number(t.dataset.branch), t.content.firstElementChild])] : []);
-  let shown = 0;
-  tabs.forEach((tab, to) => tab.addEventListener('click', async () => {
-    if (to === shown) return;
-    shown = to;
+  tabs.forEach((tab, to) => tab.addEventListener('click', () => {
+    if (tab.hasAttribute('aria-current')) return;
     tabs.forEach((t) => { if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
     if (map && maps.has(to)) map.dispatchEvent(new CustomEvent('branch', { detail: maps.get(to).cloneNode(true) }));
     photos.forEach((p, i) => { p.hidden = i !== to; });
-    const put = () => [...about.children].forEach((el, i) => { el.hidden = i !== to; });
-    if (calm.matches) return put();
-    await about.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {});
-    if (shown !== to) return;
-    put();
-    about.getAnimations().forEach((a) => a.cancel());
-    about.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 300, easing: 'cubic-bezier(0, 0, .2, 1)' });
+    [...about.children].forEach((el, i) => el.classList.toggle('is-active', i === to));
   }));
 });
 
 // ---- Map (component): CARTO tiles with the dealer's pin and its card. Drag (it coasts on), wheel, double click, pinch,
 // arrow keys and + / − move it; the pin opens its card on hover or click, and a click elsewhere or Escape closes it.
+// The card is open from the start where the map has room for both.
 // The numbers are Leaflet's, which the Next.js site used.
 $$('[data-map]').forEach((map) => {
-  const TILE = 256, LAST = 18, PAD = 24;
+  const TILE = 256, LAST = 18, PAD = 24, roomy = matchMedia('(min-width: 768px)');
   // Places are kept as they lie on the one-tile world map of zoom 0.
   const world = ({ lat, lng }) => { const sin = Math.sin(Number(lat) * Math.PI / 180); return { x: (Number(lng) + 180) / 360 * TILE, y: (.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * TILE }; };
   let home = world(map.dataset);
@@ -936,7 +938,7 @@ $$('[data-map]').forEach((map) => {
   map.insertAdjacentHTML('beforeend', `<div class="map-zoom"><button type="button" aria-label="${texts.zoom_in}">+</button><button type="button" aria-label="${texts.zoom_out}">−</button></div><div class="map-credit">© <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> | Map data © OpenStreetMap contributors</div>`);
   const tiles = map.firstElementChild, [plus, minus] = $$('.map-zoom button', map);
   const levels = [];
-  let zoom = Number(map.dataset.zoom), center = { ...home }, open = true, zooming = false, flying = false, frame = 0;
+  let zoom = Number(map.dataset.zoom), center = { ...home }, open = roomy.matches, zooming = false, flying = false, frame = 0;
 
   const corner = () => [Math.round(center.x * 2 ** zoom - map.clientWidth / 2), Math.round(center.y * 2 ** zoom - map.clientHeight / 2)];
   function place() {
@@ -1163,7 +1165,8 @@ $$('[data-map]').forEach((map) => {
     place();
     move(...(open ? cardGap() : [0, 0]));
   }
-  popup.classList.add('is-open');
+  popup.classList.toggle('is-open', open);
+  pin.setAttribute('aria-expanded', String(open));
   new ResizeObserver(frameHome).observe(map);
 
   // Another branch's map (from its own page): the card closes, the pin moves there, the map flies to it and the card opens again.
@@ -1176,7 +1179,7 @@ $$('[data-map]').forEach((map) => {
     pin.setAttribute('aria-label', name);
     pin.title = name;
     setTimeout(() => { popup.replaceChildren(...$('.map-popup', next).children); $$('.btn', popup).forEach(glow); }, 200);
-    flyTo(home, Number(next.dataset.zoom), 1.4, () => setOpen(true));
+    flyTo(home, Number(next.dataset.zoom), 1.4, () => setOpen(roomy.matches));
   });
 });
 
@@ -1281,14 +1284,24 @@ $$('[data-faces]').forEach((box) => {
 });
 
 // ========== Dealer sections ==========
-// ---- Reviews: an endless row with the middle one larger, and a dot per review.
+// ---- Reviews: an endless row with the middle one larger, and a dot per review. It moves on every five seconds, but not under the mouse or while held.
 $$('[data-reviews]').forEach((box) => {
-  const view = $('.carousel', box), count = view.firstElementChild.children.length;
+  const view = $('.carousel', box), track = view.firstElementChild, reviews = [...track.children], count = reviews.length;
+  // Copies, so that the row has no end on the widest screens either.
+  while (count > 1 && track.children.length < 16) track.append(...reviews.map((r) => r.cloneNode(true)));
   const api = carousel(view, { loop: true, contain: false, start: Math.floor(count / 2) });
   const show = () => api.slides.forEach((s, i) => { s.classList.toggle('is-active', i === api.index); s.setAttribute('aria-hidden', String(i !== api.index)); });
   api.on('select', show);
   show();
-  dotsFor(api, $('.dots', box));
+  dotsFor(api, $('.dots', box), count);
+  if (count < 2) return;
+  let timer = 0, over = false;
+  const wait = () => { clearTimeout(timer); if (running() && !over && !document.hidden && !view.classList.contains('is-held')) timer = setTimeout(api.next, 5000); };
+  const running = playing(view, wait);
+  api.on('select', wait).on('down', wait).on('up', wait);
+  view.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; wait(); });
+  view.addEventListener('pointerleave', () => { over = false; wait(); });
+  document.addEventListener('visibilitychange', wait);
 });
 
 // ---- Model finder: the options of one filter widen the match, the filters narrow it. The choice is in the address, so it can be

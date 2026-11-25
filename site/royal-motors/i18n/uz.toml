@@ -1,7 +1,7 @@
 # Menus
 nav_home = "Boş sahifa"
 nav_models = "Modellar"
-nav_all_models = "Barça modellar"
+nav_choose_model = "Model tanlaş"
 nav_promotions = "Aksiyalar"
 nav_service = "Servis"
 nav_about = "Diler haqida"

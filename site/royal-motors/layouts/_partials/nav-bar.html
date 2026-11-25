@@ -33,9 +33,6 @@
                 <a class="nav-link mega-model" href="{{ .href }}" data-category="{{ .category }}"{{ if and (gt (len $categories) 1) (ne .category $current) }} hidden{{ end }}{{ if eq .href $here }} aria-current="page"{{ end }}><span class="mega-img"><img src="{{ .image }}" alt="" width="200" height="80" loading="lazy"></span>{{ .text }}<span class="belt"></span></a>
                 {{- end }}
               </div>
-              {{- with .href }}
-              <a class="nav-link mega-all" href="{{ . }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ T "nav_all_models" }}<span class="belt"></span></a>
-              {{- end }}
             </div>
             {{- else }}
             <div class="nav-list">
@@ -74,9 +71,6 @@
               <button class="nav-link tree-toggle" type="button" aria-expanded="false" aria-controls="{{ $id }}"{{ if .active }} aria-current="true"{{ end }}>{{ .text }}</button>
               <div class="tree-panel" id="{{ $id }}"><div class="tree-clip">
                 {{- if eq .layout "models" }}
-                {{- with .href }}
-                <div class="tree-branch"><div class="tree-row"><a class="nav-link" href="{{ . }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ T "nav_all_models" }}<span class="belt"></span></a></div></div>
-                {{- end }}
                 {{- $children := .children }}
                 {{- $groups := slice }}
                 {{- range $children }}{{ if and .category (not (in $groups .category)) }}{{ $groups = $groups | append .category }}{{ end }}{{ end }}

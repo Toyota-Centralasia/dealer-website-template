@@ -74,7 +74,7 @@ description: "Rasmiy diler Toyota Royal Motors aksiyalari: Toyota Prado xaridida
             <li>{{< icon "check" >}}<span>Sertifikatlangan ustalar</span></li>
             <li>{{< icon "check" >}}<span>Avtomobil holatini tekşiriş</span></li>
             </ul>
-            <button class="btn btn--outline" type="button" data-dialog="service-booking" data-title="Toyota servisiga yoziling" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.service"><span>Servisga yoziliş</span></button>
+            <button class="btn btn--outline" type="button" data-dialog="service-booking" data-title="Toyota servisiga yoziling" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.service" data-subject="Акции: запись на сервис"><span>Servisga yoziliş</span></button>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ description: "Rasmiy diler Toyota Royal Motors aksiyalari: Toyota Prado xaridida
             <li>{{< icon "check" >}}<span>Murojaat kunida baholaş</span></li>
             <li>{{< icon "check" >}}<span>Şaffof narx</span></li>
             </ul>
-            <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Avtomobilni baholaş" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.trade-in"><span>Avtomobilni baholaş</span></button>
+            <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Avtomobilni baholaş" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.trade-in" data-subject="Акции: оценка автомобиля по trade-in"><span>Avtomobilni baholaş</span></button>
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ description: "Rasmiy diler Toyota Royal Motors aksiyalari: Toyota Prado xaridida
             <li>{{< icon "check" >}}<span>Firma sumkalar töplami</span></li>
             <li>{{< icon "check" >}}<span>Toyota Care paketi</span></li>
             </ul>
-            <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Sovğani oliş" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.gifts"><span>Sovğani oliş</span></button>
+            <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Sovğani oliş" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.gifts" data-subject="Акции: подарок"><span>Sovğani oliş</span></button>
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@ description: "Rasmiy diler Toyota Royal Motors aksiyalari: Toyota Prado xaridida
       <div class="feedback-card">
         <h3>Fikr-mulohaza</h3>
         <p class="feedback-sub">Mutaxassislarimiz siz bilan boğlanişadi</p>
-        <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.promotions.feedback">
+        <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.promotions.feedback" data-subject="Акции: отзыв или вопрос">
           <div class="form-slot"></div>
           <button class="btn" type="button" data-form-submit disabled><span>Ariza yuboriş</span></button>
         </div>
@@ -165,15 +165,15 @@ description: "Rasmiy diler Toyota Royal Motors aksiyalari: Toyota Prado xaridida
   <div class="feedback-foot" aria-hidden="true">{{< toyota-mark >}}</div>
 </section>
 
-<div class="dialog promo-dialog" id="promo-fuel-voucher" role="dialog" aria-modal="true" aria-labelledby="promo-fuel-voucher-title" hidden>
+<div class="dialog" id="promo-fuel-voucher" role="dialog" aria-modal="true" aria-labelledby="promo-fuel-voucher-title" hidden>
   <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel promo-panel" tabindex="-1">
-    <button class="promo-close" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
-    <h2 id="promo-fuel-voucher-title">Yoqilği vauçeri</h2>
-    <div></div>
-    <div class="promo-panel-body">
-      <div class="promo-prose"><p class="lead">Toyota Prado xarid qilganda — <strong>24.000.000 UZS</strong> lik benzin vauçeri.</p><p>Avtomobillar soni va aksiya muddati çeklangan. Batafsil — Toyota Royal Motors dilerlik markazlarida.</p></div>
-      <button class="btn" type="button" data-dialog="contact-us" data-title="Yoqilği vauçeri" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.fuel-voucher"><span>Biz bilan boğlaniş</span></button>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/fuel-voucher.avif" alt="Toyota Land Cruiser Prado va Toyota Prado xaridida 24.000.000 UZS lik benzin vauçeri" width="1920" height="1136" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="promo-fuel-voucher-title">Yoqilği vauçeri</h2>
+      <div class="story-body"><p>Toyota Prado xarid qilganda — <strong>24.000.000 UZS</strong> lik benzin vauçeri.</p><p>Avtomobillar soni va aksiya muddati çeklangan. Batafsil — Toyota Royal Motors dilerlik markazlarida.</p></div>
+      <button class="btn" type="button" data-dialog="contact-us" data-title="Yoqilği vauçeri" data-submit="Ariza yuboriş" data-source-form="dealer.promotions.fuel-voucher" data-subject="Акции: топливный ваучер"><span>Biz bilan boğlaniş</span></button>
     </div>
   </div>
 </div>

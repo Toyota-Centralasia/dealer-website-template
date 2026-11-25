@@ -117,7 +117,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
         {{- end }}
       </nav>
       {{- range $t, $trim := $trims }}
-      <button class="btn" type="button" data-trim="{{ $t }}"{{ if $t }} hidden{{ end }} data-dialog="{{ .cta.action }}" data-title="{{ .cta.modalTitle }}" data-submit="{{ .cta.modalButtonText }}" data-source-form="dealer.model.specs" data-payload="{{ .ticket }}"><span>{{ .cta.text }}</span></button>
+      <button class="btn" type="button" data-trim="{{ $t }}"{{ if $t }} hidden{{ end }} data-dialog="{{ .cta.action }}" data-title="{{ .cta.modalTitle }}" data-submit="{{ .cta.modalButtonText }}" data-source-form="dealer.model.specs" data-subject="Страница модели: комплектация" data-payload="{{ .ticket }}"><span>{{ .cta.text }}</span></button>
       {{- end }}
     </div>
     <div class="ks-card ks-engine">
@@ -224,7 +224,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
       {{ partial "icons/toyota.html" }}
       <h2>{{ $f.title }}</h2>
       <p class="inquiry-sub">{{ $f.subtitle }}</p>
-      <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.model.consultation" data-payload="{{ merge $m.ticket (dict "companyId" site.Params.companyId) | jsonify }}">
+      <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.model.consultation" data-subject="Страница модели: консультация" data-payload="{{ merge $m.ticket (dict "companyId" site.Params.companyId) | jsonify }}">
         <div class="form-slot"></div>
         <button class="btn" type="button" data-form-submit disabled><span>{{ $f.buttonText }}</span></button>
       </div>

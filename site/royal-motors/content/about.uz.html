@@ -10,7 +10,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
       <div class="line-content"><div class="banner-mobile-title" role="heading" aria-level="1">Toyota Royal Motors</div><span class="line-after" aria-hidden="true"></span></div>
       <div class="banner-mobile-desc"><p>Özbekistondagi Toyota rasmiy dileri — biz siz bilan birga rivojlanamiz.</p></div>
       <div class="banner-mobile-ctas banner-mobile-ctas--two">
-        <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Biz bilan boğlaniş" data-submit="Yuboriş" data-source-form="dealer.about.hero"><span>Biz bilan boğlaniş</span></button>
+        <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Biz bilan boğlaniş" data-submit="Yuboriş" data-source-form="dealer.about.hero" data-subject="О дилере: связаться с нами"><span>Biz bilan boğlaniş</span></button>
         <button class="btn" type="button" data-dialog="test-drive" data-title="Test-drayvga yoziliş" data-submit="Ariza yuboriş" data-source-form="dealer.about.hero"><span>Test-drayvga yoziliş</span></button>
       </div>
     </div>
@@ -20,7 +20,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <h1>Toyota Royal Motors</h1>
         <div class="banner-ctas national-ctas">
           <button class="btn btn--squeeze" type="button" data-dialog="test-drive" data-title="Test-drayvga yoziliş" data-submit="Ariza yuboriş" data-source-form="dealer.about.hero"><span>Test-drayvga yoziliş</span></button>
-          <button class="btn btn--squeeze btn--outline" type="button" data-dialog="contact-us" data-title="Biz bilan boğlaniş" data-submit="Yuboriş" data-source-form="dealer.about.hero"><span>Biz bilan boğlaniş</span></button>
+          <button class="btn btn--squeeze btn--outline" type="button" data-dialog="contact-us" data-title="Biz bilan boğlaniş" data-submit="Yuboriş" data-source-form="dealer.about.hero" data-subject="О дилере: связаться с нами"><span>Biz bilan boğlaniş</span></button>
         </div>
       </div>
     </div>
@@ -90,7 +90,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">01</span>
         <h3>Toyota<br>tanlang</h3>
         <p>Modellar qatori bilan tanişing va öz avtomobilingizni toping.</p>
-        <a class="journey-more" href="/uz/models" aria-label="Batafsil: Toyota tanlang">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-1" aria-haspopup="dialog" aria-label="Batafsil: Toyota tanlang">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-1.avif" alt="Toyota dilerlik markazi taşqaridan" width="220" height="192" loading="lazy">
     </li>
@@ -100,7 +100,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">02</span>
         <h3>Şourumga<br>taşrif buyuring</h3>
         <p>Professional maslahat va barça savollarga javob oling.</p>
-        <a class="journey-more" href="/uz/contacts#branches" aria-label="Batafsil: şourumga taşrif buyuring">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-2" aria-haspopup="dialog" aria-label="Batafsil: şourumga taşrif buyuring">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-2.avif" alt="Avtomobillar va dam oliş zonasi bölgan Toyota şourumi" width="220" height="192" loading="lazy">
     </li>
@@ -110,7 +110,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">03</span>
         <h3>Test-drayvdan<br>öting</h3>
         <p>Rulda Toyota qulayligi, dinamikasi va texnologiyalarini baholang.</p>
-        <a class="journey-more" href="/uz/#test-drive" aria-label="Batafsil: test-drayvdan öting">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-3" aria-haspopup="dialog" aria-label="Batafsil: test-drayvdan öting">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-3.avif" alt="Safar vaqtida Toyota rulidagi haydovçi qöllari" width="220" height="192" loading="lazy">
     </li>
@@ -120,7 +120,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">04</span>
         <h3>Servis<br>yordami</h3>
         <p>Toyota xizmatini bizga işoning.</p>
-        <a class="journey-more" href="/uz/service" aria-label="Batafsil: servis yordami">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-4" aria-haspopup="dialog" aria-label="Batafsil: servis yordami">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-4.avif" alt="Toyota mexanigi avtomobil dvigatelini körikdan ötkazmoqda" width="222" height="194" loading="lazy">
     </li>
@@ -130,7 +130,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">05</span>
         <h3>Avtokredit<br>dasturlari</h3>
         <p>Avtomobil xaridi uçun qulay moliyalaştiriş dasturini tanlang.</p>
-        <a class="journey-more" href="{{< model-link "land-cruiser-300" >}}#prices" aria-label="Batafsil: avtokredit dasturlari">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-5" aria-haspopup="dialog" aria-label="Batafsil: avtokredit dasturlari">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-5.avif" alt="Kulrang Toyota avtomobili çiroği yaqindan" width="220" height="192" loading="lazy">
     </li>
@@ -140,7 +140,7 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
         <span class="journey-no" aria-hidden="true">06</span>
         <h3>Aksessuarlar<br>va topşiriş</h3>
         <p>Tanlangan aksessuarlarni örnatamiz va avtomobilni topşirişga tayyorlaymiz.</p>
-        <a class="journey-more" href="/uz/service#parts" aria-label="Batafsil: aksessuarlar va topşiriş">Batafsil{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-6" aria-haspopup="dialog" aria-label="Batafsil: aksessuarlar va topşiriş">Batafsil{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-6.avif" alt="Mijozlar qizil bantli yangi Toyota avtomobili kalitlarini olmoqda" width="220" height="192" loading="lazy">
     </li>
@@ -307,3 +307,81 @@ description: "Toyota Royal Motors — Özbekistondagi Toyota rasmiy dileri: komp
     </article>
   </div>
 </section>
+
+<div class="dialog" id="journey-1" role="dialog" aria-modal="true" aria-labelledby="journey-1-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/trade-in-dealership.avif" alt="Toyota dilerlik markazi oldida maslahatçi va mijozlar" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-1-title">Toyota tanlang</h2>
+      <div class="story-body"><p>Hayot tarzingiz, byudjetingiz va yönalişlaringizga mos Toyotani tanlang.</p><ul><li>Modellar va komplektatsiyalarni maslahatçi bilan soliştiriş</li><li>Avtomobilni şourumda körib çiqiş va savollarga javoblar</li><li>Rang, jihozlaniş va aksessuarlarni tanlaşda yordam</li></ul><p>Maslahatçi har bir model haqida sözlab beradi va benzinli yoki gibrid versiyani tanlaşga yordam beradi.</p></div>
+      <a class="btn" href="/uz/models"><span>Model tanlaş</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-2" role="dialog" aria-modal="true" aria-labelledby="journey-2-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/discount-showroom.avif" alt="Toyota şourumida Land Cruiser 300" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-2-title">Şourumga taşrif buyuring</h2>
+      <div class="story-body"><p>Avtomobillar bilan jonli tanişing va barça savollarni mutaxassis bilan muhokama qiling.</p><ul><li>Içi va taşqarisini körib çiqiş mumkin bölgan avtomobillar</li><li>Şoşilmasdan şaxsiy maslahat</li><li>Qulay kutiş zonasi</li></ul><p>Eng yaqin dilerlik markazini tanlang: manzillar, telefonlar va iş vaqti aloqa sahifasida körsatilgan.</p></div>
+      <a class="btn" href="/uz/contacts#branches"><span>Dilerlik markazlari</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-3" role="dialog" aria-modal="true" aria-labelledby="journey-3-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/home/hero/rav4.avif" alt="Tabiat qöynida Toyota RAV4 yonidagi oila" width="1920" height="1128" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-3-title">Test-drayvdan öting</h2>
+      <div class="story-body"><p>Rulda Toyota xarakterini his qiling: yölda hammasi yanada tuşunarli böladi.</p><ul><li>Model va qulay vaqtni tanlang</li><li>Haydovçilik guvohnomasini özingiz bilan oling</li><li>Maslahatçi bilan birga marşrut böylab yuring</li></ul><p>Safardan keyin maslahatçi savollarga javob beradi va komplektatsiyani tanlaşga yordam beradi.</p></div>
+      <a class="btn" href="/uz/#test-drive"><span>Test-drayvga yoziliş</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-4" role="dialog" aria-modal="true" aria-labelledby="journey-4-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/service-workshop.avif" alt="Servis zonasida Land Cruiser Prado va Toyota mexanigi" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-4-title">Servis yordami</h2>
+      <div class="story-body"><p>Xariddan keyin ham Toyotangiz haqida ğamxörlik qilamiz: rejali xizmatdan ta’mirlaşgaça.</p><ul><li>Toyota reglamenti böyiça rejali xizmat körsatiş</li><li>Firma uskunalarida diagnostika</li><li>Original ehtiyot qismlar va materiallar</li></ul><p>Oldindan yoziling, biz kelişingizga joy va kerakli ehtiyot qismlarni tayyorlab qöyamiz.</p></div>
+      <a class="btn" href="/uz/service"><span>Servis xizmatlari</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-5" role="dialog" aria-modal="true" aria-labelledby="journey-5-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/trade-in-consultation.avif" alt="Toyota Camry yonida maslahatçi va mijozlar" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-5-title">Avtokredit dasturlari</h2>
+      <div class="story-body"><p>Aynan sizga mos moliyalaştiriş dasturini tanlang.</p><ul><li>Boşlanğiç tölov va muddatingizga mos tölovni hisoblaş</li><li>Hujjatlarni yiğişda yordam</li><li>Avtomobilni olguningizgaça hamrohlik</li></ul><p>Aniq şartlar bank va modelga boğliq. Dastlabki hisobni kalkulyatorda amalga oşirişingiz mumkin.</p></div>
+      <a class="btn" href="{{< model-link "land-cruiser-300" >}}#prices"><span>Tölovni hisoblaş</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-6" role="dialog" aria-modal="true" aria-labelledby="journey-6-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Yopiş" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/gifts-shelf.avif" alt="Toyota aksessuarlari qöyilgan javon" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-6-title">Aksessuarlar va topşiriş</h2>
+      <div class="story-body"><p>Avtomobilni topşirişga tayyorlaymiz va siz tanlagan hamma narsani örnatamiz.</p><ul><li>Original aksessuarlarni örnatiş</li><li>Topşirişdan oldin avtomobilni tekşiriş</li><li>Funksiyalar va sozlamalar bilan tanişiş</li></ul><p>Topşiriş kuni maslahatçi avtomobilning asosiy funksiyalarini körsatadi hamda hujjatlar va kalitlarni topşiradi.</p></div>
+      <a class="btn" href="/uz/service#parts"><span>Aksessuarlarni köriş</span></a>
+    </div>
+  </div>
+</div>

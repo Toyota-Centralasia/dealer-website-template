@@ -33,7 +33,7 @@
       </ul>
       <div class="lineup-card-ctas">
         <a class="btn btn--outline" href="{{ .href }}" aria-label="{{ $c.ctaText }}: {{ .name }}"><span>{{ $c.ctaText }}</span></a>
-        <button class="btn btn--outline" type="button" data-dialog="{{ $cta.action }}" data-title="{{ $cta.modalTitle }}" data-submit="{{ $cta.modalButtonText }}" data-source-form="dealer.models.grid" data-payload="{{ .ticket | jsonify }}" aria-label="{{ $cta.text }}: {{ .name }}"><span>{{ $cta.text }}</span></button>
+        <button class="btn btn--outline" type="button" data-dialog="{{ $cta.action }}" data-title="{{ $cta.modalTitle }}" data-submit="{{ $cta.modalButtonText }}" data-source-form="dealer.models.grid" data-subject="Подбор модели: карточка модели" data-payload="{{ .ticket | jsonify }}" aria-label="{{ $cta.text }}: {{ .name }}"><span>{{ $cta.text }}</span></button>
       </div>
     </div>
   </li>

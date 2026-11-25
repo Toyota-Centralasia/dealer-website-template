@@ -1,7 +1,7 @@
 # Menus
 nav_home = "Главная"
 nav_models = "Модели"
-nav_all_models = "Все модели"
+nav_choose_model = "Подбор модели"
 nav_promotions = "Акции"
 nav_service = "Сервис"
 nav_about = "О Дилере"

@@ -10,7 +10,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
       <div class="line-content"><div class="banner-mobile-title" role="heading" aria-level="1">Toyota Royal Motors</div><span class="line-after" aria-hidden="true"></span></div>
       <div class="banner-mobile-desc"><p>Официальный дилер Toyota в Узбекистане — мы развиваемся вместе с вами.</p></div>
       <div class="banner-mobile-ctas banner-mobile-ctas--two">
-        <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Связаться с нами" data-submit="Отправить" data-source-form="dealer.about.hero"><span>Связаться с нами</span></button>
+        <button class="btn btn--outline" type="button" data-dialog="contact-us" data-title="Связаться с нами" data-submit="Отправить" data-source-form="dealer.about.hero" data-subject="О дилере: связаться с нами"><span>Связаться с нами</span></button>
         <button class="btn" type="button" data-dialog="test-drive" data-title="Записаться на тест-драйв" data-submit="Отправить заявку" data-source-form="dealer.about.hero"><span>Записаться на тест-драйв</span></button>
       </div>
     </div>
@@ -20,7 +20,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <h1>Toyota Royal Motors</h1>
         <div class="banner-ctas national-ctas">
           <button class="btn btn--squeeze" type="button" data-dialog="test-drive" data-title="Записаться на тест-драйв" data-submit="Отправить заявку" data-source-form="dealer.about.hero"><span>Записаться на тест-драйв</span></button>
-          <button class="btn btn--squeeze btn--outline" type="button" data-dialog="contact-us" data-title="Связаться с нами" data-submit="Отправить" data-source-form="dealer.about.hero"><span>Связаться с нами</span></button>
+          <button class="btn btn--squeeze btn--outline" type="button" data-dialog="contact-us" data-title="Связаться с нами" data-submit="Отправить" data-source-form="dealer.about.hero" data-subject="О дилере: связаться с нами"><span>Связаться с нами</span></button>
         </div>
       </div>
     </div>
@@ -90,7 +90,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">01</span>
         <h3>Выберите<br>Toyota</h3>
         <p>Ознакомьтесь с модельным рядом и найдите свой автомобиль.</p>
-        <a class="journey-more" href="/ru/models" aria-label="Подробнее: выберите Toyota">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-1" aria-haspopup="dialog" aria-label="Подробнее: выберите Toyota">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-1.avif" alt="Дилерский центр Toyota снаружи" width="220" height="192" loading="lazy">
     </li>
@@ -100,7 +100,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">02</span>
         <h3>Посетите<br>шоурум</h3>
         <p>Получите профессиональную консультацию и ответы на все вопросы.</p>
-        <a class="journey-more" href="/ru/contacts#branches" aria-label="Подробнее: посетите шоурум">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-2" aria-haspopup="dialog" aria-label="Подробнее: посетите шоурум">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-2.avif" alt="Шоурум Toyota с автомобилями и зоной отдыха" width="220" height="192" loading="lazy">
     </li>
@@ -110,7 +110,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">03</span>
         <h3>Пройдите<br>тест-драйв</h3>
         <p>Оцените комфорт, динамику и технологии Toyota за рулём.</p>
-        <a class="journey-more" href="/ru/#test-drive" aria-label="Подробнее: пройдите тест-драйв">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-3" aria-haspopup="dialog" aria-label="Подробнее: пройдите тест-драйв">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-3.avif" alt="Руки водителя на руле Toyota во время поездки" width="220" height="192" loading="lazy">
     </li>
@@ -120,7 +120,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">04</span>
         <h3>Сервисная<br>поддержка</h3>
         <p>Доверьте обслуживание вашей Toyota нам.</p>
-        <a class="journey-more" href="/ru/service" aria-label="Подробнее: сервисная поддержка">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-4" aria-haspopup="dialog" aria-label="Подробнее: сервисная поддержка">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-4.avif" alt="Механик Toyota осматривает двигатель автомобиля" width="222" height="194" loading="lazy">
     </li>
@@ -130,7 +130,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">05</span>
         <h3>Программы<br>автокредита</h3>
         <p>Выберите удобную программу финансирования для покупки автомобиля.</p>
-        <a class="journey-more" href="{{< model-link "land-cruiser-300" >}}#prices" aria-label="Подробнее: программы автокредита">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-5" aria-haspopup="dialog" aria-label="Подробнее: программы автокредита">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-5.avif" alt="Фара серого автомобиля Toyota крупным планом" width="220" height="192" loading="lazy">
     </li>
@@ -140,7 +140,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">06</span>
         <h3>Аксессуары<br>и выдача</h3>
         <p>Мы установим выбранные аксессуары и подготовим автомобиль к выдаче.</p>
-        <a class="journey-more" href="/ru/service#parts" aria-label="Подробнее: аксессуары и выдача">Подробнее{{< icon "chevron-right" >}}</a>
+        <button class="journey-more" type="button" data-open="journey-6" aria-haspopup="dialog" aria-label="Подробнее: аксессуары и выдача">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
       <img src="/media/about/journey-6.avif" alt="Клиенты получают ключи от нового автомобиля Toyota с красным бантом" width="220" height="192" loading="lazy">
     </li>
@@ -307,3 +307,81 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
     </article>
   </div>
 </section>
+
+<div class="dialog" id="journey-1" role="dialog" aria-modal="true" aria-labelledby="journey-1-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/trade-in-dealership.avif" alt="Консультант и клиенты перед дилерским центром Toyota" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-1-title">Выберите Toyota</h2>
+      <div class="story-body"><p>Подберите Toyota, которая подходит вашему образу жизни, бюджету и маршрутам.</p><ul><li>Сравнение моделей и комплектаций с консультантом</li><li>Осмотр автомобиля в шоуруме и ответы на вопросы</li><li>Помощь в выборе цвета, оснащения и аксессуаров</li></ul><p>Консультант расскажет о каждой модели и поможет выбрать бензиновую или гибридную версию.</p></div>
+      <a class="btn" href="/ru/models"><span>Подобрать модель</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-2" role="dialog" aria-modal="true" aria-labelledby="journey-2-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/discount-showroom.avif" alt="Land Cruiser 300 в шоуруме Toyota" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-2-title">Посетите шоурум</h2>
+      <div class="story-body"><p>Познакомьтесь с автомобилями вживую и обсудите все вопросы со специалистом.</p><ul><li>Автомобили, которые можно осмотреть внутри и снаружи</li><li>Персональная консультация без спешки</li><li>Удобная зона ожидания</li></ul><p>Выберите ближайший дилерский центр: адреса, телефоны и часы работы указаны на странице контактов.</p></div>
+      <a class="btn" href="/ru/contacts#branches"><span>Дилерские центры</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-3" role="dialog" aria-modal="true" aria-labelledby="journey-3-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/home/hero/rav4.avif" alt="Семья рядом с Toyota RAV4 на природе" width="1920" height="1128" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-3-title">Пройдите тест-драйв</h2>
+      <div class="story-body"><p>Почувствуйте характер Toyota за рулём: в дороге всё становится понятнее.</p><ul><li>Выберите модель и удобное время</li><li>Возьмите с собой водительское удостоверение</li><li>Проедьте по маршруту вместе с консультантом</li></ul><p>После поездки консультант ответит на вопросы и поможет подобрать комплектацию.</p></div>
+      <a class="btn" href="/ru/#test-drive"><span>Записаться на тест-драйв</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-4" role="dialog" aria-modal="true" aria-labelledby="journey-4-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/service-workshop.avif" alt="Land Cruiser Prado и механик Toyota в зоне сервиса" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-4-title">Сервисная поддержка</h2>
+      <div class="story-body"><p>Мы заботимся о вашей Toyota и после покупки: от планового обслуживания до ремонта.</p><ul><li>Плановое обслуживание по регламенту Toyota</li><li>Диагностика на фирменном оборудовании</li><li>Оригинальные запчасти и материалы</li></ul><p>Запишитесь заранее, и мы подготовим место и нужные запчасти к вашему приезду.</p></div>
+      <a class="btn" href="/ru/service"><span>Услуги сервиса</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-5" role="dialog" aria-modal="true" aria-labelledby="journey-5-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/trade-in-consultation.avif" alt="Консультант и клиенты рядом с Toyota Camry" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-5-title">Программы автокредита</h2>
+      <div class="story-body"><p>Подберите программу финансирования, которая подходит именно вам.</p><ul><li>Расчёт платежа под ваш первоначальный взнос и срок</li><li>Помощь со сбором документов</li><li>Сопровождение до получения автомобиля</li></ul><p>Точные условия зависят от банка и модели. Предварительный расчёт можно сделать в калькуляторе.</p></div>
+      <a class="btn" href="{{< model-link "land-cruiser-300" >}}#prices"><span>Рассчитать платёж</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="journey-6" role="dialog" aria-modal="true" aria-labelledby="journey-6-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel story-dialog" tabindex="-1">
+    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <div class="story-img"><img src="/media/promotions/gifts-shelf.avif" alt="Полка с аксессуарами Toyota" width="1400" height="782" loading="lazy"></div>
+    <div class="story-text">
+      <h2 id="journey-6-title">Аксессуары и выдача</h2>
+      <div class="story-body"><p>Подготовим автомобиль к выдаче и установим всё, что вы выбрали.</p><ul><li>Установка оригинальных аксессуаров</li><li>Проверка автомобиля перед выдачей</li><li>Знакомство с функциями и настройками</li></ul><p>В день выдачи консультант покажет основные функции автомобиля и передаст документы и ключи.</p></div>
+      <a class="btn" href="/ru/service#parts"><span>Смотреть аксессуары</span></a>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-{{- /* The navigation component. Its links are the "main" menu in hugo.toml, named by nav_<identifier> in i18n/<language>.toml; a link shows once its page exists. An entry with params.live = "models" gets its submenu from VOLTS, with a link to its own page in it. The bar (nav-bar.html) is drawn twice: over the page's banner, and as the white header that slides in while scrolling up. */ -}}
+{{- /* The navigation component. Its links are the "main" menu in hugo.toml, named by nav_<identifier> in i18n/<language>.toml; a link shows once its page exists. An entry with params.live = "models" gets its submenu from VOLTS. The bar (nav-bar.html) is drawn twice: over the page's banner, and as the white header that slides in while scrolling up. */ -}}
 {{- $page := . -}}
 {{- $here := partial "href.html" $page -}}
 {{- $items := slice -}}

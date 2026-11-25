@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- if $hidden }}
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex{{ if site.Params.noindex }}, nofollow{{ end }}">
 {{- end }}
 <title>{{ if .IsHome }}{{ .Title | default site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Description }}">
