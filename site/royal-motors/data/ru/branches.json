@@ -1,8 +1,8 @@
 {
   "panelTitle": "Toyota Royal Motors",
-  "flag": "/media/site/uz-flag.avif",
+  "flag": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/uz-flag.avif",
   "flagAlt": "Флаг Узбекистана",
-  "fallbackImage": "/media/about/hero.avif",
+  "fallbackImage": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif",
   "branchImageAlt": "Дилерский центр {branch} — фасад автосалона",
   "fallbackCardDescription": "Официальный дилер Toyota — продажа автомобилей, сервисное обслуживание и оригинальные запчасти.",
   "zoom": 13,

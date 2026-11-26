@@ -1,8 +1,8 @@
 {
   "panelTitle": "Toyota Royal Motors",
-  "flag": "/media/site/uz-flag.avif",
+  "flag": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/uz-flag.avif",
   "flagAlt": "Özbekiston bayroği",
-  "fallbackImage": "/media/about/hero.avif",
+  "fallbackImage": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif",
   "branchImageAlt": "{branch} dilerlik markazi — avtosalon fasadi",
   "fallbackCardDescription": "Toyotaning rasmiy dileri — avtomobillar sotuvi, servis xizmati va original ehtiyot qismlar.",
   "zoom": 13,

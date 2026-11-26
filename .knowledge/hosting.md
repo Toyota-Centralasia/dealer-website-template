@@ -55,7 +55,7 @@ seen on its `workers.dev` address.
 2. One change with:
    - `wrangler.jsonc`: `"routes": [{ "pattern": "<site>.toyota-centralasia.com", "custom_domain": true }]`;
    - `hugo.toml`: without `noindex` and the comment above it;
-   - `static/media/site/share.jpg`;
+   - a share image, `site/share.jpg` with the media command, when it isn't there;
    - `AGENTS.md` and `README.md`: the site's line in the table.
 3. Wait for its build. If the build says the address was skipped, add it to the Worker in Cloudflare (Settings, Domains & Routes).
 4. Check the home page, a page with its last slash (`/ru/service/`), a page without a language (`/service`), a model page and a form. Give Google

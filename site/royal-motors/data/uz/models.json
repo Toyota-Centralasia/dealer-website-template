@@ -10,7 +10,7 @@
   "specs": [
     {
       "key": "fuel",
-      "icon": "/media/site/spec-icons/engine-type.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine-type.avif",
       "template": "{value}",
       "values": {
         "Hybrid": "Gibrid",
@@ -24,17 +24,17 @@
     },
     {
       "key": "seats",
-      "icon": "/media/site/spec-icons/seats.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
       "template": "{value} kişi"
     },
     {
       "key": "engine",
-      "icon": "/media/site/spec-icons/engine.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
       "template": "{value}"
     },
     {
       "key": "transmission",
-      "icon": "/media/site/spec-icons/transmission.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
       "template": "{value}",
       "values": {
         "#AT": "Avtomat",
@@ -45,12 +45,12 @@
     },
     {
       "key": "fuelConsumption",
-      "icon": "/media/site/spec-icons/fuel-consumption.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
       "template": "{value} l / 100 km"
     },
     {
       "key": "power",
-      "icon": "/media/site/spec-icons/power.avif",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
       "template": "{value} ot kuçi"
     }
   ],

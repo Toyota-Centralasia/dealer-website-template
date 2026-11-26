@@ -10,6 +10,11 @@ export const nibRoot = join(site, '.nib');
 export const siteRoot = () => site;
 export const HUGO_MIN = [0, 158];
 
+// The media storage (Cloudflare R2), one folder per dealer, and shared/ for the pictures site.css and site.js use. New media waits in
+// media/<site>/ or media/shared/, which Git ignores, until the send uploads it.
+export const MEDIA = 'https://media.toyota-centralasia.com/dealer-websites';
+export const mediaDir = (name) => join(site, 'media', name);
+
 export function run(cmd, args, opts = {}) {
   // Windows opens a window for every command a background job runs unless it is hidden; a hidden one can't ask for a password.
   const r = spawnSync(cmd, args, { encoding: 'utf8', windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, ...opts });

@@ -8,8 +8,8 @@ passwords, no money amounts, no personal data.
 
 | Item | What | State |
 |---|---|---|
-| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-25 |
-| [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-25 |
+| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-26 |
+| [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-26 |
 | [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-11-25, Royal Motors is connected |
 
 States: `active`, `waiting`, `done`, `proposed`, `reference`, `superseded`. Add or update a row in the same
@@ -22,7 +22,9 @@ The same as the TCA websites' (`Toyota-Centralasia/TCA-Website`, which these sit
 - 2026-11-25: many sites in one repo, each a complete Hugo site in `site/<site>/`. Unlike the TCA websites they share one design: the design
   files are the same in every site, copied by `scripts/mirror.mjs`, and the check compares the sites ("One design, every dealer" in `AGENTS.md`).
 - 2026-11-25: people with write access publish by merging or by pushing straight to `main`, whichever they choose, without a review.
-- 2026-11-25: optimized media is kept in the repo, in each site's `static/media/`, because there is no storage yet.
+- 2026-11-26: the media storage is Cloudflare R2, one folder per dealer, `https://media.toyota-centralasia.com/dealer-websites/<site>/`, named in each `hugo.toml`
+  (`params.media`) so the layouts stay the same for every dealer; `shared/` holds what `site.css` and `site.js` use. It is locked, so a file
+  there is never replaced or deleted. The former `/media/...` addresses redirect there (`static/_redirects`).
 - 2026-11-25: every site is kept out of search engines (`noindex` under `[params]` in its `hugo.toml`, which also empties its sitemaps) until
   its launch.
 - 2026-11-25: no `CLAUDE.md`. Claude Code reads `AGENTS.md`, which imports the rules.

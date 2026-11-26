@@ -1,6 +1,6 @@
-import { git, run, siteRoot, siteDir, sites, defaultBranch, conflicts } from './lib.mjs';
-import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { git, run, siteRoot, siteDir, sites, defaultBranch, conflicts, MEDIA, mediaDir } from './lib.mjs';
+import { join, relative } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const words = process.argv.slice(2), now = words[0] === '--now';
@@ -22,6 +22,48 @@ const stopOnFailedCheck = () => {
 stopOnConflict();
 stopOnFailedCheck();
 
+const repo = git('remote', 'get-url', 'origin').out.match(/github\.com[:/](.+?)(?:\.git)?\/?$/)?.[1];
+if (!repo) stop('ERROR origin is not a GitHub repo');
+
+// New media goes to the storage before anything is committed, uploaded by the media Action so no key is on this computer.
+const mediaRoot = join(root, 'media');
+const unsent = existsSync(mediaRoot) ? readdirSync(mediaRoot, { recursive: true }).map((f) => join(mediaRoot, f)).filter((f) => statSync(f).isFile()) : [];
+if (unsent.length) {
+  if (run('gh', ['api', `repos/${repo}`, '--jq', '.permissions.push']).out !== 'true') stop('MEDIA FAILED no push access');
+  const tag = `media-${Date.now()}`;
+  const archive = `temp/${tag}.tar.gz`;
+  mkdirSync(join(root, 'temp'), { recursive: true });
+  if (!run('tar', ['-czf', archive, 'media'], { cwd: root }).ok) stop('MEDIA FAILED could not pack the files');
+  const release = run('gh', ['release', 'create', tag, archive, '--repo', repo, '--draft', '--title', tag, '--notes', 'New media for the storage; the media Action removes this.']);
+  rmSync(join(root, archive), { force: true });
+  if (!release.ok) stop(`MEDIA FAILED ${release.err}`);
+  const started = run('gh', ['workflow', 'run', 'media.yml', '--repo', repo, '-f', `tag=${tag}`]);
+  if (!started.ok) { run('gh', ['release', 'delete', tag, '--repo', repo, '--yes']); stop(`MEDIA FAILED ${started.err}`); }
+  let id = '';
+  for (let i = 0; i < 40 && !id; i++) {
+    await sleep(3000);
+    id = run('gh', ['run', 'list', '--repo', repo, '--workflow', 'media.yml', '--limit', '20', '--json', 'databaseId,displayTitle', '--jq', `.[] | select(.displayTitle == "${tag}") | .databaseId`]).out;
+  }
+  if (!id) stop('MEDIA FAILED the upload did not start on GitHub; nothing was committed');
+  if (!run('gh', ['run', 'watch', id, '--repo', repo, '--exit-status', '--interval', '5']).ok) {
+    const used = [...run('gh', ['run', 'view', id, '--repo', repo, '--log-failed']).out.matchAll(/USED (\S+\/\S+)/g)].map((m) => m[1]);
+    stop(used.length ? `MEDIA FAILED a name already used: ${used.join(' ')}` : 'MEDIA FAILED the upload did not finish; nothing was committed');
+  }
+  for (const f of unsent) {
+    const [site, ...path] = relative(mediaRoot, f).split(/[\\/]/);
+    const local = new RegExp(`(?<![\\w./-])/media/${path.join('/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w.-])`, 'g');
+    const sources = (site === 'shared' ? sites() : [site]).flatMap((s) => readdirSync(siteDir(s), { recursive: true }).map((p) => join(siteDir(s), p))).filter((p) => /\.(html|json|toml|css|js|xml|txt)$/.test(p) && !/[\\/]public[\\/]/.test(p) && statSync(p).isFile());
+    for (const p of sources) {
+      const text = readFileSync(p, 'utf8');
+      const linked = text.replace(local, `${MEDIA}/${site}/${path.join('/')}`);
+      if (linked !== text) writeFileSync(p, linked);
+    }
+    rmSync(f);
+  }
+  rmSync(mediaRoot, { recursive: true, force: true });
+  console.log(`MEDIA SENT ${unsent.length}`);
+}
+
 let branch = git('branch', '--show-current').out;
 if (branch === main) {
   const slug = message.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 4).join('-').slice(0, 24).replace(/-$/, '') || 'changes';
@@ -38,8 +80,6 @@ if (git('diff', '--cached', '--quiet').ok === false) {
 
 if (!git('fetch', '--quiet', 'origin').ok) stop('OFFLINE could not reach GitHub; your changes are saved on this computer. Try again when online.');
 
-const repo = git('remote', 'get-url', 'origin').out.match(/github\.com[:/](.+?)(?:\.git)?\/?$/)?.[1];
-if (!repo) stop('ERROR origin is not a GitHub repo');
 const access = run('gh', ['api', `repos/${repo}`, '--jq', '.permissions.push']);
 if (access.missing) stop('ERROR GitHub CLI (gh) is not installed; run the setup again.');
 if (!access.ok) stop(`ERROR could not read this account's access to ${repo}: ${access.err}`);

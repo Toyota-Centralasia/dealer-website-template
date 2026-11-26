@@ -56,7 +56,7 @@ A dealer's address is `https://<site>.toyota-centralasia.com`: `baseURL` in `hug
 | `content/` | The pages, one file per language: `service.uz.html`, `service.ru.html` | The same pages, sections and classes; the dealer's own words and photos |
 | `data/<language>/`, `data/rates.json` | Labels of the live sections (models, branches, calculator); the banks' rate sheets | The same keys |
 | `i18n/<language>.toml` | Every text of the frame: menu names (`nav_<identifier>`), footer, form dialogs, button labels | The same keys |
-| `static/media/` | Photos; `media/site/` holds the frame's own images (logo, flags, icons) | No |
+| `params.media` in `hugo.toml` | The dealer's folder in the media storage, where its photos and the frame's own images (`site/`: logo, flags, icons, share image) are | No |
 | `static/forms/` | The Tickets forms' structures, for the dealer's country | No |
 | `hugo.toml` | Address, languages, menus, email, social links; `companyId` and `countryId` | The same menus |
 | `wrangler.jsonc`, `package.json`, `package-lock.json` | The site's Cloudflare Worker and Cloudflare's own deploy tool. Nobody runs `npm install`, and nothing else goes in them | |
@@ -92,9 +92,9 @@ of its country, the national site's default first. Identity says which country (
 | Languages | See Languages above. Requests may come in any language |
 | Preview | `node scripts/preview.mjs <site>`, from port 8300 up (it prints the address) |
 | Hosting | One Cloudflare Worker per site, `tca-dealer-<site>`, on Toyota Central Asia's account (`site/<site>/wrangler.jsonc`), see `.knowledge/hosting.md`. Never run `wrangler` yourself |
-| Media | In the repo, in each site's `static/media/`, published with that site only. No media storage yet (a difference from `.nib`, see `.knowledge/README.md`) |
-| Share image | Each site's own `media/site/share.jpg` (1200 × 630, JPEG so every app shows it), before its launch. The check allows JPEG only in `media/site/` |
-| Folders | Yes, where a topic has several pages (`models/`). So every link and file path starts with `/` and leaves out `.html`. A link to a page also starts with its language: `/ru/service`, `/uz/contacts#branches`; a file doesn't: `/media/...` |
+| Media | In the media storage (Cloudflare R2), one folder per dealer: `https://media.toyota-centralasia.com/dealer-websites/<site>/`, and `https://media.toyota-centralasia.com/dealer-websites/shared/` for the few pictures `site.css` and `site.js` use (the same for every dealer). New media waits in `media/<site>/` (or `media/shared/`) on this computer, not in Git, and the pages link it as `/media/...`; the send uploads it and switches those links to the storage's address. Layouts link the dealer's own folder as `{{ site.Params.media }}`. Nothing in the storage is ever replaced or deleted |
+| Share image | Each site's own `site/share.jpg` in its media folder (1200 × 630, JPEG so every app shows it), before its launch. The check allows JPEG only in `site/` |
+| Folders | Yes, where a topic has several pages (`models/`). So every link and file path starts with `/` and leaves out `.html`. A link to a page also starts with its language: `/ru/service`, `/uz/contacts#branches`; a file doesn't: the storage's address, or `/media/...` until it is sent |
 | Search engines | Kept out until a dealer's launch: `noindex = true` under `[params]` in its `hugo.toml` puts `noindex, nofollow` on its every page, leaves out every search and share tag, empties its sitemaps and closes its files in `robots.txt` |
 | Allowed outside files | Loaded by `site.js` only: the Tickets forms (ADP web components from `cdn.jsdelivr.net/npm/adp-web-components`) and CARTO map tiles. Images and files from VOLTS and Identity, through the CDN in front of their storage (`data/remote.html` writes its address) |
 
@@ -152,7 +152,7 @@ The sites' own tools, in `scripts/`. They belong to this repo; change them here.
 | `node scripts/sync.mjs` | Every prompt: keeps `.nib` current and read-only, brings GitHub's latest `main` into the branch being worked on, in the background, names the websites, and prints `SETUP` when this computer is missing something the sites need (the hooks run it by themselves). With `--fresh`, at the start of a new conversation: back to the live version first (Claude Code does it by itself) |
 | `node scripts/map.mjs [site] "<words>"` | Finds the file, line and section for words from a request, in one site's sources or every site's |
 | `node scripts/mirror.mjs <site>` | After a design change: copies the design files from that site to every other dealer. It stops when another site's are newer |
-| `node scripts/media.mjs <site> <file> <folder> <name>` | Optimizes an image, video or PDF into `site/<site>/static/media/<folder>/` and prints the tag |
+| `node scripts/media.mjs <site> <file> <folder> <name>` | Optimizes an image, video or PDF into `media/<site>/<folder>/` and prints the tag; the send uploads it. `shared` in place of the site: a picture `site.css` or `site.js` uses |
 | `node scripts/check.mjs` | Compares the dealers' designs, builds every site the way the host will, into `temp/built/<site>/`, then checks them, the media, and that every page and text exists in each language |
 | `node scripts/preview.mjs [site ...]` | Starts the local preview of the sites named, or of every site; it rebuilds on every change and shows drafts. Restart it after a new data file, partial or content adapter, or a change in `hugo.toml` |
 | `node scripts/send.mjs "<what changed>"` | Checks, commits to a branch, opens or updates the pull request (from the person's fork when they can't push), waits for Cloudflare to build the changed sites, and prints one preview link for each that opens. With `--now` before the text it doesn't wait: to publish at once |
@@ -236,7 +236,7 @@ change by itself. Don't make a component or a shortcode of a section.
 | Component | File | Its content |
 |---|---|---|
 | Navigation | `layouts/_partials/navigation.html`, its bar `nav-bar.html` | The `main` menu in `hugo.toml`. An entry with `parent` goes in a dropdown under it; `params.live = "models"` fills its dropdown from VOLTS. The bar is drawn twice: over the banner, and as the white header that slides in while scrolling up |
-| Language switcher | `layouts/_partials/languages.html` | The site's languages, with `media/site/flags/<language>.avif` |
+| Language switcher | `layouts/_partials/languages.html` | The site's languages, with `site/flags/<language>.avif` from the dealer's media folder |
 | Footer | `layouts/_partials/footer.html` | The `footer` menu (`params.columns` splits it), the `legal` menu, `[params.footer]`, `[[params.social]]` links, texts from `i18n`; phones and addresses from Identity |
 | Toyota button | `class="btn"` (outline: `btn btn--outline`) | Styles in `site.css`; `btn--squeeze` keeps the phone size until 1024px. `site.js` adds the light that runs round its edge and the spinner (`setBusy`). As a link or a button; `data-dialog="contact-us"`, `"consultation"`, `"test-drive"` or `"service-booking"` makes it open that Tickets form in the form dialog (`layouts/_partials/dialogs.html`). Its `data-subject` tells staff what was pressed, in Russian in every language; `site.js` adds the website and page. A part or accessory also has `data-payload='{"generalTicketType":"PartInquiry"}'` |
 | Finance calculator | `layouts/_partials/finance-calculator.html`, on every model page | Texts, models, trims and banks in `data/<language>/calculator.json`; rate sheets in `data/rates.json` by model name; each trim's price comes from VOLTS by `voltsTrimCode` |

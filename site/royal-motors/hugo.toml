@@ -28,6 +28,8 @@ noindex = true
 countryId = "789Oe"
 # Identity's company: its branches are the site's showrooms, and the only ones the forms offer.
 companyId = "1d29P"
+# This dealer's folder in the media storage; the design's own pictures (logo, flags, icons, share image) are there.
+media = "https://media.toyota-centralasia.com/dealer-websites/royal-motors/"
 
 [params.footer]
 email = "toyota-rm@gmail.com"

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
-import { siteRoot, build, hugoArgs, sites } from './lib.mjs';
+import { siteRoot, build, hugoArgs, sites, mediaDir } from './lib.mjs';
 
 const root = siteRoot();
 const portArg = process.argv.indexOf('--port');
@@ -50,7 +50,10 @@ function serve(site, port) {
   return new Promise((done) => {
     const server = createServer((req, res) => {
       let status = 200;
-      let file = req.method === 'GET' || req.method === 'HEAD' ? findFile(dir, new URL(req.url, 'http://x').pathname) : null;
+      const path = new URL(req.url, 'http://x').pathname;
+      // Media not sent yet is shown from this computer; the pages link it as /media/... until the send.
+      const unsent = path.startsWith('/media/') ? findFile(mediaDir(site), path.slice('/media'.length)) || findFile(mediaDir('shared'), path.slice('/media'.length)) : null;
+      let file = req.method === 'GET' || req.method === 'HEAD' ? unsent || findFile(dir, path) : null;
       if (!file) {
         status = req.method === 'GET' || req.method === 'HEAD' ? 404 : 405;
         file = find404(dir, new URL(req.url, 'http://x').pathname);
