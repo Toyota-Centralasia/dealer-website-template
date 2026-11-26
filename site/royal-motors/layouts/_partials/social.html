@@ -4,8 +4,8 @@
 <div class="banner-social container">
   {{- range . }}
   <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="Toyota — {{ .name }}" aria-label="Toyota — {{ .name }}">
-    <img src="/media/site/social/{{ .icon }}-{{ cond $dark "black" "white" }}.avif" alt="" width="30" height="30" loading="lazy">
-    <img src="/media/site/social/{{ .icon }}.avif" alt="" width="30" height="30" loading="lazy">
+    <img src="{{ site.Params.media }}site/social/{{ .icon }}-{{ cond $dark "black" "white" }}.avif" alt="" width="30" height="30" loading="lazy">
+    <img src="{{ site.Params.media }}site/social/{{ .icon }}.avif" alt="" width="30" height="30" loading="lazy">
   </a>
   {{- end }}
 </div>

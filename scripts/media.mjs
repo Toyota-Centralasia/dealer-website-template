@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
-import { run, siteRoot, siteDir, sites, ghostscript } from './lib.mjs';
+import { run, git, siteRoot, sites, ghostscript, MEDIA, mediaDir } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
@@ -8,7 +8,7 @@ const maxWidth = Number(option('--width') || 1600);
 const crop = option('--crop')?.match(/^(\d+)x(\d+)$/);
 const [site, file, folderArg, nameArg] = args;
 const fail = (msg) => { console.log(`ERROR ${msg}`); process.exit(1); };
-if (!sites().includes(site) || !file || !folderArg) fail(`usage: media.mjs <site> <file> <folder> [name] [--width 1600] [--crop 560x420]   (sites: ${sites().join(', ')})`);
+if (![...sites(), 'shared'].includes(site) || !file || !folderArg) fail(`usage: media.mjs <site> <file> <folder> [name] [--width 1600] [--crop 560x420]   (sites: ${sites().join(', ')}; shared: a picture site.css or site.js uses)`);
 if (!existsSync(file)) fail(`file not found: ${file}`);
 
 const root = siteRoot();
@@ -16,8 +16,9 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g
 const folder = folderArg.split(/[\\/]/).map(slug).filter(Boolean).join('/');
 const name = slug(nameArg || basename(file, extname(file)));
 if (!folder || !name) fail('give a folder and a name in English words');
-const dir = join(siteDir(site), 'static', 'media', folder);
-if (existsSync(dir) && readdirSync(dir).some((f) => f.startsWith(`${name}.`))) fail(`site/${site}/static/media/${folder}/${name} is already used; a published file is never replaced. Pick another name`);
+const dir = join(mediaDir(site), folder);
+const published = git('-C', root, 'grep', '-q', '-F', `${MEDIA}/${site}/${folder}/${name}.`, '--', site === 'shared' ? 'site' : `site/${site}`).ok;
+if (published || (existsSync(dir) && readdirSync(dir).some((f) => f.startsWith(`${name}.`)))) fail(`${folder}/${name} is already used on the ${site} website; a published file is never replaced. Pick another name`);
 
 const ext = extname(file).toLowerCase().slice(1);
 const images = ['jpg', 'jpeg', 'png', 'webp', 'avif', 'heic', 'heif', 'tif', 'tiff', 'bmp'];

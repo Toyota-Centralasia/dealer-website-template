@@ -15,7 +15,7 @@
     "id": "specs",
     "title": "Основные <span class=\"red\">характеристики</span>",
     "nameLabel": "Название модели",
-    "hybridBadge": "/media/site/hev.avif",
+    "hybridBadge": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/hev.avif",
     "trimsLabel": "Доступные комплектации",
     "testDriveCta": {
       "action": "test-drive",
@@ -35,7 +35,7 @@
     "engine": [
       {
         "key": "engine",
-        "icon": "/media/site/spec-icons/engine.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
         "label": "Двигатель",
         "template": "{value}",
         "values": {
@@ -45,19 +45,19 @@
       },
       {
         "key": "power",
-        "icon": "/media/site/spec-icons/power.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
         "label": "Мощность",
         "template": "{value} л.с.[ / {motorPower} кВт]"
       },
       {
         "key": "torque",
-        "icon": "/media/site/spec-icons/torque.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
         "label": "Крутящий момент",
         "template": "{value}[/{motorTorque}] Н·м[ / {torqueRpm} об/мин]"
       },
       {
         "key": "drive",
-        "icon": "/media/site/spec-icons/drive.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/drive.avif",
         "label": "Привод",
         "template": "{value}",
         "values": {
@@ -71,7 +71,7 @@
       },
       {
         "key": "transmission",
-        "icon": "/media/site/spec-icons/transmission.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
         "label": "Коробка передач",
         "template": "{value}",
         "values": {
@@ -87,7 +87,7 @@
     "details": [
       {
         "key": "engine",
-        "icon": "/media/site/spec-icons/engine.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
         "label": "Двигатель",
         "template": "{value}",
         "values": {
@@ -97,7 +97,7 @@
       },
       {
         "key": "engineType",
-        "icon": "/media/site/spec-icons/engine-type.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine-type.avif",
         "label": "Тип двигателя",
         "template": "{value}",
         "values": {
@@ -111,13 +111,13 @@
       },
       {
         "key": "cylinders",
-        "icon": "/media/site/spec-icons/cylinders.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/cylinders.avif",
         "label": "Цилиндры",
         "template": "{value}"
       },
       {
         "key": "transmission",
-        "icon": "/media/site/spec-icons/transmission.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
         "label": "Коробка передач",
         "template": "{value}",
         "values": {
@@ -129,7 +129,7 @@
       },
       {
         "key": "fuel",
-        "icon": "/media/site/spec-icons/fuel.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
         "label": "Топливо",
         "template": "{value}",
         "values": {
@@ -144,13 +144,13 @@
       },
       {
         "key": "fuelTank",
-        "icon": "/media/site/spec-icons/fuel.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
         "label": "Объём топливного бака",
         "template": "{value} л"
       },
       {
         "key": "bodyType",
-        "icon": "/media/site/spec-icons/body.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/body.avif",
         "label": "Тип кузова",
         "template": "{value}",
         "values": {
@@ -163,7 +163,7 @@
       },
       {
         "key": "class",
-        "icon": "/media/site/spec-icons/class.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/class.avif",
         "label": "Класс",
         "template": "{value}",
         "values": {
@@ -176,37 +176,37 @@
       },
       {
         "key": "doors",
-        "icon": "/media/site/spec-icons/body.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/body.avif",
         "label": "Количество дверей",
         "template": "{value}"
       },
       {
         "key": "power",
-        "icon": "/media/site/spec-icons/power.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
         "label": "Мощность",
         "template": "{value} л.с.[ / {motorPower} кВт]"
       },
       {
         "key": "torque",
-        "icon": "/media/site/spec-icons/torque.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
         "label": "Крутящий момент",
         "template": "{value}[/{motorTorque}] Н·м[ / {torqueRpm} об/мин]"
       },
       {
         "key": "acceleration",
-        "icon": "/media/site/spec-icons/acceleration.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
         "label": "Разгон 0–100 км/ч",
         "template": "{value} с"
       },
       {
         "key": "topSpeed",
-        "icon": "/media/site/spec-icons/top-speed.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
         "label": "Максимальная скорость",
         "template": "{value} км/ч"
       },
       {
         "key": "drive",
-        "icon": "/media/site/spec-icons/drive.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/drive.avif",
         "label": "Тип привода",
         "template": "{value}",
         "values": {
@@ -220,49 +220,49 @@
       },
       {
         "key": "fuelConsumption",
-        "icon": "/media/site/spec-icons/fuel-consumption.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
         "label": "Расход топлива",
         "template": "{value} л / 100 км"
       },
       {
         "key": "seats",
-        "icon": "/media/site/spec-icons/seats.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
         "label": "Количество мест",
         "template": "{value} мест"
       },
       {
         "key": "trunk",
-        "icon": "/media/site/spec-icons/trunk.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/trunk.avif",
         "label": "Багажник",
         "template": "{value} л[, {trunkFolded} л со сложенным 3-м рядом]"
       },
       {
         "key": "length",
-        "icon": "/media/site/spec-icons/length.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
         "label": "Длина",
         "template": "{value} мм"
       },
       {
         "key": "height",
-        "icon": "/media/site/spec-icons/height.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
         "label": "Высота",
         "template": "{value} мм"
       },
       {
         "key": "width",
-        "icon": "/media/site/spec-icons/length.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
         "label": "Ширина",
         "template": "{value} мм"
       },
       {
         "key": "grossWeight",
-        "icon": "/media/site/spec-icons/gross-weight.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/gross-weight.avif",
         "label": "Полная масса",
         "template": "{value} кг"
       },
       {
         "key": "climate",
-        "icon": "/media/site/spec-icons/climate.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/climate.avif",
         "label": "Климат-контроль",
         "template": "{value}",
         "values": {
@@ -275,7 +275,7 @@
       },
       {
         "key": "upholstery",
-        "icon": "/media/site/spec-icons/upholstery.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/upholstery.avif",
         "label": "Обивка сидений",
         "template": "{value}",
         "values": {
@@ -289,19 +289,19 @@
       },
       {
         "key": "multimedia",
-        "icon": "/media/site/spec-icons/multimedia.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/multimedia.avif",
         "label": "Мультимедиа",
         "template": "[{screen}\" дисплей][, {audio}][, {speakers} динамиков]"
       },
       {
         "key": "airbags",
-        "icon": "/media/site/spec-icons/airbags.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/airbags.avif",
         "label": "Подушки безопасности",
         "template": "{value} шт"
       },
       {
         "key": "connectivity",
-        "icon": "/media/site/spec-icons/connectivity.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/connectivity.avif",
         "label": "Подключение смартфона",
         "template": "{value}",
         "values": {
@@ -318,13 +318,13 @@
       },
       {
         "key": "serviceInterval",
-        "icon": "/media/site/spec-icons/service.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/service.avif",
         "label": "Межсервисный интервал",
         "template": "{value} км"
       },
       {
         "key": "origin",
-        "icon": "/media/site/spec-icons/origin.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/origin.avif",
         "label": "Страна производства",
         "template": "{value}",
         "values": {
@@ -346,7 +346,7 @@
     "comfortLabel": "Комфорт и технологии",
     "safetyLabel": "Безопасность",
     "safety": {
-      "image": "/media/models/safety.avif",
+      "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/safety.avif",
       "imageAlt": "Toyota Safety Sense: кроссовер Toyota на ночной дороге с подсветкой зон контроля",
       "items": [
         {
@@ -371,49 +371,49 @@
     "dynamics": [
       {
         "key": "length",
-        "icon": "/media/site/spec-icons/length.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
         "label": "Длина",
         "template": "{value} мм"
       },
       {
         "key": "height",
-        "icon": "/media/site/spec-icons/height.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
         "label": "Высота",
         "template": "{value} мм"
       },
       {
         "key": "width",
-        "icon": "/media/site/spec-icons/length.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
         "label": "Ширина",
         "template": "{value} мм"
       },
       {
         "key": "seats",
-        "icon": "/media/site/spec-icons/seats.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
         "label": "Посадка",
         "template": "{value} мест"
       },
       {
         "key": "fuelTank",
-        "icon": "/media/site/spec-icons/fuel.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
         "label": "Объём топливного бака",
         "template": "{value} л"
       },
       {
         "key": "acceleration",
-        "icon": "/media/site/spec-icons/acceleration.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
         "label": "Разгон 0–100 км/ч",
         "template": "{value} с"
       },
       {
         "key": "fuelConsumption",
-        "icon": "/media/site/spec-icons/fuel-consumption.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
         "label": "Расход топлива",
         "template": "{value} л / 100 км"
       },
       {
         "key": "topSpeed",
-        "icon": "/media/site/spec-icons/top-speed.avif",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
         "label": "Максимальная скорость",
         "template": "{value} км/ч"
       }
@@ -458,7 +458,7 @@
     "title": "Получить консультацию",
     "subtitle": "Наши специалисты свяжутся с вами",
     "buttonText": "Отправить заявку",
-    "image": "/media/models/consultation.avif",
+    "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/consultation.avif",
     "imageAlt": "Мужчина с портфелем идёт мимо белого Toyota Land Cruiser 300 у офисного здания"
   }
 }

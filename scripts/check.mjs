@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
-import { DESIGN, run, siteRoot, defaultBranch, build, languages, siteDir, sites, walk } from './lib.mjs';
+import { DESIGN, run, siteRoot, build, languages, siteDir, sites, walk, MEDIA, mediaDir } from './lib.mjs';
 
 const root = siteRoot();
 const MAX_BYTES = 25 * 1024 * 1024;
@@ -22,6 +22,7 @@ for (const site of siteNames) {
   if (!worker.includes(`"name": "tca-dealer-${site}"`)) err(`site/${site}/wrangler.jsonc`, `must name the site's Cloudflare Worker, tca-dealer-${site}`);
   const toml = readFileSync(join(dir, 'hugo.toml'), 'utf8');
   for (const key of ['companyId', 'countryId']) if (!new RegExp(`^${key} = "\\w+"`, 'm').test(toml)) err(`site/${site}/hugo.toml`, `must give ${key}: Identity's ids of the dealer and its country`);
+  if (!toml.includes(`media = "${MEDIA}/${site}/"`)) err(`site/${site}/hugo.toml`, `params.media must be the dealer's folder in the media storage, ${MEDIA}/${site}/`);
   if (!toml.includes(`id = "${site}"`)) err(`site/${site}/hugo.toml`, `params.id must be the folder's name, ${site}`);
   if (!languages(site).includes('ru')) err(`site/${site}/hugo.toml`, 'every dealer has Russian and the language of its country');
   if (!walk(join(dir, 'templates')).some((f) => f.endsWith('.html'))) err(`site/${site}/templates`, 'no templates; make one per kind of page, new pages start from them');
@@ -94,6 +95,7 @@ for (const site of siteNames) {
 }
 if (!git('check-ignore', '-q', 'temp/x').ok) err('.gitignore', 'temp/ must be ignored by Git');
 if (!git('check-ignore', '-q', '.nib/x').ok) err('.gitignore', '.nib/ must be ignored by Git');
+if (!git('check-ignore', '-q', 'media/x').ok) err('.gitignore', 'media/ must be ignored by Git: the send uploads it to the storage');
 if (!git('check-ignore', '-q', 'site/x/public/x').ok) err('.gitignore', 'site/*/public/ must be ignored by Git: the host builds it');
 const settings = existsSync(join(root, '.claude', 'settings.json')) ? readFileSync(join(root, '.claude', 'settings.json'), 'utf8') : '';
 for (const must of ['scripts/sync.mjs --rules', 'scripts/guard.mjs']) if (!settings.includes(must)) err('.claude/settings.json', `its hooks must run node ${must}; they load the rules and keep .nib read-only`);
@@ -116,7 +118,9 @@ for (const site of siteNames) {
   if (!address) err(`site/${site}/hugo.toml`, 'must give the site\'s address as baseURL; canonical links and sitemap.xml are checked against it');
   // One sitemap per language, listed by the one at the root.
   const sitemap = languages(site).map((l) => join(built, l, 'sitemap.xml')).filter(existsSync).map((f) => readFileSync(f, 'utf8')).join('');
-  if (sitemap.includes('<loc>') && !existsSync(join(built, 'media', 'site', 'share.jpg'))) err(`site/${site}/static/media/site/share.jpg`, 'missing; a site open to search engines shows it in shared links');
+  const home = join(built, languages(site)[0], 'index.html');
+  const share = existsSync(home) && readFileSync(home, 'utf8').match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (sitemap.includes('<loc>') && !(share && await fetch(share, { method: 'HEAD' }).then((r) => r.ok, () => false))) err(`site/${site}`, `its share image doesn't open (${share || 'no og:image'}); a site open to search engines shows it in shared links`);
   const unmatched = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
 
   for (const p of pages) {
@@ -179,6 +183,11 @@ for (const site of siteNames) {
       const [path, anchor] = url.split('#');
       const clean = decodeURIComponent(path.split('?')[0].replace(/^\//, ''));
       if (!clean) continue;
+      if (clean.startsWith('media/')) {
+        const file = clean.slice('media/'.length);
+        if (![site, 'shared'].some((d) => existsSync(join(mediaDir(d), file)))) err(name, `missing picture or file: ${url}; add it with scripts/media.mjs`);
+        continue;
+      }
       const target = [join(built, clean), join(built, `${clean}.html`), join(built, clean, 'index.html')].find((c) => existsSync(c) && statSync(c).isFile());
       if (!target) { err(name, `broken link: ${url}`); continue; }
       if (anchor && target.endsWith('.html') && !new RegExp(`\\sid="${anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(readFileSync(target, 'utf8'))) {
@@ -191,24 +200,18 @@ for (const site of siteNames) {
 }
 
 const mediaTypes = new Set(['.avif', '.webp', '.mp4', '.pdf', '.svg', '.ico', '.png']);
-const statics = siteNames.flatMap((s) => walk(join(siteDir(s), 'static')));
-const inMedia = (f) => /^site\/[^/]+\/static\/media\//.test(rel(f));
-for (const f of statics.filter((f) => !inMedia(f))) {
+for (const f of siteNames.flatMap((s) => walk(join(siteDir(s), 'static')))) {
+  if (/^site\/[^/]+\/static\/media\//.test(rel(f))) { err(rel(f), 'media goes to the storage, not the repo; add it with scripts/media.mjs'); continue; }
   if (statSync(f).size > MAX_BYTES) err(rel(f), 'larger than 25 MB');
-  if (['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.mp4', '.mov', '.pdf'].includes(extname(f).toLowerCase())) warn(rel(f), 'images, video and PDFs go in the site\'s static/media/ with scripts/media.mjs');
+  if (['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.mp4', '.mov', '.pdf'].includes(extname(f).toLowerCase())) warn(rel(f), 'images, video and PDFs go to the storage with scripts/media.mjs');
 }
-for (const f of statics.filter(inMedia)) {
+for (const f of walk(join(root, 'media'))) {
   const name = rel(f);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*\.[a-z0-9]+$/.test(basename(f))) err(name, 'media names are lower-case English words with hyphens');
   // Share images stay JPEG: not every app that shows link previews reads AVIF or WebP.
-  const shareImage = /media\/site\/[^/]+\.jpg$/.test(name);
+  const shareImage = /^media\/[^/]+\/site\/[^/]+\.jpg$/.test(name);
   if (!mediaTypes.has(extname(f).toLowerCase()) && !shareImage) err(name, 'not optimized; add it with scripts/media.mjs');
   if (statSync(f).size > MAX_BYTES) err(name, 'larger than 25 MB; put it on YouTube');
-}
-const mainBase = git('merge-base', 'HEAD', `origin/${defaultBranch()}`);
-if (mainBase.ok) {
-  const replaced = git('diff', '--name-only', '--diff-filter=MDR', mainBase.out, '--', 'site/*/static/media');
-  for (const f of replaced.out ? replaced.out.split('\n') : []) err(f, 'a published media file was changed or removed; add the new version under a new name and restore this one');
 }
 
 console.log(`${siteNames.length} sites, ${pageCount} pages checked: ${errors} errors, ${warnings} warnings.`);

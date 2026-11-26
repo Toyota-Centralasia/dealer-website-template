@@ -76,11 +76,11 @@
       "name": "Camry",
       "subLabel": "Hybrid",
       "thumbnail": {
-        "image": "/media/site/finance-calculator/model-camry-portrait.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-camry-portrait.avif",
         "imageAlt": "Toyota Camry Hybrid спереди на тёмном фоне"
       },
       "nameImage": {
-        "image": "/media/financing/calculator/lockup-camry.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-camry.avif",
         "imageAlt": "Toyota Camry Hybrid",
         "aspectRatio": "1344/212",
         "width": "46%"
@@ -91,16 +91,16 @@
           "price": 662100000,
           "voltsTrimCode": "AXVH80L-AEXGBV-H1",
           "hero": {
-            "image": "/media/financing/calculator/hero-camry.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-camry.avif",
             "imageAlt": "Белая Toyota Camry Hybrid на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/camry-prestige-hybrid-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-front.avif",
               "imageAlt": "Toyota Camry Hybrid Престиж Гибрид спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/camry-prestige-hybrid-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-rear.avif",
               "imageAlt": "Toyota Camry Hybrid Престиж Гибрид сзади в три четверти"
             }
           ],
@@ -142,11 +142,11 @@
       "name": "RAV4",
       "subLabel": "Hybrid",
       "thumbnail": {
-        "image": "/media/site/finance-calculator/model-rav4-portrait.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-rav4-portrait.avif",
         "imageAlt": "Toyota RAV4 Hybrid спереди на тёмном фоне"
       },
       "nameImage": {
-        "image": "/media/site/finance-calculator/lockup-rav4.svg",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/lockup-rav4.svg",
         "imageAlt": "Toyota RAV4",
         "aspectRatio": "294/16",
         "width": "40%",
@@ -158,20 +158,20 @@
           "price": 701200000,
           "voltsTrimCode": "AXAL64L-ANXGB-40",
           "hero": {
-            "image": "/media/site/finance-calculator/hero-rav4.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/hero-rav4.avif",
             "imageAlt": "Белый Toyota RAV4 Hybrid на городской улице Ташкента"
           },
           "badge": {
-            "image": "/media/site/hev-light.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/hev-light.avif",
             "imageAlt": "HEV"
           },
           "images": [
             {
-              "image": "/media/site/finance-calculator/rav4-premium-hybrid-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-front.avif",
               "imageAlt": "Toyota RAV4 Hybrid Премиум Гибрид спереди в три четверти"
             },
             {
-              "image": "/media/site/finance-calculator/rav4-premium-hybrid-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-rear.avif",
               "imageAlt": "Toyota RAV4 Hybrid Премиум Гибрид сзади в три четверти"
             }
           ],
@@ -213,11 +213,11 @@
       "name": "Prado",
       "subLabel": "PETROL",
       "thumbnail": {
-        "image": "/media/site/finance-calculator/model-prado-portrait.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-prado-portrait.avif",
         "imageAlt": "Toyota Land Cruiser Prado 250 спереди на тёмном фоне"
       },
       "nameImage": {
-        "image": "/media/financing/calculator/lockup-prado.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-prado.avif",
         "imageAlt": "Toyota Land Cruiser Prado",
         "aspectRatio": "1344/136",
         "width": "50%"
@@ -228,16 +228,16 @@
           "price": 970200000,
           "voltsTrimCode": "TJA250L-GNZAZX-A0",
           "hero": {
-            "image": "/media/financing/calculator/hero-prado.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
             "imageAlt": "Toyota Land Cruiser Prado 250 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/prado-advance-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-front.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Адванс спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/prado-advance-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-rear.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Адванс сзади в три четверти"
             }
           ],
@@ -278,16 +278,16 @@
           "price": 1080200000,
           "voltsTrimCode": "TJA250L-GNZRZX-R0",
           "hero": {
-            "image": "/media/financing/calculator/hero-prado.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
             "imageAlt": "Toyota Land Cruiser Prado 250 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/prado-comfort-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-front.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Комфорт спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/prado-comfort-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-rear.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Комфорт сзади в три четверти"
             }
           ],
@@ -328,16 +328,16 @@
           "price": 1068200000,
           "voltsTrimCode": "TJA250L-GNZAZX-D3",
           "hero": {
-            "image": "/media/financing/calculator/hero-prado.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
             "imageAlt": "Toyota Land Cruiser Prado 250 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/prado-prestige-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-front.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Престиж спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/prado-prestige-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-rear.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Престиж сзади в три четверти"
             }
           ],
@@ -378,16 +378,16 @@
           "price": 1114200000,
           "voltsTrimCode": "TJA250L-GNZLZX-L1",
           "hero": {
-            "image": "/media/financing/calculator/hero-prado.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
             "imageAlt": "Toyota Land Cruiser Prado 250 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/prado-luxury-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-front.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Люкс спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/prado-luxury-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-rear.avif",
               "imageAlt": "Toyota Land Cruiser Prado 250 Люкс сзади в три четверти"
             }
           ],
@@ -429,11 +429,11 @@
       "name": "Land Cruiser 300",
       "subLabel": "Petrol/Hybrid",
       "thumbnail": {
-        "image": "/media/site/finance-calculator/model-land-cruiser-300-portrait.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-land-cruiser-300-portrait.avif",
         "imageAlt": "Toyota Land Cruiser 300 спереди на тёмном фоне"
       },
       "nameImage": {
-        "image": "/media/financing/calculator/lockup-land-cruiser-300.avif",
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
         "imageAlt": "Toyota Land Cruiser 300 Hybrid",
         "aspectRatio": "1273/218",
         "width": "44%"
@@ -444,16 +444,16 @@
           "price": 1206200000,
           "voltsTrimCode": "GRJ300L-GNTAKV-A3",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-elegance-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 Элеганс спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-elegance-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 Элеганс сзади в три четверти"
             }
           ],
@@ -494,16 +494,16 @@
           "price": 1381200000,
           "voltsTrimCode": "GRJ300L-GNTVKV-V7",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-prestige-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 Престиж спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-prestige-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 Престиж сзади в три четверти"
             }
           ],
@@ -544,16 +544,16 @@
           "price": 1531200000,
           "voltsTrimCode": "VJA300L-GNUVZW-X1",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-luxury-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 Люкс спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-luxury-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 Люкс сзади в три четверти"
             }
           ],
@@ -594,16 +594,16 @@
           "price": 1449200000,
           "voltsTrimCode": "VJA300L-GMUSZW-G2",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-gr-sport-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 GR Sport спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-gr-sport-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 GR Sport сзади в три четверти"
             }
           ],
@@ -644,16 +644,16 @@
           "price": 1531200000,
           "voltsTrimCode": "VJA300L-GMUZZW-Z3",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-premium-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 Премиум спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-premium-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 Премиум сзади в три четверти"
             }
           ],
@@ -694,16 +694,16 @@
           "price": 1562200000,
           "voltsTrimCode": "VJH300L-GNVZZV-M1",
           "hero": {
-            "image": "/media/financing/calculator/hero-land-cruiser-300.avif",
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
             "imageAlt": "Toyota Land Cruiser 300 на городской улице Ташкента"
           },
           "images": [
             {
-              "image": "/media/financing/calculator/lc300-hybrid-front.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-front.avif",
               "imageAlt": "Toyota Land Cruiser 300 Гибрид спереди в три четверти"
             },
             {
-              "image": "/media/financing/calculator/lc300-hybrid-rear.avif",
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-rear.avif",
               "imageAlt": "Toyota Land Cruiser 300 Гибрид сзади в три четверти"
             }
           ],

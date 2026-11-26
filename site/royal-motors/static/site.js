@@ -77,7 +77,7 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href]');
   if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
   if (link.origin !== location.origin || (link.pathname === location.pathname && link.search === location.search)) return;
-  document.body.insertAdjacentHTML('beforeend', `<div class="page-loader" role="status"><div><img src="/media/site/toyota-icon.avif" alt="" width="150" height="105">${ICON.spinner}<span class="sr-only">${texts.loading}</span></div></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="page-loader" role="status"><div><img src="https://media.toyota-centralasia.com/dealer-websites/shared/site/toyota-icon.avif" alt="" width="150" height="105">${ICON.spinner}<span class="sr-only">${texts.loading}</span></div></div>`);
 });
 addEventListener('pageshow', (e) => { if (e.persisted) $$('.page-loader').forEach((l) => l.remove()); });
 // The browser fetches a page as soon as a link to it is pointed at, so the loader is short.

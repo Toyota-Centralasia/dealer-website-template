@@ -1887,7 +1887,7 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .review-photo { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .review figcaption { margin-top: 16px; text-align: center; font-size: 18px; font-weight: 600; color: #1e1e1e; }
 .review blockquote { position: relative; width: 100%; margin-top: 32px; font-size: 16px; line-height: 143%; font-weight: 300; color: #1e1e1e; isolation: isolate; }
-.review blockquote::before, .review blockquote::after { content: ""; position: absolute; z-index: -1; width: 78px; height: 73px; background: url(/media/site/quotation.avif) center / contain no-repeat; filter: brightness(.953); }
+.review blockquote::before, .review blockquote::after { content: ""; position: absolute; z-index: -1; width: 78px; height: 73px; background: url(https://media.toyota-centralasia.com/dealer-websites/shared/site/quotation.avif) center / contain no-repeat; filter: brightness(.953); }
 .review blockquote::before { top: -20px; left: -4px; }
 .review blockquote::after { right: 0; bottom: -40px; rotate: 180deg; }
 .reviews .dots { gap: 12px; margin-top: 8px; }

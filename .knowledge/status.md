@@ -1,6 +1,6 @@
 # Status and decisions
 
-**State: active · 2026-11-25.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
+**State: active · 2026-11-26.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
 copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
 
 ## Decisions
@@ -17,6 +17,7 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 | 2026-11-25 | Each dealer's address is `https://<site>.toyota-centralasia.com`, the site's folder name first (Royal Motors: `royal-motors.toyota-centralasia.com`) |
 | 2026-11-25 | A form says in its subject what was asked, on which website and page, as staff see only the subject in the CRM; in Russian from both languages. Parts are sent as part inquiries. The support form on the contacts page keeps the subject the visitor chooses |
 | 2026-11-25 | Every page has the national site's phone layout, as the design has only a desktop one |
+| 2026-11-26 | Media is in the media storage (Cloudflare R2, `media.toyota-centralasia.com`), one folder per dealer, not in the repo. The send uploads new media through GitHub, so nobody keeps a key on their computer. Nothing there is ever replaced or deleted |
 
 ## Royal Motors: where it differs from the design
 
@@ -59,4 +60,4 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 1. Its placeholders above, and the owner's approval.
 2. Submit each Tickets form once against Tickets' test setup.
 3. A look in Safari, in Firefox and on real phones, and at the map on the dealer's own address.
-4. `media/site/share.jpg`; connect the Worker and launch: [hosting.md](hosting.md).
+4. A share image, `site/share.jpg` with the media command; connect the Worker and launch: [hosting.md](hosting.md).
