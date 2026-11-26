@@ -1,0 +1,61 @@
+# The one Action: the send hands new media to GitHub as a draft release, and this copies it to the media storage
+# (Cloudflare R2) with the repo's key. It never builds or publishes the website.
+name: media
+run-name: ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release that holds media.tar.gz
+        required: true
+permissions:
+  contents: write
+concurrency: media
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      PREFIX: dealer-websites
+      BUCKET: tca-websites-media
+      AWS_ENDPOINT_URL: https://9c68200716833fe9a548f581d03c6f02.r2.cloudflarestorage.com
+      AWS_DEFAULT_REGION: auto
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      # R2 doesn't take every checksum the AWS CLI sends by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - name: Copy the new media to the storage
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in
+          tar -xzf in/*.tar.gz -C in
+          cd in/media
+          failed=0
+          while IFS= read -r -d '' f; do
+            f=${f#./}
+            key="$PREFIX/$f"
+            case "${f##*.}" in
+              avif) type=image/avif ;; webp) type=image/webp ;; png) type=image/png ;; jpg|jpeg) type=image/jpeg ;;
+              svg) type=image/svg+xml ;; ico) type=image/x-icon ;; pdf) type=application/pdf ;; mp4) type=video/mp4 ;;
+              *) echo "REFUSED $key (not a media type)"; failed=1; continue ;;
+            esac
+            # A file already there is never replaced; the same file sent twice is fine.
+            if etag=$(aws s3api head-object --bucket "$BUCKET" --key "$key" --query ETag --output text 2>/dev/null); then
+              if [ "${etag//\"/}" = "$(md5sum "$f" | cut -d' ' -f1)" ]; then echo "ALREADY $key"; else echo "USED $key"; failed=1; fi
+              continue
+            fi
+            if out=$(aws s3api put-object --bucket "$BUCKET" --key "$key" --body "$f" --content-type "$type" \
+                --cache-control 'public, max-age=31536000, immutable' --if-none-match '*' 2>&1); then
+              echo "SENT $key"
+            elif grep -qE 'PreconditionFailed|ObjectLockedByBucketPolicy' <<<"$out"; then
+              echo "USED $key"; failed=1
+            else
+              echo "FAILED $key: $out"; failed=1
+            fi
+          done < <(find . -type f -print0)
+          exit $failed
+      - name: Remove the draft release
+        if: always()
+        run: gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes
