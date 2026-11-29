@@ -510,16 +510,14 @@ function storyBar(bar, api, { duration = 5000 } = {}) {
 }
 
 // ---- Tickets forms: the ADP web components post every request to Tickets, with the site and the page it came from.
-const ADP = 'https://cdn.jsdelivr.net/npm/adp-web-components@latest/dist/components/';
+const ADP = 'http://localhost:3000/build/shift-components.esm.js';
 let adpReady;
 function loadForms() {
   adpReady ||= fetch('/forms/adp-language-pack.json').then((r) => r.json()).catch(() => null).then((languagePacks) => {
     if (languagePacks) globalThis[Symbol.for('shiftsoftware.adp-web-components.host-config')] = { languagePacks };
-    for (const name of ['general-inquiry-form', 'test-drive-form', 'service-booking-form']) {
-      const s = document.createElement('script');
-      s.type = 'module'; s.async = true; s.src = `${ADP}${name}.js`;
-      document.head.append(s);
-    }
+    const s = document.createElement('script');
+    s.type = 'module'; s.async = true; s.src = ADP;
+    document.head.append(s);
   });
   return adpReady;
 }
