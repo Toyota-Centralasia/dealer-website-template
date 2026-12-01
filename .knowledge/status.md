@@ -61,6 +61,9 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 2. Analytics (Yandex.Metrika).
 3. Uzinavto is a service centre without sales: does it get a website, and which pages?
 4. How quickly VOLTS and Identity changes must show: today they appear on the next publish.
+5. 2026-12-01, asked by marketing: the trade-in form ("Оценить автомобиль" on the home page, the short contact form) should let the visitor
+   choose a model. That changes what the form asks and sends, so it is a developer's change in the form's structure (`static/forms/`)
+   and in Tickets.
 
 ## Before launch (each dealer)
 

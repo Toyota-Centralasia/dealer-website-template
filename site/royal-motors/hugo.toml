@@ -55,8 +55,8 @@ url = "https://wa.me/998917851420"
 [menus]
 main = [
   { identifier = "home", pageRef = "/", weight = 1 },
-  { identifier = "models", params = { live = "models" }, weight = 2 },
-  { identifier = "choose_model", pageRef = "/models", weight = 3 },
+  { identifier = "models", params = { live = "models" }, weight = 3 },
+  { identifier = "choose_model", pageRef = "/models", weight = 2 },
   { identifier = "promotions", pageRef = "/promotions", weight = 4 },
   { identifier = "service", pageRef = "/service", weight = 5 },
   { identifier = "about", pageRef = "/about", weight = 6 },

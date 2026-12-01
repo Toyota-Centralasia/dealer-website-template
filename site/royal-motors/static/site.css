@@ -2200,19 +2200,6 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .model-photos .btn.mosaic-more::before { background: var(--btn-gradient); }
 @media (min-width: 1024px) { .model-photos.mosaic-photos { height: auto; margin-block: 48px 0; aspect-ratio: 1920 / 765; } }
 
-/* Promotions banner (national): the title stands between two lines. */
-.promo-hero .promo-slide::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .6), transparent 45%); }
-.promo-hero-text h1, .promo-hero-text h2 { font-weight: 600; text-transform: uppercase; }
-.promo-hero .line-content { width: 100%; align-items: center; justify-content: center; gap: 24px; }
-.promo-hero .line-before, .promo-hero .line-after { display: none; }
-@media (min-width: 768px) {
-  .promo-hero .promo-hero-texts { padding-inline: 0; }
-  .promo-hero .line-before, .promo-hero .line-after { display: block; flex: 1; width: auto; opacity: 1; background: rgba(255, 255, 255, .6); }
-}
-@media (min-width: 768px) and (max-width: 1279px) { .promo-hero .promo-hero-texts { top: 14%; } .promo-hero .promo-hero-desc, .promo-hero .promo-hero-cta { margin-top: 8px; } }
-@media (min-width: 1280px) { .promo-hero .promo-hero-texts { top: 17%; } .promo-hero .promo-hero-desc { margin-top: 24px; } .promo-hero .promo-hero-cta { margin-top: 28px; } }
-@media (min-width: 1536px) { .promo-hero-text h1, .promo-hero-text h2 { font-size: 84px; } }
-
 /* Offers: the national interior viewer, its card numbered; the two change sides on every other row. */
 .deals { display: flex; flex-direction: column; gap: 56px; margin-top: 32px; }
 .deals .design-stage { box-shadow: .86px 15.56px 24.37px 0 rgba(56, 56, 56, .17); }
@@ -2347,8 +2334,8 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 /* --h is the row height; each car is --k of it (to scale, site.js), lifted so all stand on one line. */
 .drive { --h: 42vw; }
 .drive-car { position: relative; display: block; flex: none; height: calc(var(--h) * var(--k, 1)); margin: 0 2vw calc(var(--h) * var(--gap, 0) * (1 - var(--k, 1))); overflow: hidden; }
-/* The photos' faintly grey edges fade into the page. */
-.drive-car { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 3%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 3%); mask-composite: intersect; }
+/* The photos' nearly white background is lifted to the page's white, so no box shows round a car and its bumpers stay whole. */
+.drive-car { filter: brightness(1.012); }
 .drive-car img { position: relative; display: block; width: 100%; height: auto; }
 .drive-wheel { position: absolute; overflow: hidden; aspect-ratio: 1; border-radius: 50%; }
 .drive-wheel img { position: absolute; max-width: none; }
@@ -2361,3 +2348,80 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 }
 @keyframes drive-loop { to { transform: translateX(-50%); } }
 @keyframes drive-roll { to { transform: rotate(-360deg); } }
+
+/* Every page's main title has the home banner's size (.hero-text h1): 36px, 48px from 640px, 64px from 1024px, 91px from 1536px.
+   On the contacts banner that is its large line; the promotions banner keeps the national site's own. */
+.national-hero h1, .service-hero h1, .dual-hero h1 b, .article-head h1, .models-hero h1, .model-hero h1 { font-size: 36px; }
+.national-hero h1, .service-hero h1, .article-head h1 { line-height: 1.05; }
+@media (min-width: 640px) { .national-hero h1, .service-hero h1, .dual-hero h1 b, .article-head h1, .models-hero h1, .model-hero h1 { font-size: 48px; } }
+@media (min-width: 1024px) { .national-hero h1, .service-hero h1, .dual-hero h1 b, .article-head h1, .models-hero h1, .model-hero h1 { font-size: 64px; } }
+@media (min-width: 1536px) { .national-hero h1, .service-hero h1, .dual-hero h1 b, .article-head h1, .models-hero h1, .model-hero h1 { font-size: 91px; } }
+
+/* Promotion terms (national site): a glass panel over the blurred page. */
+.promo-dialog .dialog-overlay { background: rgba(0, 0, 0, .5); backdrop-filter: blur(10px); }
+.promo-dialog.is-closing .dialog-overlay { backdrop-filter: blur(10px); animation-duration: .15s; }
+.promo-panel { display: grid; gap: 16px; width: 100%; max-width: min(95dvw, 1240px); max-height: 90dvh; padding: 24px 40px 24px 24px; overflow: auto; touch-action: auto; border: 1px solid #fff; border-radius: 7px; background: rgba(20, 20, 22, .95); color: #fff; color-scheme: dark; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .45) transparent; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1); backdrop-filter: blur(6px); }
+.promo-close { position: absolute; inset-inline-end: 16px; top: 12px; color: rgba(255, 255, 255, .8); }
+.promo-close:focus-visible { outline-color: #fff; }
+.promo-panel h2[id] { padding-inline-end: 32px; font-size: 22px; line-height: 140%; font-weight: 600; }
+.promo-panel-img { width: 100%; aspect-ratio: 3630 / 2046; object-fit: cover; }
+.promo-panel-body { min-width: 0; }
+.promo-panel-body > :not(:last-child), .promo-prose > :not(:last-child) { margin-bottom: 16px; }
+.promo-prose { min-width: 0; overflow-x: auto; }
+.promo-prose > .gap { margin-top: 56px; }
+.promo-prose p, .promo-prose li { font-size: 14px; line-height: 24px; }
+.promo-prose p.lead { font-size: 15px; line-height: 170%; }
+.promo-prose h2 { padding-top: 16px; font-size: 20px; line-height: 170%; }
+.promo-prose h2 strong { font-weight: 600; text-transform: uppercase; }
+.promo-prose h3 { padding-top: 8px; font-size: 18px; line-height: 1.5; }
+.promo-prose ul, .promo-prose ol { padding-inline-start: 24px; }
+.promo-prose li { padding-inline-start: 4px; }
+.promo-prose li:not(:last-child) { margin-bottom: 6px; }
+.promo-prose li::marker { color: rgba(255, 255, 255, .6); }
+.promo-prose table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: center; }
+.promo-prose th { padding: 20px 8px; border-block: .5px solid #fff; font-size: 13px; font-weight: 400; color: #acacac; }
+.promo-prose td { padding: 16px 8px; border-bottom: .5px solid #fff; font-size: 15px; line-height: 170%; white-space: nowrap; }
+.promo-prose hr { border-top: 1px solid rgba(255, 255, 255, .15); }
+.promo-panel a { color: rgba(255, 255, 255, .8); text-decoration: underline; text-underline-offset: 4px; transition: color .15s cubic-bezier(.4, 0, .2, 1); }
+.promo-contacts { display: grid; gap: 12px; }
+.promo-contacts > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 7px; background: rgba(255, 255, 255, .05); font-size: 14px; line-height: 24px; }
+.promo-contact-name { font-weight: 600; }
+@media (hover: hover) { .promo-close:hover, .promo-panel a:hover { color: #fff; } }
+@media (min-width: 640px) { .promo-contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) {
+  .promo-panel { padding: 48px; }
+  .promo-panel h2[id] { font-size: 36px; line-height: 1.5; }
+  .promo-prose p { font-size: 16px; line-height: 1.5; }
+  .promo-prose li { font-size: 16px; }
+  .promo-prose p.lead { font-size: 18px; }
+  .promo-prose h2 { padding-top: 40px; font-size: 26px; }
+  .promo-prose h3 { font-size: 20px; }
+  .promo-prose th { font-size: 15px; }
+  .promo-prose td { font-size: 18px; }
+  .promo-contacts > div { padding: 16px 20px; font-size: 16px; }
+}
+@media (min-width: 1280px) { .promo-panel { padding: 65px 100px; } }
+.promo-prose > h2:first-child { padding-top: 0; }
+.promo-prose h2 { font-weight: 400; text-transform: none; }
+.promo-panel-body > .promo-ended { margin-bottom: 24px; }
+
+/* About banner: the same spacing as the contacts banner, the title right under the line and the buttons 32px (40px from 1024px) under it. */
+.national-hero h1 { margin-top: 0; }
+.national-ctas { margin-top: 32px; }
+@media (min-width: 1024px) { .national-ctas { margin-top: 40px; } }
+/* ...in the home banner's font and weight too. */
+.national-hero h1, .service-hero h1, .dual-hero h1 b, .models-hero h1, .model-hero h1 { font-family: var(--font, inherit); font-weight: 700; }
+
+/* Reviews: the dots stand clear of the enlarged middle card. */
+.reviews .dots { margin-top: 24px; }
+@media (min-width: 768px) { .reviews .dots { margin-top: 40px; } }
+
+/* Promotions banner: the title stands between two lines with pointers, from tablets up. */
+.promo-hero .line-content { width: 100%; align-items: center; justify-content: center; gap: 24px; }
+.promo-hero .line-before, .promo-hero .line-after { display: none; }
+@media (min-width: 768px) {
+  .promo-hero .promo-hero-texts { padding-inline: 0; }
+  .promo-hero .line-before, .promo-hero .line-after { display: block; flex: 1; width: auto; opacity: 1; }
+  .promo-hero .line-before { background: linear-gradient(to left, rgba(255, 255, 255, .8), transparent); }
+  .promo-hero .line-after { background: linear-gradient(to right, rgba(255, 255, 255, .8), transparent); }
+}
