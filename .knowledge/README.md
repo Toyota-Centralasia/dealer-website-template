@@ -8,7 +8,7 @@ passwords, no money amounts, no personal data.
 
 | Item | What | State |
 |---|---|---|
-| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-26 |
+| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-27 |
 | [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-26 |
 | [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-11-25, Royal Motors is connected |
 
@@ -32,6 +32,8 @@ The same as the TCA websites' (`Toyota-Centralasia/TCA-Website`, which these sit
 - 2026-11-25: each site has its own `wrangler.jsonc`, with the one build command (Hugo), and its own `package.json` and lock file, because
   Cloudflare reads them from the Worker's root directory, `site/<site>/`.
 - 2026-11-25: `url: models.html` in the front matter of `models/_index`, so that its address has no last slash, like every other page's.
+- 2026-11-30: `data/drive.json` holds where the wheels are in each model's VOLTS side photo and how long the car is there, so the models banner's cars turn their
+  wheels and are drawn to scale (`{{< model-drive >}}`). It describes VOLTS's photos, not the models: measure again when a photo changes.
 - 2026-11-25: Hugo does more than join pages for live data. VOLTS and Identity are read when the site is built
   (`resources.GetRemote` in `layouts/_partials/data/`), a content adapter (`_content.gotmpl`) makes one page per
   model, and `layouts/_partials/pages/` draws it. This keeps that data in its system (rule

@@ -227,6 +227,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
       <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.model.consultation" data-subject="Страница модели: консультация" data-payload="{{ merge $m.ticket (dict "companyId" site.Params.companyId) | jsonify }}">
         <div class="form-slot"></div>
         <button class="btn" type="button" data-form-submit disabled><span>{{ $f.buttonText }}</span></button>
+        <p class="form-consent">{{ T "form_consent" | safeHTML }}</p>
       </div>
     </div>
   </div>
