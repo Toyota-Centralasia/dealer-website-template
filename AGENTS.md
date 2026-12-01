@@ -250,6 +250,7 @@ In `site.js`, for any page (read the comment above each):
 | `carousel(view, options)` | The one engine for everything that swipes; its physics are Embla's. `[data-swipe="md"]`: one item at a time on phones, with dots. `[data-paged]` and `[data-lineup]`: arrows and a dot per stop. `[data-hero]`: a fading banner with a story bar. `[data-promo-hero]`: the promotions banner. `[data-reviews]`: an endless row, the middle one larger, that moves by itself |
 | `[data-album]` | Photos in a dialog: the section lists them, a `[data-photo="3"]` button opens that one |
 | `[data-viewer]` | Photos the arrows cross-fade, beside a card (promotions) |
+| `[data-drive]` | `{{< model-drive >}}` (models banner): every model's VOLTS side photo (the eighth showcase photo of its cheapest trim) driving right to left in an endless row, the wheels turning. Drawn to scale from VOLTS's length; `data/drive.json` gives, by model, its photo's wheels (`x y r` in pixels) and the car's length in the photo (`span`). When VOLTS gets a new photo, measure them again (a model missing there drives at its photo's size with still wheels) |
 | `[data-faces]`, `[data-timeline]`, `[data-faq]` | Tabs of people, the history, the questions |
 | Map (component) | CARTO tiles with the branch's pin (`[data-branches]` changes the branch) |
 

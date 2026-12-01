@@ -8,6 +8,7 @@ nav_about = "Diler haqida"
 nav_contacts = "Aloqa"
 nav_links = "Havolalar"
 nav_legal = "Yuridik ma’lumotlar"
+nav_privacy = "Maxfiylik siyosati"
 
 # Footer
 mission_title = "Bizning missiyamiz"
@@ -46,3 +47,6 @@ zoom_out = "Kiçraytiriş"
 language = "Til"
 site_sections = "Sayt bölimlari"
 home_link = "boş sahifaga"
+
+# The line under every form's button
+form_consent = 'Arizani yuborib, Siz şaxsga doir ma’lumotlaringiz <a href="/uz/privacy-policy">Maxfiylik siyosati</a>ga muvofiq işlanişiga rozilik bildirasiz.'

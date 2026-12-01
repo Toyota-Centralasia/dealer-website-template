@@ -1,6 +1,6 @@
 # Status and decisions
 
-**State: active · 2026-11-26.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
+**State: active · 2026-11-27.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
 copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
 
 ## Decisions
@@ -31,6 +31,11 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
   `site.css` hides it.
 - History has two more milestones (2023, 2026), from the Uzbekistan site; "Why us" has Uzbekistan's warranty and free maintenance.
 
+- 2026-11-27: the national Uzbekistan legal review is carried over (TCA-Website pull request 58): a privacy policy page, linked in the footer
+  and from a consent line under every form; the legal information names Toyota Central Asia FC LLC and has the dealer and distributor section;
+  the calculator notes are one footnote; the Prado fuel voucher is marked ended (30 April 2026); the service banner on phones has its
+  description first. Vacancies, news and the HEV banner stay on the national site.
+
 ## Royal Motors: placeholders to replace before launch
 
 1. **Team:** names, roles, photos, a line each.
@@ -41,7 +46,9 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 6. **Social links** are the national accounts; the **email** is the design's. Ask the dealer for theirs, and whether they have a website already.
 7. **Uzbek texts** that the national site doesn't have need a native check; the "consent" line under the support form and the legal information are the
    national ones.
-8. **Larger photos:** `home/hero/lc300`, `about/hero`, and the six `about/journey` pictures are small on a large screen.
+8. **Privacy policy and legal information** name Toyota Central Asia FC LLC as the operator and Royal Motors as the dealer the requests go
+   to. The dealer's own legal name and details, and whether it is an operator of its own, need the dealer and a legal check.
+9. **Larger photos:** `home/hero/lc300`, `about/hero`, and the six `about/journey` pictures are small on a large screen.
 
 ## In VOLTS and Identity, to correct there
 

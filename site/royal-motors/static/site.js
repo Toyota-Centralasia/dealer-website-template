@@ -1393,3 +1393,57 @@ $$('[data-specs]').forEach((box) => {
     nav.forEach((b) => { b.hidden = count < 2; });
   });
 });
+
+// ---- Driving cars (component, {{< model-drive >}}): side photos of the models, facing left, drive right to left in an endless row. Each
+// .drive-car may list its wheels in data-wheels as "x y r" in its photo's pixels, comma-separated: the photos are cropped to the same band,
+// moved so every car stands on the same line, and each wheel, a round copy of the photo, turns as fast as the car goes. Pointing at the row
+// stops it, so a car can be clicked; it stands still for people who ask for less motion (site.css).
+$$('[data-drive]').forEach((box) => {
+  const track = $('.drive-track', box), cars = $$('.drive-car', track);
+  if (!cars.length) return;
+  // The band of the photo that is shown, in photo pixels; the cars are moved within it so their wheels touch the same line.
+  const TOP = 200, BAND = 660;
+  const wheelsOf = (car) => (car.dataset.wheels || '').split(',').map((s) => s.trim().split(/\s+/).map(Number)).filter((n) => n.length === 3);
+  const ground = Math.max(0, ...cars.flatMap((car) => wheelsOf(car).map(([, y, r]) => y + r)));
+  // To scale: a car with its real length (data-mm) and its length in the photo (data-span) is drawn at --k of the row's height, the
+  // photo that shows the most millimetres per pixel at 1; the space under the wheels stays the same for every car (--gap).
+  const mmPerPx = (car) => Number(car.dataset.mm) / Number(car.dataset.span) || 0;
+  const most = Math.max(...cars.map(mmPerPx));
+  cars.forEach((car) => { if (most && mmPerPx(car)) car.style.setProperty('--k', (mmPerPx(car) / most).toFixed(4)); });
+  if (ground) box.style.setProperty('--gap', ((TOP + BAND - ground) / BAND).toFixed(4));
+  const all = [...cars, ...cars.map((car) => {
+    const copy = car.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.tabIndex = -1;
+    track.append(copy);
+    return copy;
+  })];
+  const rolls = [];
+  all.forEach((car) => {
+    const img = $('img', car), W = Number(img.getAttribute('width')), list = wheelsOf(car);
+    const top = TOP - (list.length ? ground - Math.max(...list.map(([, y, r]) => y + r)) : 0);
+    car.style.aspectRatio = `${W} / ${BAND}`;
+    img.style.top = `${(-top / BAND) * 100}%`;
+    list.forEach(([x, y, r]) => {
+      const el = document.createElement('span'), copy = document.createElement('img');
+      el.className = 'drive-wheel';
+      el.setAttribute('aria-hidden', 'true');
+      Object.assign(el.style, { left: `${((x - r) / W) * 100}%`, top: `${((y - r - top) / BAND) * 100}%`, width: `${((2 * r) / W) * 100}%` });
+      copy.src = img.getAttribute('src');
+      copy.alt = '';
+      Object.assign(copy.style, { width: `${(W / (2 * r)) * 100}%`, left: `${(-(x - r) / (2 * r)) * 100}%`, top: `${(-(y - r) / (2 * r)) * 100}%` });
+      el.append(copy);
+      car.append(el);
+      rolls.push({ el, r: r / W, car });
+    });
+  });
+  // Speeds follow the row's size: the cars cover half its height a second, and a wheel turns once per its own circumference.
+  const pace = () => {
+    const speed = box.offsetHeight * 0.5;
+    if (!speed) return;
+    track.style.animationDuration = `${track.scrollWidth / 2 / speed}s`;
+    rolls.forEach((w) => { w.el.style.animationDuration = `${(2 * Math.PI * w.r * w.car.offsetWidth) / speed}s`; });
+  };
+  new ResizeObserver(pace).observe(box);
+  box.classList.add('is-driving');
+});

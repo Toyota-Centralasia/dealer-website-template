@@ -12,8 +12,8 @@
   "minLabel": "min",
   "maxLabel": "max",
   "vehiclePriceLabel": "Avtomobil narxi",
-  "vehiclePriceNote": "Joriy narxlar va avtomobilning mavjudligini rasmiy dilerlar orqali aniqlaştiring.",
-  "insuranceNote": "Suğurta alohida tölanadi.<span class=\"red\">*</span>",
+  "vehiclePriceNote": "Narxlar va mavjudlikni menejerlarimizdan aniqlaştiring.",
+  "insuranceNote": "KASKO tölovga kirmaydi<span class=\"red\">*</span>",
   "rateLabel": "Yillik foiz stavkasi",
   "loanAmountLabel": "Kredit summasi",
   "monthlyPaymentLabel": "Oylik tölov",
@@ -742,6 +742,6 @@
       ]
     }
   ],
-  "insuranceDetail": "KASKO suğurtasi majburiy bölib, uni mijoz kredit yoki bölib tölaş summasidan alohida tölaydi. Uning narxi oylik tölovga va moliyalaştiriş summasiga kirmaydi.",
+  "insuranceDetail": "KASKO suğurtasi majburiy, mijoz tomonidan alohida tölanadi va kredit summasiga kirmaydi.",
   "legalNote": "Yuridik şaxslar uçun avtokreditlar faqat AQŞ dollarida (USD) beriladi."
 }

@@ -8,6 +8,7 @@ nav_about = "О Дилере"
 nav_contacts = "Контакты"
 nav_links = "Ссылки"
 nav_legal = "Юридическая информация"
+nav_privacy = "Политика конфиденциальности"
 
 # Footer
 mission_title = "Наша миссия"
@@ -46,3 +47,6 @@ zoom_out = "Отдалить"
 language = "Язык"
 site_sections = "Разделы сайта"
 home_link = "на главную"
+
+# The line under every form's button
+form_consent = 'Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/ru/privacy-policy">Политикой конфиденциальности</a>.'

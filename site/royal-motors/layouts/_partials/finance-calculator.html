@@ -130,10 +130,7 @@ the file being used only when VOLTS has none. The script fills in the figures an
         <div class="calc-result">
           <p class="calc-result-head"><span id="calc-monthly-label">{{ $c.monthlyPaymentLabel | safeHTML }}</span>{{ with $c.insuranceNote }}<span>{{ . | safeHTML }}</span>{{ end }}</p>
           <p class="calc-monthly" role="status" aria-labelledby="calc-monthly-label"></p>
-          {{- with $c.insuranceDetail }}
-          <p class="calc-price-note calc-insurance"><span class="red" aria-hidden="true">*</span> {{ . | safeHTML }}</p>
-          {{- end }}
-          <p class="calc-price-note">{{ $c.vehiclePriceNote | safeHTML }}</p>
+          <p class="calc-price-note calc-footnote">{{ with $c.insuranceDetail }}<span class="red" aria-hidden="true">*</span> {{ . | safeHTML }} {{ end }}{{ $c.vehiclePriceNote | safeHTML }}</p>
           <dl class="calc-metrics">
             {{- range slice (dict "name" "price" "label" $c.vehiclePriceLabel) (dict "name" "rate" "label" $c.rateLabel) (dict "name" "loan" "label" $c.loanAmountLabel) }}
             <div><dt>{{ .label | safeHTML }}</dt><dd data-metric="{{ .name }}"></dd></div>

@@ -73,6 +73,7 @@ footer = [
 ]
 legal = [
   { identifier = "legal", pageRef = "/legal-information", weight = 1 },
+  { identifier = "privacy", pageRef = "/privacy-policy", weight = 2 },
 ]
 
 # Hugo 0.162 and newer refuse HTML content files unless allowed here; the pages are HTML.
