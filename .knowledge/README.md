@@ -8,7 +8,7 @@ passwords, no money amounts, no personal data.
 
 | Item | What | State |
 |---|---|---|
-| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-11-27 |
+| [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-12-02, A-Auto copied from Royal Motors |
 | [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-11-26 |
 | [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-12-02, Royal Motors is connected; what starts a build |
 

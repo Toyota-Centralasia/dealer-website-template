@@ -47,6 +47,7 @@ The dealers' websites look the same. What each one says is its own.
 | Site | Dealer | Country | Address | Published at, for now | Languages (default first) |
 |---|---|---|---|---|---|
 | `royal-motors` | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
+| `a-auto` | Toyota A-Auto | Uzbekistan | https://a-auto.toyota-centralasia.com | Not yet: its Worker isn't connected | Uzbek, Russian |
 
 A dealer's address is `https://<site>.toyota-centralasia.com`: `baseURL` in `hugo.toml`, from which the search and share tags are built.
 
@@ -275,6 +276,7 @@ Words people say that don't appear on the site, and where they point (see `.nib/
 | They say | It is |
 |---|---|
 | RM, Royal, Tashkent City, Qushbegi | `royal-motors` |
+| A Auto, AA | `a-auto` |
 | All dealers, the dealers, every site | Every folder in `site/` |
 | Header, menu, nav | Navigation: entries in `hugo.toml`, names in `i18n/<language>.toml`, in every site |
 | Footer links, social links, email, copyright | Footer: `hugo.toml`, texts in `i18n/<language>.toml` |

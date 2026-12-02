@@ -1,7 +1,8 @@
 # Status and decisions
 
-**State: active · 2026-11-27.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
+**State: active · 2026-12-02.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
 copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
+The second, A-Auto, is a copy of Royal Motors (2026-12-02), for testing the editing of a dealer's own content and as the start of its website; its Worker is not connected yet.
 
 ## Decisions
 
@@ -49,6 +50,18 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 8. **Privacy policy and legal information** name Toyota Central Asia FC LLC as the operator and Royal Motors as the dealer the requests go
    to. The dealer's own legal name and details, and whether it is an operator of its own, need the dealer and a legal check.
 9. **Larger photos:** `home/hero/lc300`, `about/hero`, and the six `about/journey` pictures are small on a large screen.
+
+## A-Auto: what is still Royal Motors' or a placeholder
+
+Copied from Royal Motors on 2026-12-02: Identity company `ZAYWP`, one branch (Tashkent), so the branches section has no tabs. Its name and
+Tashkent replace Royal Motors and its cities in both languages. Besides Royal Motors' own list above (team, reviews, offers, parts, pop-ups,
+social links, email, Uzbek check, legal check, larger photos):
+
+1. **Photos** in the pages still link Royal Motors' media folder, including the Royal Motors City showroom (home banner, about banner, the way
+   to a Toyota), with alt texts that now name A-Auto. A-Auto's own photos replace them.
+2. **History:** the 2023 and 2026 milestones are placeholders that name nobody; the photos are Royal Motors'.
+3. **Footer logo, flags, social icons and dialog pictures** are copies of Royal Motors', in A-Auto's own media folder.
+4. **Email** is the design's (`toyota-rm@gmail.com`); Identity has none for A-Auto.
 
 ## In VOLTS and Identity, to correct there
 
