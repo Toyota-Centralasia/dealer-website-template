@@ -64,6 +64,11 @@ copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published a
 5. 2026-12-01, asked by marketing: the trade-in form ("Оценить автомобиль" on the home page, the short contact form) should let the visitor
    choose a model. That changes what the form asks and sends, so it is a developer's change in the form's structure (`static/forms/`)
    and in Tickets.
+6. 2026-12-02, asked by marketing: the models banner's driving cars (`{{< model-drive >}}`) should show the RAV4 HEV in white, in that row
+   only. The row shows each model's eighth VOLTS showcase photo (bronze for the RAV4), and the white colour has no other side photo. Choosing
+   another photo for one model is a data change: a developer's (for example, the row taking the published colour's side photo, or VOLTS
+   getting a white showcase photo). A white side photo with the bronze one's shadow, at the same size and place, was made for it
+   (`temp/rav4-white-side.png` on marketing's computer). Its wheels then go in `data/drive.json` at about `300 621, 1095 625`.
 
 ## Before launch (each dealer)
 

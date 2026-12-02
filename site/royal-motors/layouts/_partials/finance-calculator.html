@@ -79,6 +79,16 @@ the file being used only when VOLTS has none. The script fills in the figures an
           </div>
           {{- end }}
         </div>
+        {{- with $c.partners }}
+        <div class="calc-partners">
+          <p>{{ $c.partnersLabel }}</p>
+          <ul>
+            {{- range . }}
+            <li><img src="{{ .logo }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}" loading="lazy"></li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
       </div>
     </div>
     <div class="calc-panel">

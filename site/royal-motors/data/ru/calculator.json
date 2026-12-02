@@ -53,6 +53,11 @@
       "name": "Kapital Bank"
     }
   ],
+  "partnersLabel": "Партнёры программы",
+  "partners": [
+    { "name": "Toyota Central Asia", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/tca-logo.svg", "width": 3784, "height": 734 },
+    { "name": "Kapital Bank", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg", "width": 174, "height": 20 }
+  ],
   "conditions": [
     {
       "id": "individual",
