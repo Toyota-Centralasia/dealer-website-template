@@ -40,7 +40,10 @@ function startFresh() {
   const unsent = g('log', '--no-merges', '--oneline', 'HEAD', '--not', '--remotes');
   if (!status.ok || !unsent.ok) return;
   const published = branch && branch !== main && g('config', `branch.${branch}.merge`).ok && !g('rev-parse', '--verify', '--quiet', '@{u}').ok;
-  if (status.out || (unsent.out && !published) || g('rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok) {
+  // Saved, not yet sent: the send keeps every change on GitHub, and opens a pull request only for a preview link or when done.
+  const saved = () => branch && branch !== main && !published && g('log', '--no-merges', '--oneline', `origin/${main}..HEAD`).out &&
+    run('gh', ['pr', 'list', '--head', branch, '--state', 'all', '--json', 'number', '--jq', 'length'], { cwd: site, timeout: 15000 }).out === '0';
+  if (status.out || (unsent.out && !published) || g('rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok || saved()) {
     console.log(`UNSENT changes from an earlier or another open conversation are on this computer (${branch}). Follow "A new conversation" in .nib/AGENTS.md before anything else.`);
     return;
   }
