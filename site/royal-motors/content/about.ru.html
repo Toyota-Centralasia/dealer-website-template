@@ -3,7 +3,7 @@ title: "О дилере"
 description: "Toyota Royal Motors — официальный дилер Toyota в Узбекистане: история компании, команда, путь клиента от выбора автомобиля до сервиса, оригинальные запчасти."
 ---
 <section id="hero" class="banner national-hero about-hero">
-  <picture class="banner-img"><source media="(max-width: 639px)" srcset="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero-mobile.avif"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif" alt="Дилерский центр Toyota в Ташкенте, у входа Toyota Camry и Land Cruiser Prado" width="1920" height="1028" fetchpriority="high"></picture>
+  <picture class="banner-img"><source media="(max-width: 639px)" srcset="https://media.toyota-centralasia.com/dealer-websites/royal-motors/home/hero/royal-motors-city-mobile.avif"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/home/hero/royal-motors-city.avif" alt="Дилерский центр Toyota Royal Motors City в Ташкенте" width="1920" height="1030" fetchpriority="high"></picture>
   <div class="banner-texts">
     <div class="banner-shade banner-shade--about" aria-hidden="true"></div>
     <div class="banner-mobile">
@@ -36,7 +36,7 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
     <img class="timeline-line" src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/jiggly-horizontal-line.avif" alt="" width="9054" height="2296" loading="lazy">
     <div class="carousel timeline-view" role="group" aria-roledescription="карусель" aria-label="Наша история" tabindex="0">
       <div class="carousel-track">
-        <div class="timeline-slide" role="group" aria-roledescription="слайд" aria-label="1 / 3"><div class="timeline-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/history-2015.avif" alt="Toyota Land Cruiser 300, Camry и Land Cruiser Prado на фоне достопримечательностей Узбекистана" width="1820" height="950" loading="lazy"></div></div>
+        <div class="timeline-slide" role="group" aria-roledescription="слайд" aria-label="1 / 3"><div class="timeline-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/history-2015-v2.avif" alt="Первое дистрибьюторское соглашение Toyota в Центральной Азии" width="1920" height="1080" loading="lazy"></div></div>
         <div class="timeline-slide" role="group" aria-roledescription="слайд" aria-label="2 / 3"><div class="timeline-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/history-2023.avif" alt="Дилерское соглашение с Royal Motors" width="1920" height="1080" loading="lazy"></div></div>
         <div class="timeline-slide" role="group" aria-roledescription="слайд" aria-label="3 / 3"><div class="timeline-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/history-2026.avif" alt="Открытие дилерского центра Royal Motors Qushbegi" width="1600" height="900" loading="lazy"></div></div>
       </div>
@@ -90,9 +90,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">01</span>
         <h3>Выберите<br>Toyota</h3>
         <p>Ознакомьтесь с модельным рядом и найдите свой автомобиль.</p>
-        <button class="journey-more" type="button" data-open="journey-1" aria-haspopup="dialog" aria-label="Подробнее: выберите Toyota">Подробнее{{< icon "chevron-right" >}}</button>
+        <a class="journey-more" href="/ru/models">Все модели{{< icon "chevron-right" >}}</a>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-1.avif" alt="Дилерский центр Toyota снаружи" width="220" height="192" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-models.avif" alt="Toyota Land Cruiser 300, Camry и Land Cruiser Prado — вид спереди" width="482" height="420" loading="lazy"></div>
     </li>
     <li>
       <span class="journey-line" aria-hidden="true"></span>
@@ -100,9 +100,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">02</span>
         <h3>Посетите<br>шоурум</h3>
         <p>Получите профессиональную консультацию и ответы на все вопросы.</p>
-        <button class="journey-more" type="button" data-open="journey-2" aria-haspopup="dialog" aria-label="Подробнее: посетите шоурум">Подробнее{{< icon "chevron-right" >}}</button>
+        <a class="journey-more" href="/ru/contacts#branches">Посетить шоурум{{< icon "chevron-right" >}}</a>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-2.avif" alt="Шоурум Toyota с автомобилями и зоной отдыха" width="220" height="192" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-showroom.avif" alt="Дилерский центр Toyota Royal Motors City в Ташкенте" width="482" height="420" loading="lazy"></div>
     </li>
     <li>
       <span class="journey-line" aria-hidden="true"></span>
@@ -110,9 +110,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">03</span>
         <h3>Пройдите<br>тест-драйв</h3>
         <p>Оцените комфорт, динамику и технологии Toyota за рулём.</p>
-        <button class="journey-more" type="button" data-open="journey-3" aria-haspopup="dialog" aria-label="Подробнее: пройдите тест-драйв">Подробнее{{< icon "chevron-right" >}}</button>
+        <button class="journey-more" type="button" data-dialog="test-drive" data-title="Записаться на тест-драйв" data-submit="Отправить заявку" data-source-form="dealer.about.journey">Тест-драйв{{< icon "chevron-right" >}}</button>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-3.avif" alt="Руки водителя на руле Toyota во время поездки" width="220" height="192" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-test-drive.avif" alt="Toyota Land Cruiser 300 HEV на тест-драйве в Узбекистане" width="482" height="420" loading="lazy"></div>
     </li>
     <li>
       <span class="journey-line" aria-hidden="true"></span>
@@ -120,9 +120,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">04</span>
         <h3>Сервисная<br>поддержка</h3>
         <p>Доверьте обслуживание вашей Toyota нам.</p>
-        <button class="journey-more" type="button" data-open="journey-4" aria-haspopup="dialog" aria-label="Подробнее: сервисная поддержка">Подробнее{{< icon "chevron-right" >}}</button>
+        <button class="journey-more" type="button" data-dialog="service-booking" data-source-form="dealer.about.journey">Записаться на ТО{{< icon "chevron-right" >}}</button>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-4.avif" alt="Механик Toyota осматривает двигатель автомобиля" width="222" height="194" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-service.avif" alt="Механик Toyota проверяет двигатель автомобиля" width="482" height="420" loading="lazy"></div>
     </li>
     <li>
       <span class="journey-line" aria-hidden="true"></span>
@@ -130,9 +130,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">05</span>
         <h3>Программы<br>автокредита</h3>
         <p>Выберите удобную программу финансирования для покупки автомобиля.</p>
-        <button class="journey-more" type="button" data-open="journey-5" aria-haspopup="dialog" aria-label="Подробнее: программы автокредита">Подробнее{{< icon "chevron-right" >}}</button>
+        <button class="journey-more" type="button" data-open="promo-interest-free-installment-plan" aria-haspopup="dialog" aria-label="Подробнее: программы автокредита">Подробнее{{< icon "chevron-right" >}}</button>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-5.avif" alt="Фара серого автомобиля Toyota крупным планом" width="220" height="192" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-financing-v6.avif" alt="Toyota Land Cruiser Prado на городской улице" width="482" height="420" loading="lazy"><img class="journey-badge" src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg" alt="Kapitalbank" width="174" height="20" loading="lazy"></div>
     </li>
     <li>
       <span class="journey-line" aria-hidden="true"><i></i></span>
@@ -140,9 +140,9 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
         <span class="journey-no" aria-hidden="true">06</span>
         <h3>Аксессуары<br>и выдача</h3>
         <p>Мы установим выбранные аксессуары и подготовим автомобиль к выдаче.</p>
-        <button class="journey-more" type="button" data-open="journey-6" aria-haspopup="dialog" aria-label="Подробнее: аксессуары и выдача">Подробнее{{< icon "chevron-right" >}}</button>
+        <a class="journey-more" href="/ru/service#parts">Аксессуары{{< icon "chevron-right" >}}</a>
       </div>
-      <img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-6.avif" alt="Клиенты получают ключи от нового автомобиля Toyota с красным бантом" width="220" height="192" loading="lazy">
+      <div class="journey-photo"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/journey-handover.avif" alt="Специалист Toyota готовит новый автомобиль к выдаче" width="482" height="420" loading="lazy"></div>
     </li>
   </ol>
 </section>
@@ -308,80 +308,20 @@ description: "Toyota Royal Motors — официальный дилер Toyota �
   </div>
 </section>
 
-<div class="dialog" id="journey-1" role="dialog" aria-modal="true" aria-labelledby="journey-1-title" hidden>
+
+
+
+
+<div class="dialog promo-dialog" id="promo-interest-free-installment-plan" role="dialog" aria-modal="true" aria-labelledby="promo-interest-free-installment-plan-title" hidden>
   <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/promotions/trade-in-dealership.avif" alt="Консультант и клиенты перед дилерским центром Toyota" width="1400" height="782" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-1-title">Выберите Toyota</h2>
-      <div class="story-body"><p>Подберите Toyota, которая подходит вашему образу жизни, бюджету и маршрутам.</p><ul><li>Сравнение моделей и комплектаций с консультантом</li><li>Осмотр автомобиля в шоуруме и ответы на вопросы</li><li>Помощь в выборе цвета, оснащения и аксессуаров</li></ul><p>Консультант расскажет о каждой модели и поможет выбрать бензиновую или гибридную версию.</p></div>
-      <a class="btn" href="/ru/models"><span>Подобрать модель</span></a>
+  <div class="dialog-panel promo-panel" tabindex="-1">
+    <button class="promo-close" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
+    <h2 id="promo-interest-free-installment-plan-title">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ ПО АВТОКРЕДИТОВАНИЮ И РАССРОЧКЕ НА АВТОМОБИЛИ TOYOTA</h2>
+    <div></div>
+    <div class="promo-panel-body">
+<div class="promo-prose"><h2>1. Общие положения</h2><p>Специальное предложение распространяется на все модели автомобилей Toyota и предусматривает возможность их приобретения с использованием автокредитования или рассрочки на специальных условиях.</p><p>Предложение распространяется на следующие модели автомобилей:</p><ul><li>Toyota RAV4 HEV;</li><li>Toyota Camry HEV;</li><li>Toyota Land Cruiser Prado;</li><li>Toyota Land Cruiser 300/Toyota Land Cruiser 300 HEV.</li></ul><h2>2. Условия приобретения автомобилей в автокредит</h2><p>Приобретение автомобилей в рамках специального предложения с использованием автокредитования осуществляется на следующих условиях:</p><ul><li>первоначальный взнос составляет не менее 50% от рекомендованной розничной цены автомобиля (RSP);</li><li>срок автокредитования составляет 60 месяцев.</li></ul><h2>3. Условия приобретения автомобилей в рассрочку</h2><p>В рамках специального предложения предусмотрена возможность приобретения автомобилей в рассрочку под 0% годовых на следующих условиях:</p><ul><li>первоначальный взнос составляет не менее 50% от стоимости автомобиля;</li><li>срок рассрочки составляет до 12 месяцев.</li></ul><p>Рассрочка предоставляется на установленных условиях и в соответствии с применимыми требованиями.</p><h2>4. Дополнительные условия</h2><p>Оформление страхового полиса на приобретаемый автомобиль является обязательным. Стоимость страхового полиса оплачивается отдельно и не включена в стоимость автомобиля или условия финансирования.</p><p>Актуальные розничные цены на автомобили можно узнать на официальном веб-сайте Toyota Uzbekistan: <a href="https://uzbekistan.toyota-centralasia.com/financing/" rel="noopener noreferrer" target="_blank">https://uzbekistan.toyota-centralasia.com/financing</a>.</p><h2>5. Заключительные положения</h2><p>Специальное предложение ограничено по сроку действия и распространяется на указанные модели автомобилей при соблюдении установленных условий.</p><p>Подробную информацию об условиях приобретения автомобилей, размере ежемесячных платежей, порядке оформления автокредита или рассрочки, а также других деталях можно получить в официальных дилерских центрах Toyota.</p><p>Автокредит и рассрочка предоставляется Kapital Bank на условиях, установленных банком и в соответствии с его действующими требованиями.</p><h2>Контакты Toyota Royal Motors</h2></div>
+<p>Подробности и запись — в Toyota Royal Motors: {{< branch "phone" >}}.</p>
     </div>
   </div>
 </div>
 
-<div class="dialog" id="journey-2" role="dialog" aria-modal="true" aria-labelledby="journey-2-title" hidden>
-  <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/promotions/discount-showroom.avif" alt="Land Cruiser 300 в шоуруме Toyota" width="1400" height="782" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-2-title">Посетите шоурум</h2>
-      <div class="story-body"><p>Познакомьтесь с автомобилями вживую и обсудите все вопросы со специалистом.</p><ul><li>Автомобили, которые можно осмотреть внутри и снаружи</li><li>Персональная консультация без спешки</li><li>Удобная зона ожидания</li></ul><p>Выберите ближайший дилерский центр: адреса, телефоны и часы работы указаны на странице контактов.</p></div>
-      <a class="btn" href="/ru/contacts#branches"><span>Дилерские центры</span></a>
-    </div>
-  </div>
-</div>
-
-<div class="dialog" id="journey-3" role="dialog" aria-modal="true" aria-labelledby="journey-3-title" hidden>
-  <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/home/hero/rav4.avif" alt="Семья рядом с Toyota RAV4 на природе" width="1920" height="1128" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-3-title">Пройдите тест-драйв</h2>
-      <div class="story-body"><p>Почувствуйте характер Toyota за рулём: в дороге всё становится понятнее.</p><ul><li>Выберите модель и удобное время</li><li>Возьмите с собой водительское удостоверение</li><li>Проедьте по маршруту вместе с консультантом</li></ul><p>После поездки консультант ответит на вопросы и поможет подобрать комплектацию.</p></div>
-      <a class="btn" href="/ru/#test-drive"><span>Записаться на тест-драйв</span></a>
-    </div>
-  </div>
-</div>
-
-<div class="dialog" id="journey-4" role="dialog" aria-modal="true" aria-labelledby="journey-4-title" hidden>
-  <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/promotions/service-workshop.avif" alt="Land Cruiser Prado и механик Toyota в зоне сервиса" width="1400" height="782" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-4-title">Сервисная поддержка</h2>
-      <div class="story-body"><p>Мы заботимся о вашей Toyota и после покупки: от планового обслуживания до ремонта.</p><ul><li>Плановое обслуживание по регламенту Toyota</li><li>Диагностика на фирменном оборудовании</li><li>Оригинальные запчасти и материалы</li></ul><p>Запишитесь заранее, и мы подготовим место и нужные запчасти к вашему приезду.</p></div>
-      <a class="btn" href="/ru/service"><span>Услуги сервиса</span></a>
-    </div>
-  </div>
-</div>
-
-<div class="dialog" id="journey-5" role="dialog" aria-modal="true" aria-labelledby="journey-5-title" hidden>
-  <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/promotions/trade-in-consultation.avif" alt="Консультант и клиенты рядом с Toyota Camry" width="1400" height="782" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-5-title">Программы автокредита</h2>
-      <div class="story-body"><p>Подберите программу финансирования, которая подходит именно вам.</p><ul><li>Расчёт платежа под ваш первоначальный взнос и срок</li><li>Помощь со сбором документов</li><li>Сопровождение до получения автомобиля</li></ul><p>Точные условия зависят от банка и модели. Предварительный расчёт можно сделать в калькуляторе.</p></div>
-      <a class="btn" href="{{< model-link "land-cruiser-300" >}}#prices"><span>Рассчитать платёж</span></a>
-    </div>
-  </div>
-</div>
-
-<div class="dialog" id="journey-6" role="dialog" aria-modal="true" aria-labelledby="journey-6-title" hidden>
-  <div class="dialog-overlay" data-close></div>
-  <div class="dialog-panel story-dialog" tabindex="-1">
-    <button class="dialog-round" type="button" aria-label="Закрыть" data-close>{{< icon "x" >}}</button>
-    <div class="story-img"><img src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/promotions/gifts-shelf.avif" alt="Полка с аксессуарами Toyota" width="1400" height="782" loading="lazy"></div>
-    <div class="story-text">
-      <h2 id="journey-6-title">Аксессуары и выдача</h2>
-      <div class="story-body"><p>Подготовим автомобиль к выдаче и установим всё, что вы выбрали.</p><ul><li>Установка оригинальных аксессуаров</li><li>Проверка автомобиля перед выдачей</li><li>Знакомство с функциями и настройками</li></ul><p>В день выдачи консультант покажет основные функции автомобиля и передаст документы и ключи.</p></div>
-      <a class="btn" href="/ru/service#parts"><span>Смотреть аксессуары</span></a>
-    </div>
-  </div>
-</div>

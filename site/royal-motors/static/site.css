@@ -1963,7 +1963,7 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 
 /* Bestsellers: wide cards; the one pointed at steps up. */
 .hits { display: grid; gap: 24px; margin: 32px 0 0; list-style: none; }
-.hit { display: flex; flex-direction: column; padding: 24px 20px 28px; background: #fff; box-shadow: .86px 15.56px 24.37px 0 rgba(56, 56, 56, .17); transition: translate .3s cubic-bezier(.4, 0, .2, 1); }
+.hit { display: flex; flex-direction: column; padding: 24px 20px 28px; background: #fff; box-shadow: .86px 15.56px 24.37px 0 rgba(56, 56, 56, .17); transition: translate .7s cubic-bezier(.22, .61, .36, 1), box-shadow .7s cubic-bezier(.22, .61, .36, 1); will-change: translate; }
 .hit-head { display: flex; align-items: center; gap: 16px; }
 .hit-head img { flex-shrink: 0; width: 38%; max-width: 148px; aspect-ratio: 148 / 95; object-fit: contain; }
 .hit-head > div { min-width: 0; padding: 4px 0 4px 16px; border-inline-start: 1px solid var(--primary); }
@@ -2146,20 +2146,27 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .journey li { flex: none; width: 78%; scroll-snap-align: start; }
 .journey li:not(:last-child) .journey-line { margin-inline-end: -15px; }
 .journey-line { display: flex; align-items: center; height: 32px; }
-.journey-line::before { content: ""; flex: none; width: 20px; height: 20px; margin-inline: 6px; border: 3px solid #d4d4d4; border-radius: 50%; background: #fff; transition: all .3s; }
-.journey-line::after { content: ""; flex: 1; height: 2px; background: #d9d9d9; transition: background-color .3s; }
+.journey-line::before { content: ""; flex: none; width: 20px; height: 20px; margin-inline: 6px; border: 3px solid #d4d4d4; border-radius: 50%; background: #fff; transition: all .6s cubic-bezier(.22, .61, .36, 1); }
+.journey-line::after { content: ""; flex: 1; height: 2px; background: #d9d9d9; transition: background-color .6s cubic-bezier(.22, .61, .36, 1); }
 .journey li:last-child .journey-line { position: relative; padding-inline-end: 6px; }
 .journey li:last-child .journey-line i { position: absolute; top: 11px; right: 0; border-block: 5px solid transparent; border-inline-start: 8px solid #d9d9d9; }
 .journey li:first-child .journey-line::before { border-color: var(--primary); }
-.journey-text, .journey img { transition: opacity .3s; }
-@media (hover: hover) { .journey:has(li:hover) li:not(:hover) > :is(.journey-text, img) { opacity: .35; } }
+.journey-text { transition: opacity .6s cubic-bezier(.22, .61, .36, 1); }
+.journey-photo { transition: filter .6s cubic-bezier(.22, .61, .36, 1); }
+@media (hover: hover) {
+  .journey:has(li:hover) li:not(:hover) > .journey-text { opacity: .35; }
+  .journey:has(li:hover) li:not(:hover) > .journey-photo { filter: brightness(.4); }
+}
 .journey-no { display: block; margin-top: 12px; font-size: 24px; font-weight: 600; color: #111; }
 .journey h3 { min-height: 2.3em; margin-top: 12px; font-size: 22px; line-height: 112%; font-weight: 300; color: #111; text-transform: uppercase; }
 .journey p { min-height: 4.6em; max-width: 250px; margin-top: 16px; font-size: 16px; line-height: 150%; font-weight: 300; color: #333; }
 .journey-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 300; color: #767676; transition: color .15s; }
 .journey-more:hover { color: var(--primary); }
 .journey-more svg { width: 14px; height: 14px; }
-.journey img { aspect-ratio: 241 / 210; width: 100%; margin-top: 16px; object-fit: cover; }
+.journey-photo { position: relative; margin-top: 16px; }
+.journey-photo > img:first-child { display: block; aspect-ratio: 241 / 210; width: 100%; object-fit: cover; }
+/* A partner's logo in the photo's top corner, on a white plate. */
+.journey-badge { position: absolute; top: 8px; inset-inline-end: 8px; width: 34%; height: auto; padding: 5px 7px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .journey:has(li:hover, :focus-visible) .journey-line::before { border-color: var(--primary); }
 .journey:has(li:hover, :focus-visible) .journey-line::after { background: var(--primary); }
 .journey li:is(:hover, .journey:not(:has(li:hover)) > :has(:focus-visible)) ~ li .journey-line::before { border-color: #d4d4d4; }
@@ -2175,7 +2182,7 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
   .journey-more { font-size: 13px; }
 }
 @media (min-width: 1536px) { .journey h3 { font-size: 24px; } }
-@media (prefers-reduced-motion: reduce) { .journey-line::before, .journey-line::after, .journey-text, .journey img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .journey-line::before, .journey-line::after, .journey-text, .journey-photo { transition: none; } }
 /* Story pop-up: the national site's news. */
 .story-dialog { display: flex; flex-direction: column; gap: 16px; width: 90vw; padding: 16px; color: #fff; }
 .story-img { position: relative; flex-shrink: 0; width: 100%; max-height: 40vh; aspect-ratio: 16 / 9; overflow: hidden; }
@@ -2424,4 +2431,25 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
   .promo-hero .line-before, .promo-hero .line-after { display: block; flex: 1; width: auto; opacity: 1; }
   .promo-hero .line-before { background: linear-gradient(to left, rgba(255, 255, 255, .8), transparent); }
   .promo-hero .line-after { background: linear-gradient(to right, rgba(255, 255, 255, .8), transparent); }
+}
+
+/* Finance calculator: the programme's partners under the car's photos, their logos side by side with a rule between. */
+.calc-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e6e6e6; }
+.calc-partners p { font-size: 13px; font-weight: 300; color: #767676; text-transform: uppercase; letter-spacing: .04em; }
+.calc-partners ul { display: flex; align-items: center; gap: 0; list-style: none; }
+.calc-partners li { display: flex; align-items: center; padding-inline: 20px; }
+.calc-partners li:first-child { padding-inline-start: 0; }
+.calc-partners li + li { border-inline-start: 1px solid #d9d9d9; }
+.calc-partners img { display: block; width: auto; height: 20px; }
+@media (min-width: 1024px) { .calc-partners { margin-top: 32px; } .calc-partners li { padding-inline: 28px; } .calc-partners img { height: 24px; } }
+
+/* Key specs: the model's name logo in the free space beside the photos. The logos are white on black, so they are turned dark on the white page. */
+.ks-lockup { display: none; }
+@media (min-width: 1280px) {
+  .ks-lockup { display: flex; grid-area: 1 / 44 / 2 / 61; align-items: center; justify-content: center; padding-block: 24px; }
+  .ks-lockup > div { width: 100%; }
+  .ks-lockup img { display: block; width: 100%; height: auto; filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
+  .ks-lockup.is-dark img { filter: none; mix-blend-mode: normal; }
+  /* The HEV mark under a logo that lacks it, at the size it has in the hybrid Land Cruiser's logo. */
+  .ks-lockup .ks-lockup-hev { width: 22%; margin-top: 4.5%; }
 }

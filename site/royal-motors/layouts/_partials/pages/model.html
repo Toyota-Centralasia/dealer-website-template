@@ -75,6 +75,10 @@ labels and spec rows in data/<language>/model.json. */ -}}
       <h3 class="calc-step"><span aria-hidden="true">01</span><b>{{ $s.nameLabel }}</b></h3>
       <p class="ks-model">{{ $m.name }}{{ if $hybrid }}<img src="{{ $s.hybridBadge }}" alt="HEV" width="293" height="71" loading="lazy">{{ end }}</p>
     </div>
+    {{- /* The model's name logo (data/lockups.json, by model): beside the photos, where the space is free (from 1280px). */}}
+    {{- with index (hugo.Data.lockups | default dict) .Params.model }}
+    <div class="ks-lockup{{ if .dark }} is-dark{{ end }}"><div><img src="{{ .image }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">{{ with .hev }}<img class="ks-lockup-hev" src="{{ .image }}" alt="HEV" width="{{ .width }}" height="{{ .height }}" loading="lazy">{{ end }}</div></div>
+    {{- end }}
     <div class="ks-stage">
       {{- range $t, $trim := $trims }}
       <div data-trim="{{ $t }}"{{ if $t }} hidden{{ end }}>
@@ -219,7 +223,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
 {{- $f := $c.consultation }}
 <section id="{{ $f.id }}" class="inquiry">
   <div class="inquiry-bg">
-    <img class="inquiry-img" src="{{ $f.image }}" alt="{{ $f.imageAlt }}" width="1920" height="814" loading="lazy">
+    <img class="inquiry-img" src="{{ $f.image }}" alt="{{ $f.imageAlt }}" width="1920" height="668" loading="lazy">
     <div class="inquiry-card">
       {{ partial "icons/toyota.html" }}
       <h2>{{ $f.title }}</h2>
