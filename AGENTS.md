@@ -155,7 +155,7 @@ The sites' own tools, in `scripts/`. They belong to this repo; change them here.
 | `node scripts/media.mjs <site> <file> <folder> <name>` | Optimizes an image, video or PDF into `media/<site>/<folder>/` and prints the tag; the send uploads it. `shared` in place of the site: a picture `site.css` or `site.js` uses |
 | `node scripts/check.mjs` | Compares the dealers' designs, builds every site the way the host will, into `temp/built/<site>/`, then checks them, the media, and that every page and text exists in each language |
 | `node scripts/preview.mjs [site ...]` | Starts the local preview of the sites named, or of every site; it rebuilds on every change and shows drafts. Restart it after a new data file, partial or content adapter, or a change in `hugo.toml` |
-| `node scripts/send.mjs "<what changed>"` | Checks, commits to a branch, opens or updates the pull request (from the person's fork when they can't push), waits for Cloudflare to build the changed sites, and prints one preview link for each that opens. With `--now` before the text it doesn't wait: to publish at once |
+| `node scripts/send.mjs [--preview \| --done] "<what changed>"` | Checks, commits to a branch and pushes it (to the person's fork when they can't push), which builds nothing: prints `SAVED`. `--preview`, only when the person asks for a link: also opens or updates the pull request, waits for Cloudflare to build the changed sites, and prints one preview link for each that opens. `--done`: opens or updates the pull request, ready to publish, without waiting |
 | `node scripts/doctor.mjs` | Lists any tool missing on this computer, with the command that installs it. Run it when the sync prints `SETUP` |
 
 ## Publishing
@@ -165,13 +165,15 @@ The sites' own tools, in `scripts/`. They belong to this repo; change them here.
 - **Anyone with write access publishes by themselves,** without waiting for a review: `gh api repos/Toyota-Centralasia/Dealer-Websites --jq .permissions.push`
   prints `true` for them. They choose, and you do it:
   - **Merge:** send, then `gh pr merge <number> --squash --delete-branch`, as in `.nib`.
-  - **Straight to `main`:** run the check, commit on `main`, `git pull --ff-only`, `git push`. Use it when they ask for it, or say "push to main" or "publish directly".
+  - **Straight to `main`:** write the current time in milliseconds into the `release` file of every site the change touches (without it nothing is published), run the check, commit on `main`, `git pull --ff-only`, `git push`. Use it when they ask for it, or say "push to main" or "publish directly".
   - Either way the check must pass first, so a design change that isn't on every dealer never reaches `main`. Never force-push.
 - **Someone without write access** sends for review, as in `.nib`.
-- **Only changed sites are built.** Cloudflare watches each site's folder: a pushed branch builds a preview of the sites it
-  changes, and a change on `main` publishes the sites it changes: for a design change, all of them.
-- **The send waits for the previews,** which Cloudflare builds one after another: about a minute a site, starting up to four minutes after the
-  send, eight at most. Run it in the background when your agent can, or give it ten minutes; running it again goes on waiting.
+- **Only two files build a site.** Cloudflare watches `site/<site>/release`, which publishes the site when it changes on `main`, and
+  `site/<site>/preview`, which builds a branch's preview. The send writes them for the sites the branch changes, never you: for a design change,
+  all of them. So saving builds nothing, and builds are limited (`.knowledge/hosting.md`).
+- **Preview links only on request** (`.nib/AGENTS.md`). The send with `--preview` waits for them; Cloudflare builds them one after another:
+  about a minute a site, starting up to four minutes after the send, eight at most. Run it in the background when your agent can, or give it
+  ten minutes; running it again goes on waiting and builds nothing new.
 - **Give only the links the send prints.** After `SENT <pull request>` comes one line per site the branch changes:
 
   | It prints | Do |

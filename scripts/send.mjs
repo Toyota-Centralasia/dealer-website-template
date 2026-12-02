@@ -3,16 +3,24 @@ import { join, relative } from 'node:path';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const words = process.argv.slice(2), now = words[0] === '--now';
-const message = words.slice(now ? 1 : 0).join(' ').trim();
-if (!message) { console.log('ERROR usage: send.mjs [--now] "<one line: what changed>"'); process.exit(1); }
+const words = process.argv.slice(2), mode = ['--preview', '--done'].find((m) => m === words[0]);
+const message = words.slice(mode ? 1 : 0).join(' ').trim();
+if (!message) { console.log('ERROR usage: send.mjs [--preview | --done] "<one line: what changed>"'); process.exit(1); }
 
 const root = siteRoot();
 process.chdir(root);
 const main = defaultBranch();
 
 const stop = (line) => { console.log(line); process.exit(1); };
-const stopOnConflict = () => { const files = conflicts(); if (files.length) stop(`CONFLICT ${files.join(' ')}`); };
+// Two branches that both wrote a site's release or preview file always conflict there; any new value resolves it.
+const marker = (f) => /^site\/[^/]+\/(release|preview)$/.test(f);
+const stopOnConflict = () => {
+  const files = conflicts();
+  for (const f of files.filter(marker)) { writeFileSync(f, `${Date.now()}\n`); git('add', f); }
+  const rest = files.filter((f) => !marker(f));
+  if (rest.length) stop(`CONFLICT ${rest.join(' ')}`);
+  if (files.length && !git('commit', '--quiet', '--no-edit').ok) stop('ERROR could not finish bringing in the latest version');
+};
 
 const stopOnFailedCheck = () => {
   const check = run(process.execPath, [join(root, 'scripts', 'check.mjs')], { cwd: root });
@@ -102,8 +110,29 @@ for (const ref of [`${remote}/${branch}`, `origin/${main}`]) {
 }
 if (git('rev-parse', 'HEAD').out !== beforeMerge) stopOnFailedCheck();
 
+// Cloudflare builds a site only when one of two files in its folder changes: release publishes it when it reaches main, preview
+// builds a branch's preview link. Every send writes release, which builds nothing on a branch, so any merge publishes the site.
+const fileOf = (s, name) => `site/${s}/${name}`;
+const content = (s) => [`site/${s}`, `:!${fileOf(s, 'release')}`, `:!${fileOf(s, 'preview')}`];
+const lastChange = (path) => git('log', '-1', '--first-parent', '--format=%H', `origin/${main}..HEAD`, '--', path).out;
+const changed = sites().filter((s) => git('diff', '--name-only', `origin/${main}...HEAD`, '--', ...content(s)).out);
+const unreleased = (s) => git('diff', '--quiet', `origin/${main}`, 'HEAD', '--', fileOf(s, 'release')).ok;
+// A preview is built again only when the site changed since its last one, so running the send again only waits.
+const unpreviewed = (s) => { const at = lastChange(fileOf(s, 'preview')); return !at || !git('diff', '--quiet', at, 'HEAD', '--', ...content(s)).ok; };
+const write = [
+  ...changed.filter(unreleased).map((s) => fileOf(s, 'release')),
+  ...(mode === '--preview' && canPush ? changed.filter(unpreviewed).map((s) => fileOf(s, 'preview')) : []),
+];
+// preview never reaches main: there every branch would bring it in, and the change would build a preview of each.
+const drop = mode === '--done' ? sites().map((s) => fileOf(s, 'preview')).filter((f) => existsSync(f)) : [];
+for (const f of write) writeFileSync(f, `${Date.now()}\n`);
+if (write.length && !git('add', ...write).ok) stop('ERROR could not save the changes, nothing was sent; run it again');
+if (drop.length && !git('rm', '--quiet', ...drop).ok) stop('ERROR could not save the changes, nothing was sent; run it again');
+if ((write.length || drop.length) && !git('commit', '--quiet', '-m', message).ok) stop('ERROR commit failed');
+
 const push = git('push', '--quiet', '-u', remote, 'HEAD');
 if (!push.ok) stop(`ERROR push failed: ${push.err}`);
+if (!mode) { console.log('SAVED'); process.exit(0); }
 
 const owner = canPush ? repo.split('/')[0] : run('gh', ['api', 'user', '--jq', '.login']).out;
 const pr = run('gh', ['pr', 'list', '--repo', repo, '--head', branch, '--state', 'open', '--json', 'url,headRepositoryOwner',
@@ -117,16 +146,14 @@ if (!url) {
 
 console.log(`SENT ${url}`);
 // shortcut: no preview link for a fork's pull request, as Cloudflare's Git connection builds this repo's branches; add one if it builds forks.
-if (!canPush || now) process.exit(0);
+if (!canPush || mode === '--done') process.exit(0);
 
-// Only the sites this branch changes: Cloudflare may build others too, when a push brings in what was published meanwhile.
-const changed = sites().filter((s) => git('diff', '--name-only', `origin/${main}...HEAD`, '--', `site/${s}`).out);
-// Cloudflare builds a site only for a push that changes it, so its build is on that push's commit or a later one.
+// A site's preview is built for the push that wrote its preview file, so its build is on that commit or a later one.
 // Its preview alias rule, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
 const waiting = new Map(changed.map((s) => {
   const worker = readFileSync(join(siteDir(s), 'wrangler.jsonc'), 'utf8').match(/"name":\s*"([^"]+)"/)[1];
   const alias = branch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 62 - worker.length).replace(/-+$/, '');
-  const since = git('log', '-1', '--first-parent', '--format=%H', `origin/${main}..HEAD`, '--', `site/${s}`).out || git('rev-parse', 'HEAD').out;
+  const since = lastChange(fileOf(s, 'preview')) || git('rev-parse', 'HEAD').out;
   const commits = git('rev-list', '--first-parent', `${since}^..HEAD`).out.split('\n');
   return [s, { build: `Workers Builds: ${worker}`, link: `https://${alias}-${worker}.oasis-9c6.workers.dev`, commits }];
 }));

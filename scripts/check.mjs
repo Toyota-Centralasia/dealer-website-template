@@ -11,13 +11,14 @@ const warn = (where, msg) => { warnings++; console.log(`WARN   ${where}: ${msg}`
 const rel = (p) => relative(root, p).replaceAll('\\', '/');
 const git = (...args) => run('git', ['-C', root, ...args]);
 
-const parts = ['hugo.toml', 'wrangler.jsonc', 'package.json', 'package-lock.json', 'content', 'data', 'i18n', 'layouts', 'static', 'templates', 'public'];
+const parts = ['hugo.toml', 'wrangler.jsonc', 'package.json', 'package-lock.json', 'content', 'data', 'i18n', 'layouts', 'static', 'templates', 'public', 'release', 'preview'];
 const siteNames = sites();
 if (!siteNames.length) err('site', 'no sites; each folder in it is a site with its own hugo.toml');
 for (const entry of readdirSync(join(root, 'site'))) if (!siteNames.includes(entry)) err(`site/${entry}`, 'site/ holds only the sites, each a folder with its own hugo.toml');
 for (const site of siteNames) {
   const dir = siteDir(site);
   for (const entry of readdirSync(dir)) if (!entry.startsWith('.') && !parts.includes(entry)) err(`site/${site}/${entry}`, `a site holds only ${parts.join(', ')}`);
+  if (!existsSync(join(dir, 'release'))) err(`site/${site}/release`, 'missing; Cloudflare publishes the site only when this file changes, and the send writes it');
   const worker = existsSync(join(dir, 'wrangler.jsonc')) ? readFileSync(join(dir, 'wrangler.jsonc'), 'utf8') : '';
   if (!worker.includes(`"name": "tca-dealer-${site}"`)) err(`site/${site}/wrangler.jsonc`, `must name the site's Cloudflare Worker, tca-dealer-${site}`);
   const toml = readFileSync(join(dir, 'hugo.toml'), 'utf8');
