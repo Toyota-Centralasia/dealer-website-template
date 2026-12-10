@@ -41,7 +41,8 @@ if (unsent.length) {
   const tag = `media-${Date.now()}`;
   const archive = `temp/${tag}.tar.gz`;
   mkdirSync(join(root, 'temp'), { recursive: true });
-  if (!run('tar', ['-czf', archive, 'media'], { cwd: root }).ok) stop('MEDIA FAILED could not pack the files');
+  // macOS tar otherwise adds a ._ file for each file with extended attributes (downloads have them), which the storage refuses.
+  if (!run('tar', ['-czf', archive, 'media'], { cwd: root, env: { ...process.env, COPYFILE_DISABLE: '1' } }).ok) stop('MEDIA FAILED could not pack the files');
   const release = run('gh', ['release', 'create', tag, archive, '--repo', repo, '--draft', '--title', tag, '--notes', 'New media for the storage; the media Action removes this.']);
   rmSync(join(root, archive), { force: true });
   if (!release.ok) stop(`MEDIA FAILED ${release.err}`);

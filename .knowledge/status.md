@@ -1,8 +1,10 @@
 # Status and decisions
 
-**State: active · 2026-12-02.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
+**State: active · 2026-12-10.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
 copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
 The second, A-Auto, is a copy of Royal Motors (2026-12-02), for testing the editing of a dealer's own content and as the start of its website; its Worker is not connected yet.
+On 2026-12-10 Otto Motors (Uzbekistan), Taj Motors (Tajikistan), Beyik Yüpek Yoly (`byy`) and Garagum Ulag (`gu`, both Turkmenistan) were made
+from A-Auto; their Workers are not connected yet. With them, every dealer in Identity but Uzinavto has a website.
 
 ## Decisions
 
@@ -63,6 +65,31 @@ social links, email, Uzbek check, legal check, larger photos):
 3. **Footer logo, flags, social icons and dialog pictures** are copies of Royal Motors', in A-Auto's own media folder.
 4. **Email** is the design's (`toyota-rm@gmail.com`); Identity has none for A-Auto.
 
+## Logos
+
+2026-12-10: the footer logo is `site/logo.svg` in each dealer's media folder (it was `site/footer-logo.svg`, the same for everyone). A-Auto's and
+Otto Motors' are taken from the official lockups the dealers gave. Taj Motors', BYY's and GU's are made from Royal Motors' logo with the dealer's
+name in Toyota Type, until the dealers give their own.
+
+## Otto Motors: what is still a placeholder
+
+Made from A-Auto on 2026-12-10: Identity company `5eMVP`, one branch (Samarkand). The same list as A-Auto's above, with Samarkand in place of
+Tashkent. The promotions' rules still list the participating dealers as the national site does.
+
+## Taj Motors, BYY and GU: what is still a placeholder
+
+Made from A-Auto on 2026-12-10, in Russian (the default) and the country's language: Taj Motors (`zARYd`, Dushanbe and Khujand), BYY (`gAXDA`)
+and GU (`2dJQP`, both Ashgabat). Besides A-Auto's list (photos, team, reviews, offers, parts, history, email `toyota-rm@gmail.com`, social links):
+
+1. **No prices or financing.** VOLTS has no prices for Turkmenistan and Tajikistan, and these countries have no banks' programmes on the
+   national sites: the calculator shows "on request" and no figures, and the offers speak of credit and instalments without rates.
+2. **Distributor.** The legal information and privacy policy name TOYOTA CENTRAL ASIA FZE (UAE), as the national sites of these countries do,
+   with the country's law on personal data in general words. Needs a legal check, and the dealer's own legal name.
+3. **Turkmen and Tajik** texts are new translations, taken where they could be from the national sites: a native speaker should read them.
+4. **Taj Motors' two branches** have the same name in Identity ("Toyota TAJ Motors"), so their tabs read the same: the names are changed in Identity.
+5. **Forms** are the national sites' for that country.
+6. **Free maintenance** (an Uzbekistan offer) is left out of these sites.
+
 ## In VOLTS and Identity, to correct there
 
 - VOLTS: photos of the black Land Cruiser 300 ("Чёрный перламутр" shows a white car), and photos, public names or tones missing for several colours.
@@ -72,7 +99,7 @@ social links, email, Uzbek check, legal check, larger photos):
 
 1. Tickets maps a request's `website` to a lead source; `royal-motors` isn't one yet (a developer's change in Tickets).
 2. Analytics (Yandex.Metrika).
-3. Uzinavto is a service centre without sales: does it get a website, and which pages?
+3. Uzinavto is a service centre without sales: does it get a website, and which pages? 2026-12-10: the dealers' own list has no Uzinavto, and Taj Motors' single website for both branches is to be confirmed.
 4. How quickly VOLTS and Identity changes must show: today they appear on the next publish.
 5. 2026-12-01, asked by marketing: the trade-in form ("Оценить автомобиль" on the home page, the short contact form) should let the visitor
    choose a model. That changes what the form asks and sends, so it is a developer's change in the form's structure (`static/forms/`)

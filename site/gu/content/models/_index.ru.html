@@ -1,0 +1,51 @@
+---
+title: "Модели Toyota: цены и комплектации"
+description: "Все модели Toyota в дилерских центрах Toyota Garagum Ulag: цены, комплектации и характеристики. Подберите свою Toyota, запишитесь на тест-драйв или получите консультацию."
+url: models.html
+darkNav: true
+---
+<section id="hero" class="models-hero">
+  <div class="models-hero-in pad container">
+    <div class="models-hero-copy">
+      <h1>Модельный<br>ряд Toyota</h1>
+      <p class="models-hero-desc">Toyota выпускает широкий модельный ряд надёжных, долговечных и экономичных автомобилей. Пионер гибридных технологий, марка предлагает и седаны на каждый день, и уверенные на бездорожье внедорожники.</p>
+      <a class="btn btn--outline" href="#consultation"><span>Получить консультацию</span></a>
+    </div>
+    <form class="finder" data-finder="all-models">
+      <h2>Найдите свою <span class="red">Toyota</span></h2>
+      {{< model-finder >}}
+    </form>
+  </div>
+  <div class="models-hero-cars">{{< model-drive >}}</div>
+  {{< social "dark" >}}
+</section>
+
+<section id="bestsellers" class="pad container">
+  <div class="heading">
+    <h2>Хиты <span class="red">продаж</span></h2>
+  </div>
+  {{< model-bestsellers "land-cruiser-300" "land-cruiser-prado" "rav4-hev" >}}
+</section>
+
+<section id="all-models" class="pad container">
+  <div class="heading">
+    <h2>Все <span class="red">модели</span></h2>
+  </div>
+  <div class="paragraph heading-desc"><p>Ниже представлены модели, которые вы можете приобрести в Туркменистане. Каждая из них отличается уникальными характеристиками и возможностями, что позволяет выбрать оптимальный вариант для любых нужд. Наш ассортимент регулярно пополняется новыми моделями, чтобы вы всегда могли найти самые современные решения.</p></div>
+  {{< model-grid >}}
+</section>
+
+<section id="consultation" class="inquiry">
+  <div class="inquiry-bg">
+    <img class="inquiry-img" src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/home/test-drive.avif" alt="Семья у Toyota RAV4 на горном лугу" width="1920" height="666" loading="lazy">
+    <div class="inquiry-card">
+      {{< toyota-mark >}}
+      <h2>Получить консультацию</h2>
+      <p class="inquiry-sub">Наши специалисты свяжутся с вами</p>
+      <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.models.consultation" data-subject="Подбор модели: консультация">
+        <div class="form-slot"></div>
+        <button class="btn" type="button" data-form-submit disabled><span>Отправить заявку</span></button>
+      </div>
+    </div>
+  </div>
+</section>

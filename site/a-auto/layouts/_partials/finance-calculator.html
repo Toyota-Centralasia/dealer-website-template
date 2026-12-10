@@ -53,7 +53,7 @@ the file being used only when VOLTS has none. The script fills in the figures an
           {{- range $i, $m := $models }}
           <div{{ if ne $i $start }} inert{{ end }}>
             {{- range $k, $v := .variants }}
-            <button type="button" class="calc-variant" aria-pressed="{{ and (eq $i $start) (eq $k $startTrim) }}"><span>{{ .name }}</span><span>{{ lang.FormatNumberCustom 0 .price (print "- , " $c.thousandsSeparator) }}{{ $c.currency.gap }}{{ $c.currency.variant }}</span></button>
+            <button type="button" class="calc-variant" aria-pressed="{{ and (eq $i $start) (eq $k $startTrim) }}"><span>{{ .name }}</span><span>{{ with .price }}{{ lang.FormatNumberCustom 0 . (print "- , " $c.thousandsSeparator) }}{{ $c.currency.gap }}{{ $c.currency.variant }}{{ else }}{{ $c.unavailableLabel }}{{ end }}</span></button>
             {{- end }}
           </div>
           {{- end }}

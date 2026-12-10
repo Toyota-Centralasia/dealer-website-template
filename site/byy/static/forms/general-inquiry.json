@@ -1,0 +1,205 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/general-inquiry?production=true",
+    "truncatedFields": {
+      "name": [
+        "name",
+        " ",
+        "lastName"
+      ],
+      "lastName": "lastName"
+    },
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "tk": {
+        "Form submitted successfully.": "Haýyşyňyz üstünlikli ugradyldy."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "phone": true,
+    "email": true,
+    "lastName": true,
+    "generalTicketType": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "tag": "div",
+      "id": "inputs_2_col_wrapper",
+      "children": [
+        {
+          "name": "name",
+          "localization": {
+            "en": {
+              "label": "First name",
+              "placeholder": "First name",
+              "require": "First name is required",
+              "format": "Proper first name is required"
+            },
+            "ru": {
+              "label": "Имя",
+              "placeholder": "Имя",
+              "require": "Требуется имя",
+              "format": "Требуется правильное имя"
+            },
+            "tk": {
+              "label": "Ady",
+              "placeholder": "Ady",
+              "require": "Ady talap edilýär",
+              "format": "Dogry ady talap edilýär"
+            }
+          }
+        },
+        {
+          "name": "lastName",
+          "localization": {
+            "en": {
+              "label": "Last name",
+              "placeholder": "Last name",
+              "require": "Last name is required",
+              "format": "Proper last name is required"
+            },
+            "ru": {
+              "label": "Фамилия",
+              "placeholder": "Фамилия",
+              "require": "Требуется фамилия",
+              "format": "Требуется правильная фамилия"
+            },
+            "tk": {
+              "label": "Familiýasy",
+              "placeholder": "Familiýasy",
+              "require": "Familiýasy talap edilýär",
+              "format": "Dogry familiýasy talap edilýär"
+            }
+          }
+        },
+        {
+          "name": "email",
+          "localization": {
+            "en": {
+              "label": "Email address",
+              "placeholder": "Email address",
+              "format": "Must be a valid email",
+              "require": "Email is required"
+            },
+            "ru": {
+              "label": "Адрес электронной почты",
+              "placeholder": "Адрес электронной почты",
+              "format": "Должен быть действительный адрес электронной почты",
+              "require": "Адрес электронной почты обязателен"
+            },
+            "tk": {
+              "label": "E-poçta salgysy",
+              "placeholder": "E-poçta salgysy",
+              "format": "Dogry e-poçta salgysy bolmaly",
+              "require": "E-poçta salgysy hökmany"
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "countryCode": "TM",
+          "localization": {
+            "en": {
+              "label": "Phone number",
+              "placeholder": "Phone number",
+              "require": "Phone number is required",
+              "format": "Phone number format is invalid"
+            },
+            "ru": {
+              "label": "Номер телефона",
+              "placeholder": "Номер телефона",
+              "require": "Номер телефона обязателен.",
+              "format": "Неверный формат номера телефона"
+            },
+            "tk": {
+              "label": "Telefon belgisi",
+              "placeholder": "Telefon belgisi",
+              "require": "Telefon belgisi hökmany.",
+              "format": "Telefon belgisiniň formaty nädogry"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "generalTicketType",
+      "options": [
+        {
+          "value": "GeneralInquiry",
+          "en": "General",
+          "ru": "Общий",
+          "tk": "Umumy"
+        },
+        {
+          "value": "SalesInquiry",
+          "en": "Sales",
+          "ru": "Продажи",
+          "tk": "Satuw"
+        },
+        {
+          "value": "ServicePriceInquiry",
+          "en": "Service",
+          "ru": "Услуга",
+          "tk": "Hyzmat"
+        },
+        {
+          "value": "Feedback",
+          "en": "Feedback",
+          "ru": "Обратная связь",
+          "tk": "Seslenme"
+        }
+      ],
+      "localization": {
+        "ru": {
+          "label": "Тема обращения",
+          "placeholder": "Тема обращения",
+          "require": "Тема запроса обязательна"
+        },
+        "tk": {
+          "label": "Haýyşyň mowzugy",
+          "placeholder": "Haýyşyň mowzugy",
+          "require": "Haýyşyň mowzugy hökmany"
+        },
+        "en": {
+          "label": "Subject of inquiry",
+          "placeholder": "Subject of inquiry",
+          "require": "Subject of inquiry is Required"
+        }
+      }
+    },
+    {
+      "name": "message",
+      "localization": {
+        "en": {
+          "label": "Tell us more...",
+          "placeholder": "Tell us more...",
+          "format": "Must be 10 characters or more",
+          "require": "Message is required"
+        },
+        "ru": {
+          "label": "Расскажите подробнее... ",
+          "placeholder": "Расскажите подробнее... ",
+          "format": "Должно быть 10 символов или более",
+          "require": "Сообщение обязательно"
+        },
+        "tk": {
+          "label": "Giňişleýin gürrüň beriň... ",
+          "placeholder": "Giňişleýin gürrüň beriň... ",
+          "format": "10 belgi ýa-da köp bolmaly",
+          "require": "Habar hökmany"
+        }
+      }
+    }
+  ]
+}

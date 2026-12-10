@@ -1,0 +1,42 @@
+{{- /* VOLTS: this market's models with their trims, sorted as the menu shows them. Each has its cheapest trim (base), its card photo (image) and what a request about it tells Tickets (ticket). A model without a trim on sale is left off the site. */ -}}
+{{- $api := "https://vehicles-cms-functions-adp.azurewebsites.net/api/cms/website" -}}
+{{- $market := print "&countryId=" site.Params.countryId -}}
+{{- $lang := site.Language.Lang -}}
+{{- $list := partialCached "data/remote.html" (print $api "/models?accept-language=" $lang $market) (print $api "/models?accept-language=" $lang $market) -}}
+{{- $english := partialCached "data/remote.html" (print $api "/models?accept-language=en" $market) (print $api "/models?accept-language=en" $market) -}}
+{{- $national := partialCached "data/remote.html" (print $api "/nation-model?accept-language=" $lang $market) (print $api "/nation-model?accept-language=" $lang $market) -}}
+{{- $models := slice -}}
+{{- range $list -}}
+  {{- $dto := . -}}
+  {{- $en := index (where $english "id" .id) 0 | default $dto -}}
+  {{- $slug := replaceRE "^-+|-+$" "" (replaceRE "[^a-z0-9]+" "-" (lower ($en.displayName | default $dto.name))) -}}
+  {{- $url := print $api "/variants/" .id "?accept-language=" $lang $market -}}
+  {{- $variants := partialCached "data/remote.html" $url $url -}}
+  {{- if $variants -}}
+    {{- $nation := dict -}}
+    {{- range $national }}{{ if or (eq (string .modelID) (string $dto.id)) (eq .code $dto.code) }}{{ $nation = . }}{{ end }}{{ end -}}
+    {{- $base := index $variants 0 -}}
+    {{- range $variants }}{{ if and .price (or (not $base.price) (lt .price $base.price)) }}{{ $base = . }}{{ end }}{{ end -}}
+    {{- $image := "" -}}
+    {{- with .additionalImages }}{{ if gt (len .) 4 }}{{ $image = replace (index . 4).Url " " "%20" }}{{ end }}{{ end -}}
+    {{- if not $image }}{{ with $nation.hero }}{{ $image = partial "file-url.html" .desktopPhoto }}{{ end }}{{ end -}}
+    {{- $name := .displayName | default .name -}}
+    {{- $order := printf "%05d-%05d-%s" (int (.categoryDisplayOrder | default 99999)) (int (.displayOrder | default 99999)) (.displayName | default .name) -}}
+    {{- $models = $models | append (dict
+      "slug" $slug
+      "href" (relLangURL (print "models/" $slug))
+      "name" $name
+      "category" (strings.TrimSpace (.category | default ""))
+      "icon" (replace (index (.icon | default (slice dict)) 0).Url " " "%20")
+      "order" $order
+      "dto" $dto
+      "nation" $nation
+      "variants" $variants
+      "base" $base
+      "image" $image
+      "ticket" (dict "vehicle" $name "generalTicketType" "SalesInquiry" "additionalData" (dict "modelId" .id "modelCode" .code "modelName" $name "modelSlug" $slug))
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $models }}{{ errorf "VOLTS lists no models" }}{{ end -}}
+{{- return (sort $models "order") -}}

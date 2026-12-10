@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "title": "{model}",
+    "description": "Toyota {model} дар Тоҷикистон: комплектатсияҳо, нархҳо, тавсифҳои техникӣ, рангҳои дастрас ва сабти ном ба тест-драйв."
+  },
+  "price": {
+    "template": "${price}",
+    "thousandsSeparator": ","
+  },
+  "emptyValue": "---",
+  "hero": {
+    "ctaText": "Нархро фаҳмидан"
+  },
+  "specs": {
+    "id": "specs",
+    "title": "Хусусиятҳои <span class=\"red\">асосӣ</span>",
+    "nameLabel": "Номи модел",
+    "hybridBadge": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/hev.avif",
+    "trimsLabel": "Комплектатсияҳои дастрас",
+    "testDriveCta": {
+      "action": "test-drive",
+      "text": "Сабти ном ба тест-драйв",
+      "modalTitle": "Тест-драйв",
+      "modalButtonText": "Фиристодани дархост"
+    },
+    "contactCta": {
+      "action": "contact-us",
+      "text": "Бо мо тамос гиред",
+      "modalTitle": "Бо мо тамос гиред",
+      "modalButtonText": "Фиристодан"
+    },
+    "colorsLabel": "Рангҳо",
+    "otherColor": "Сурат бо ранги дигар",
+    "engineLabel": "Муҳаррик ва трансмиссия",
+    "engine": [
+      {
+        "key": "engine",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
+        "label": "Муҳаррик",
+        "template": "{value}",
+        "values": {
+          "i#": "Қаторӣ #-силиндрӣ",
+          "V#": "V-шакли #-силиндрӣ"
+        }
+      },
+      {
+        "key": "power",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
+        "label": "Қувват",
+        "template": "{value} қ.а.[ / {motorPower} кВт]"
+      },
+      {
+        "key": "torque",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
+        "label": "Моменти гардиш",
+        "template": "{value}[/{motorTorque}] Н·м[ / {torqueRpm} гардиш/дақ]"
+      },
+      {
+        "key": "drive",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/drive.avif",
+        "label": "Гардонанда",
+        "template": "{value}",
+        "values": {
+          "FrontWheel": "Гардонандаи пеш",
+          "RearWheel": "Гардонандаи қафо",
+          "FullTimeAllWheel": "Гардонандаи пурраи доимӣ",
+          "PartTimeFourWheel": "Гардонандаи пурраи пайвастшаванда",
+          "OnDemandAllWheel": "Гардонандаи пурраи худкор пайвастшаванда",
+          "ElectricAllWheel": "Гардонандаи пурраи барқӣ (E-Four)"
+        }
+      },
+      {
+        "key": "transmission",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
+        "label": "Қуттии интиқол",
+        "template": "{value}",
+        "values": {
+          "#AT": "#-зинагӣ автоматӣ",
+          "#MT": "#-зинагӣ механикӣ",
+          "CVT": "Вариатор (CVT)",
+          "e-CVT": "Вариатори электронӣ (e-CVT)"
+        }
+      }
+    ],
+    "detailsText": "Муфассал",
+    "detailsTitle": "Тавсифҳои техникӣ",
+    "details": [
+      {
+        "key": "engine",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
+        "label": "Муҳаррик",
+        "template": "{value}",
+        "values": {
+          "i#": "Қаторӣ #-силиндрӣ",
+          "V#": "V-шакли #-силиндрӣ"
+        }
+      },
+      {
+        "key": "engineType",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine-type.avif",
+        "label": "Намуди муҳаррик",
+        "template": "{value}",
+        "values": {
+          "Gasoline": "Бензин",
+          "Hybrid": "Гибрид",
+          "Diesel": "Дизел",
+          "Petrol": "Бензин",
+          "Electric": "Барқӣ",
+          "Plug-in Hybrid": "Гибриди пайвастшаванда"
+        }
+      },
+      {
+        "key": "cylinders",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/cylinders.avif",
+        "label": "Силиндрҳо",
+        "template": "{value}"
+      },
+      {
+        "key": "transmission",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
+        "label": "Қуттии интиқол",
+        "template": "{value}",
+        "values": {
+          "#AT": "#-зинагӣ автоматӣ",
+          "#MT": "#-зинагӣ механикӣ",
+          "CVT": "Вариатор (CVT)",
+          "e-CVT": "Вариатори электронӣ (e-CVT)"
+        }
+      },
+      {
+        "key": "fuel",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
+        "label": "Сӯзишворӣ",
+        "template": "{value}",
+        "values": {
+          "Gasoline": "Бензин",
+          "Petrol": "Бензин",
+          "Hybrid": "Гибрид",
+          "Diesel": "Дизел",
+          "Electric": "Барқӣ",
+          "Plug-in Hybrid": "Гибриди пайвастшаванда",
+          "Petrol, # or more": "Бензин, АИ-# ва болотар"
+        }
+      },
+      {
+        "key": "fuelTank",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
+        "label": "Ҳаҷми зарфи сӯзишворӣ",
+        "template": "{value} л"
+      },
+      {
+        "key": "bodyType",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/body.avif",
+        "label": "Намуди кузов",
+        "template": "{value}",
+        "values": {
+          "Sedan": "Седан",
+          "Hatchback": "Хэтчбек",
+          "Pickup": "Пикап",
+          "Minivan": "Минивэн",
+          "Crossover": "Кроссовер"
+        }
+      },
+      {
+        "key": "class",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/class.avif",
+        "label": "Синф",
+        "template": "{value}",
+        "values": {
+          "Sedan": "Седан",
+          "Hatchback": "Хэтчбек",
+          "Pickup": "Пикап",
+          "Minivan": "Минивэн",
+          "Crossover": "Кроссовер"
+        }
+      },
+      {
+        "key": "doors",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/body.avif",
+        "label": "Шумораи дарҳо",
+        "template": "{value}"
+      },
+      {
+        "key": "power",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
+        "label": "Қувват",
+        "template": "{value} қ.а.[ / {motorPower} кВт]"
+      },
+      {
+        "key": "torque",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
+        "label": "Моменти гардиш",
+        "template": "{value}[/{motorTorque}] Н·м[ / {torqueRpm} гардиш/дақ]"
+      },
+      {
+        "key": "acceleration",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
+        "label": "Шитобгирӣ 0–100 км/с",
+        "template": "{value} сония"
+      },
+      {
+        "key": "topSpeed",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
+        "label": "Суръати ҳадди аксар",
+        "template": "{value} км/соат"
+      },
+      {
+        "key": "drive",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/drive.avif",
+        "label": "Намуди привод",
+        "template": "{value}",
+        "values": {
+          "FrontWheel": "Гардонандаи пеш",
+          "RearWheel": "Гардонандаи қафо",
+          "FullTimeAllWheel": "Гардонандаи пурраи доимӣ",
+          "PartTimeFourWheel": "Гардонандаи пурраи пайвастшаванда",
+          "OnDemandAllWheel": "Гардонандаи пурраи худкор пайвастшаванда",
+          "ElectricAllWheel": "Гардонандаи пурраи барқӣ (E-Four)"
+        }
+      },
+      {
+        "key": "fuelConsumption",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
+        "label": "Масрафи сӯзишворӣ",
+        "template": "{value} л / 100 км"
+      },
+      {
+        "key": "seats",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
+        "label": "Шумораи ҷойҳо",
+        "template": "{value} ҷой"
+      },
+      {
+        "key": "trunk",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/trunk.avif",
+        "label": "Бағоҷдон",
+        "template": "{value} л[, бо қатори 3-юми қатшуда {trunkFolded} л]"
+      },
+      {
+        "key": "length",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
+        "label": "Дарозӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "height",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
+        "label": "Баландӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "width",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
+        "label": "Паҳнӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "grossWeight",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/gross-weight.avif",
+        "label": "Массаи пурра",
+        "template": "{value} кг"
+      },
+      {
+        "key": "climate",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/climate.avif",
+        "label": "Климат-контрол",
+        "template": "{value}",
+        "values": {
+          "Manual": "Кондитсионер",
+          "SingleZone": "Якминтақавӣ",
+          "DualZone": "2-минтақавӣ",
+          "ThreeZone": "3-минтақавӣ",
+          "FourZone": "4-минтақавӣ"
+        }
+      },
+      {
+        "key": "upholstery",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/upholstery.avif",
+        "label": "Рӯйпӯши курсиҳо",
+        "template": "{value}",
+        "values": {
+          "Fabric": "матоъ",
+          "Leather": "чарм",
+          "SyntheticLeather": "чарми сунъӣ",
+          "FabricAndLeather": "матоъ ва чарм",
+          "EcoLeather": "эко-чарм",
+          "SmoothLeather": "чарми ҳамвор"
+        }
+      },
+      {
+        "key": "multimedia",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/multimedia.avif",
+        "label": "Мултимедиа",
+        "template": "[{screen}\" дисплей][, {audio}][, {speakers} баландгӯяк]"
+      },
+      {
+        "key": "airbags",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/airbags.avif",
+        "label": "Болиштакҳои ҳавоӣ",
+        "template": "{value} адад"
+      },
+      {
+        "key": "connectivity",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/connectivity.avif",
+        "label": "Пайвасти смартфон",
+        "template": "{value}",
+        "values": {
+          "Usb": "USB",
+          "Hdmi": "HDMI",
+          "Socket12V": "розеткаи 12 В",
+          "Bluetooth": "Bluetooth",
+          "AppleCarPlay": "Apple CarPlay",
+          "AndroidAuto": "Android Auto",
+          "WirelessCharging": "пуркунии бесим",
+          "WiFi": "Wi-Fi",
+          "UsbC": "USB-C"
+        }
+      },
+      {
+        "key": "serviceInterval",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/service.avif",
+        "label": "Фосилаи байни хизматрасонӣ",
+        "template": "{value} км"
+      },
+      {
+        "key": "origin",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/origin.avif",
+        "label": "Кишвари истеҳсол",
+        "template": "{value}",
+        "values": {
+          "Japan": "Ҷопон",
+          "Thailand": "Таиланд",
+          "Turkey": "Туркия",
+          "China": "Чин",
+          "India": "Ҳиндустон",
+          "Indonesia": "Индонезия",
+          "Kazakhstan": "Қазоқистон",
+          "SouthAfrica": "Африқои Ҷанубӣ",
+          "UnitedStates": "ИМА",
+          "Canada": "Канада",
+          "UnitedKingdom": "Британияи Кабир",
+          "CzechRepublic": "Чехия"
+        }
+      }
+    ],
+    "comfortLabel": "Бароҳатӣ ва технологияҳо",
+    "safetyLabel": "Бехатарӣ",
+    "safety": {
+      "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/safety.avif",
+      "imageAlt": "Toyota Safety Sense: кроссовери Toyota дар роҳи шабона бо равшании минтақаҳои назорат",
+      "items": [
+        {
+          "icon": "collision",
+          "label": "Системаи пешгирии бархӯрд"
+        },
+        {
+          "icon": "lane",
+          "label": "Системаи нигоҳ доштани хати ҳаракат"
+        },
+        {
+          "icon": "blind-spot",
+          "label": "Мониторинги минтақаҳои нонамоён"
+        },
+        {
+          "icon": "braking",
+          "label": "Системаи тормоздиҳии фавқулодда"
+        }
+      ]
+    },
+    "dynamicsLabel": "Динамика ва андозаҳо",
+    "dynamics": [
+      {
+        "key": "length",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
+        "label": "Дарозӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "height",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
+        "label": "Баландӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "width",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
+        "label": "Паҳнӣ",
+        "template": "{value} мм"
+      },
+      {
+        "key": "seats",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
+        "label": "Ҷойгиршавӣ",
+        "template": "{value} ҷой"
+      },
+      {
+        "key": "fuelTank",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
+        "label": "Ҳаҷми зарфи сӯзишворӣ",
+        "template": "{value} л"
+      },
+      {
+        "key": "acceleration",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
+        "label": "Шитобгирӣ 0–100 км/с",
+        "template": "{value} сония"
+      },
+      {
+        "key": "fuelConsumption",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
+        "label": "Масрафи сӯзишворӣ",
+        "template": "{value} л / 100 км"
+      },
+      {
+        "key": "topSpeed",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
+        "label": "Суръати ҳадди аксар",
+        "template": "{value} км/соат"
+      }
+    ],
+    "downloadText": "Боргирии спек-лист",
+    "stageLabel": "Суратҳои автомобил",
+    "prevLabel": "Сурати қаблӣ",
+    "nextLabel": "Сурати навбатӣ",
+    "imageAlt": "Toyota {model} — {trim}"
+  },
+  "gallery": {
+    "id": "gallery",
+    "title": "Галереяи суратҳои <span class=\"red\">модел</span>",
+    "description": "Намуди берунӣ, дохилӣ ва ҷузъиёти Toyota {model}. Барои аз наздик дидан ба сурат пахш кунед.",
+    "openLabel": "Кушодани сурат",
+    "moreLabel": "Дидани суратҳои бештар"
+  },
+  "benefits": [
+    {
+      "icon": "rates",
+      "title": "Меъёрҳои судманд",
+      "description": "Шартҳои махсус аз бонкҳои шарик."
+    },
+    {
+      "icon": "clock",
+      "title": "Қарори зуд",
+      "description": "Ҷавоб ба дархост дар мӯҳлати кӯтоҳтарин."
+    },
+    {
+      "icon": "documents",
+      "title": "Ҳадди ақали ҳуҷҷатҳо",
+      "description": "Расмикунонии осон бе коғазбозии зиёдатӣ."
+    },
+    {
+      "icon": "shield",
+      "title": "Боварӣ дар роҳ",
+      "description": "Мо дар ҳар марҳилаи харид дар канори шумо ҳастем."
+    }
+  ],
+  "consultation": {
+    "id": "consultation",
+    "title": "Машварат гирифтан",
+    "subtitle": "Мутахассисони мо бо шумо тамос мегиранд",
+    "buttonText": "Фиристодани дархост",
+    "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/consultation-v5.avif",
+    "imageAlt": "Марде бо ҷузвдон аз назди Toyota Land Cruiser 300-и сафед дар назди бинои идорӣ мегузарад"
+  }
+}

@@ -1,0 +1,735 @@
+{
+  "id": "prices",
+  "title": "Bahalar we <span class=\"red\">maliýe</span>",
+  "modelStepLabel": "Modeli saýlaň",
+  "variantStepLabel": "Komplektasiýany saýlaň",
+  "colorStepLabel": "Daşky görnüşi",
+  "bankLabel": "Hyzmatdaş banky saýlaň",
+  "conditionLabel": "Karz bermek şertleri",
+  "downPaymentLabel": "Başlangyç töleg:",
+  "loanTermLabel": "Karzyň möhleti:",
+  "monthsSuffix": "aý",
+  "minLabel": "min",
+  "maxLabel": "max",
+  "vehiclePriceLabel": "Awtoulagyň bahasy",
+  "vehiclePriceNote": "Bahalary, bardygyny we maliýeleşdiriş şertlerini menejerlerimizden anyklaň.",
+  "insuranceNote": "",
+  "rateLabel": "Ýyllyk göterim derejesi",
+  "loanAmountLabel": "Karzyň möçberi",
+  "monthlyPaymentLabel": "Aýlyk töleg",
+  "unavailableLabel": "haýyş boýunça",
+  "currency": {
+    "variant": "USD",
+    "headline": "USD",
+    "metric": "USD",
+    "gap": " "
+  },
+  "thousandsSeparator": ",",
+  "colorsUnavailable": true,
+  "colorsUnavailableNote": "Modeliň dizaýny bilen tanyşmak üçin öňden we yzdan görnüşler.",
+  "initialModelIndex": 1,
+  "thumbnailAspectRatio": "366/483",
+  "programmes": [
+    {
+      "id": "installment",
+      "label": "Bölüp tölemek",
+      "defaults": {
+        "downPaymentPercent": 60,
+        "termMonths": 12
+      }
+    },
+    {
+      "id": "credit",
+      "label": "Awtokredit",
+      "defaults": {
+        "downPaymentPercent": 45,
+        "termMonths": 36
+      }
+    }
+  ],
+  "banks": [],
+  "partnersLabel": "Maksatnamanyň hyzmatdaşlary",
+  "partners": [],
+  "conditions": [],
+  "ctas": [
+    {
+      "action": "contactUs",
+      "text": "Biz bilen habarlaşyň",
+      "modalTitle": "Biz bilen habarlaşyň",
+      "modalButtonText": "Ibermek"
+    }
+  ],
+  "models": [
+    {
+      "name": "Camry",
+      "subLabel": "Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-camry-portrait.avif",
+        "imageAlt": "Garaňky fonda öňden Toyota Camry Hybrid"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-camry.avif",
+        "imageAlt": "Toyota Camry Hybrid",
+        "aspectRatio": "1344/212",
+        "width": "46%"
+      },
+      "variants": [
+        {
+          "name": "Prestige Hybrid",
+          "price": null,
+          "voltsTrimCode": "AXVH80L-AEXGBV-H1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-camry.avif",
+            "imageAlt": "Şäher köçesindäki ak Toyota Camry Hybrid"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-front.avif",
+              "imageAlt": "Toyota Camry Hybrid Prestij Gibrid öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-rear.avif",
+              "imageAlt": "Toyota Camry Hybrid Prestij Gibrid yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RAV4",
+      "subLabel": "Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-rav4-portrait.avif",
+        "imageAlt": "Garaňky fonda öňden Toyota RAV4 Hybrid"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/lockup-rav4.svg",
+        "imageAlt": "Toyota RAV4",
+        "aspectRatio": "294/16",
+        "width": "40%",
+        "whiten": true
+      },
+      "variants": [
+        {
+          "name": "Premium Hybrid",
+          "price": null,
+          "voltsTrimCode": "AXAL64L-ANXGB-40",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/hero-rav4.avif",
+            "imageAlt": "Şäher köçesindäki ak Toyota RAV4 Hybrid"
+          },
+          "badge": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/hev-light.avif",
+            "imageAlt": "HEV"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-front.avif",
+              "imageAlt": "Toyota RAV4 Hybrid Premium Gibrid öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-rear.avif",
+              "imageAlt": "Toyota RAV4 Hybrid Premium Gibrid yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prado",
+      "subLabel": "PETROL",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-prado-portrait.avif",
+        "imageAlt": "Garaňky fonda öňden Toyota Land Cruiser Prado 250"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-prado.avif",
+        "imageAlt": "Toyota Land Cruiser Prado",
+        "aspectRatio": "1344/136",
+        "width": "50%"
+      },
+      "variants": [
+        {
+          "name": "Advance",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZAZX-A0",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser Prado 250"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Advance öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Advance yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Comfort",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZRZX-R0",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser Prado 250"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Komfort öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Komfort yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Prestige",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZAZX-D3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser Prado 250"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Prestij öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Prestij yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Luxury",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZLZX-L1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser Prado 250"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Lýuks öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Lýuks yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Land Cruiser 300",
+      "subLabel": "Petrol/Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-land-cruiser-300-portrait.avif",
+        "imageAlt": "Garaňky fonda öňden Toyota Land Cruiser 300"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
+        "imageAlt": "Toyota Land Cruiser 300 Hybrid",
+        "aspectRatio": "1273/218",
+        "width": "44%"
+      },
+      "variants": [
+        {
+          "name": "Elegance",
+          "price": null,
+          "voltsTrimCode": "GRJ300L-GNTAKV-A3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Elegans öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Elegans yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Prestige",
+          "price": null,
+          "voltsTrimCode": "GRJ300L-GNTVKV-V7",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Prestij öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Prestij yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Luxury",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GNUVZW-X1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Lýuks öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Lýuks yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "GR Sport",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GMUSZW-G2",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 GR Sport öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 GR Sport yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GMUZZW-Z3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Premium öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Premium yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Hybrid",
+          "price": null,
+          "voltsTrimCode": "VJH300L-GNVZZV-M1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Şäher köçesindäki Toyota Land Cruiser 300"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Gibrid öňden üçden dört görnüşde"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Gibrid yzdan üçden dört görnüşde"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Çal metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Goýy gyzyl mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Gymmatbaha ak",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Gara mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Goýy gök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kümüşsow metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insuranceDetail": "",
+  "legalNote": "Ýuridik şahslar üçin awtokreditler diňe ABŞ dollarynda (USD) berilýär."
+}

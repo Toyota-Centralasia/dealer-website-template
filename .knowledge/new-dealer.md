@@ -21,7 +21,7 @@ Read it again before starting: Identity is what counts.
 
 ## Steps
 
-1. Copy the folder of a dealer of the same country to `site/<site>/` (short English name with hyphens), without `public/`.
+1. Copy the folder of a dealer of the same country to `site/<site>/` (short English name with hyphens, or the short name the dealer goes by: `byy`, `gu`), without `public/`.
 2. `hugo.toml`: `baseURL` (`https://<site>.toyota-centralasia.com/`), `title`, `id` (the folder's name), `companyId`, `countryId`, `media` (`https://media.toyota-centralasia.com/dealer-websites/<site>/`), the languages, the email, the social links.
    `wrangler.jsonc`: the Worker's name, `tca-dealer-<site>`, and no `routes`. `static/index.html`: the title and the default language.
 3. **Another country:** the second language's `content/`, `data/`, `i18n/` and the flags (`site/flags/`); `static/forms/`, the calculator (`data/`,
@@ -29,7 +29,7 @@ Read it again before starting: Identity is what counts.
    country in `Toyota-Centralasia/TCA-Website`, which has them in both languages. `static/_redirects`: the languages. A dealer in another country
    must not show Uzbekistan's prices, banks, forms or flag.
 4. The dealer's own words and photos, in every language: its name in `content/` and `data/<language>/branches.json` (`panelTitle`), the logo
-   (`site/footer-logo.svg`), the about banner, the history, the offers, the promotions, the parts and their prices, the team, the reviews, the email.
+   (`site/logo.svg`; a new version gets a new name, as the storage never replaces a file), the about banner, the history, the offers, the promotions, the parts and their prices, the team, the reviews, the email.
    What isn't known yet stays a placeholder that names nobody and promises nothing, and goes on the dealer's list in [status.md](status.md).
 5. **Pictures.** The frame's own pictures must be in the new dealer's media folder: download everything in the copied dealer's `site/`
    folder in the storage (`https://media.toyota-centralasia.com/dealer-websites/<that dealer>/site/...`) into `media/<site>/site/`; the layouts

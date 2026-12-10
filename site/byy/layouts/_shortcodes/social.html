@@ -1,0 +1,2 @@
+{{- /* The site's social links over a banner (see _partials/social.html). Write {{< social >}} inside a banner section, or {{< social "dark" >}} for black icons on a light one. */ -}}
+{{ partial "social.html" (dict "dark" (eq (.Get 0) "dark")) }}

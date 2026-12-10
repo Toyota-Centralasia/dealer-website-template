@@ -1,0 +1,26 @@
+{{- /* A spec code by its name: (dict "value" "V6" "values" <the row's names>). A list ("Usb,WiFi") names each part. */ -}}
+{{- $values := .values -}}
+{{- $named := dict -}}
+{{- $parts := slice .value -}}
+{{- if in .value "," }}{{ $parts = $parts | append (split .value ",") }}{{ end -}}
+{{- range $parts -}}
+  {{- $code := trim . " " -}}
+  {{- $name := index $values $code | default "" -}}
+  {{- if not $name -}}
+    {{- range $key, $label := $values -}}
+      {{- if and (not $name) (in $key "#") -}}
+        {{- $re := printf `(?i)^%s$` (replace (replaceRE `([.*+?^${}()|\[\]\\])` `\$1` $key) "#" `(\d+)`) -}}
+        {{- with findRESubmatch $re $code 1 }}{{ $name = replace $label "#" (index (index . 0) 1) }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $name }}{{ $named = merge $named (dict $code .) }}{{ end -}}
+{{- end -}}
+{{- $out := .value -}}
+{{- with index $named .value }}{{ $out = . }}{{ else -}}
+  {{- $list := slice -}}
+  {{- $any := false -}}
+  {{- range split .value "," }}{{ $c := trim . " " }}{{ with index $named $c }}{{ $any = true }}{{ $list = $list | append . }}{{ else }}{{ $list = $list | append $c }}{{ end }}{{ end -}}
+  {{- if $any }}{{ $out = delimit $list ", " }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

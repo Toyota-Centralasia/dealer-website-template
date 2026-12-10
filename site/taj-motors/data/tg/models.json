@@ -1,0 +1,195 @@
+{
+  "price": {
+    "template": "${price}",
+    "thousandsSeparator": ","
+  },
+  "emptyValue": "---",
+  "priceLabel": "аз",
+  "imageAlt": "Toyota {model}",
+  "ctaText": "Муфассал",
+  "specs": [
+    {
+      "key": "fuel",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine-type.avif",
+      "template": "{value}",
+      "values": {
+        "Hybrid": "Гибрид",
+        "Petrol": "Бензин",
+        "Gasoline": "Бензин",
+        "Petrol, # or more": "Бензин",
+        "Diesel": "Дизел",
+        "Electric": "Барқӣ",
+        "Plug-in Hybrid": "Гибриди пайвастшаванда"
+      }
+    },
+    {
+      "key": "seats",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
+      "template": "{value} нафар"
+    },
+    {
+      "key": "engine",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/engine.avif",
+      "template": "{value}"
+    },
+    {
+      "key": "transmission",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/transmission.avif",
+      "template": "{value}",
+      "values": {
+        "#AT": "Автомат",
+        "CVT": "Вариатор",
+        "e-CVT": "Вариатор",
+        "#MT": "Механикӣ"
+      }
+    },
+    {
+      "key": "fuelConsumption",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel-consumption.avif",
+      "template": "{value} л / 100 км"
+    },
+    {
+      "key": "power",
+      "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
+      "template": "{value} қ.а."
+    }
+  ],
+  "lineup": {
+    "prevLabel": "Моделҳои пешина",
+    "nextLabel": "Моделҳои навбатӣ"
+  },
+  "finder": {
+    "buttonText": "Нишон додани вариантҳо",
+    "filters": [
+      {
+        "id": "type",
+        "spec": "class",
+        "label": "Намуди автомобил:",
+        "options": [
+          {
+            "id": "suv",
+            "label": "Внедорожник",
+            "values": [
+              "SUV",
+              "Crossover"
+            ]
+          },
+          {
+            "id": "sedan",
+            "label": "Седан",
+            "values": [
+              "Sedan"
+            ]
+          },
+          {
+            "id": "commercial",
+            "label": "Тиҷоратӣ",
+            "values": [
+              "Pickup",
+              "Van",
+              "Minivan",
+              "Minibus",
+              "Bus",
+              "Truck",
+              "Commercial"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fuel",
+        "spec": "fuel",
+        "label": "Сӯзишворӣ:",
+        "options": [
+          {
+            "id": "petrol",
+            "label": "Бензин",
+            "values": [
+              "Petrol",
+              "Gasoline",
+              "Petrol, 92 or more",
+              "Petrol, 95 or more",
+              "Petrol, 98 or more"
+            ]
+          },
+          {
+            "id": "hybrid",
+            "label": "Гибрид",
+            "values": [
+              "Hybrid"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drive",
+        "spec": "drive",
+        "label": "Гардонанда:",
+        "options": [
+          {
+            "id": "front",
+            "label": "Гардонандаи пеш",
+            "values": [
+              "FrontWheel"
+            ]
+          },
+          {
+            "id": "all",
+            "label": "Пурра",
+            "values": [
+              "FullTimeAllWheel",
+              "PartTimeFourWheel",
+              "OnDemandAllWheel",
+              "ElectricAllWheel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "bestsellers": {
+    "typeLabel": "Намуд",
+    "type": {
+      "key": "class",
+      "template": "{value}",
+      "values": {
+        "Sedan": "Седан",
+        "Pickup": "Пикап",
+        "Minivan": "Минивэн"
+      }
+    },
+    "priceLabel": "Нархи ибтидоӣ",
+    "fuelLabel": "Сӯзишворӣ",
+    "fuel": {
+      "key": "fuel",
+      "template": "{value}",
+      "values": {
+        "Hybrid": "HEV",
+        "Petrol": "PTL",
+        "Gasoline": "PTL",
+        "Petrol, # or more": "PTL",
+        "Diesel": "DSL"
+      }
+    }
+  },
+  "grid": {
+    "sortAscendingText": "Нарх",
+    "sortDescendingText": "Нарх",
+    "sortAscendingLabel": "Аввал арзонтар",
+    "sortDescendingLabel": "Аввал қимматтар",
+    "resetText": "Нишон додани ҳамаи моделҳо",
+    "emptyText": "Бо параметрҳои интихобшуда модел нест.",
+    "testDriveCta": {
+      "action": "test-drive",
+      "text": "Тест-драйв",
+      "modalTitle": "Сабти ном ба тест-драйв",
+      "modalButtonText": "Фиристодани дархост"
+    },
+    "contactCta": {
+      "action": "consultation",
+      "text": "Машварат",
+      "modalTitle": "Машварат гирифтан",
+      "modalButtonText": "Фиристодани дархост"
+    }
+  }
+}

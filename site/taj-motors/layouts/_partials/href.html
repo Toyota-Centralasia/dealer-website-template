@@ -1,0 +1,3 @@
+{{- /* A page's address as every link writes it: from the site root, with its language, without .html. */ -}}
+{{- $u := strings.TrimSuffix ".html" .RelPermalink -}}
+{{- return (strings.TrimSuffix (cond .IsHome "index" "/index") $u) -}}

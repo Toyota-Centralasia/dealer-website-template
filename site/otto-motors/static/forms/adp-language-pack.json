@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "languages": {
+    "uz": {
+      "direction": "ltr",
+      "weekStartsOn": 1,
+      "numerals": "latn"
+    }
+  },
+  "strings": {
+    "global": {
+      "uz": {
+        "lang": "uz",
+        "direction": "ltr",
+        "language": "özbekça",
+        "noData": "Ma’lumot yöq.",
+        "noRecords": "Yozuvlar yöq",
+        "notInRecords": "Distribyutor yozuvlarida yöq"
+      }
+    },
+    "errors": {
+      "uz": {
+        "invalidVin": "VIN notöğri",
+        "noPartsFound": "Ehtiyot qismlar topilmadi",
+        "noBaseUrl": "Manzil körsatilmagan",
+        "vinNumberRequired": "VIN kiritilişi şart",
+        "noServiceAvailable": "Xizmat mavjud emas",
+        "wrongResponseFormat": "Javob formati notöğri",
+        "partNumberRequired": "Ehtiyot qism raqami kiritilişi şart",
+        "wrongFormStructure": "Forma tuzilmasi notöğri.",
+        "wildCard": "Kutilmagan xatolik yuz berdi. Keyinroq qayta urinib köring.",
+        "requestFailedPleaseTryAgainLater": "Sörov bajarilmadi. Keyinroq qayta urinib köring."
+      }
+    },
+    "forms": {
+      "uz": {
+        "close": "Yopiş",
+        "submit": "Yuboriş",
+        "reCaptchaIsRequired": "Captcha talab qilinadi",
+        "noSelectOptions": "Variantlar yöq.",
+        "inputValueIsIncorrect": "Maydon qiymati notöğri.",
+        "errors": {
+          "wildCard": "Kutilmagan xatolik yuz berdi. Keyinroq qayta urinib köring."
+        }
+      }
+    },
+    "general": {
+      "uz": {
+        "close": "Yopiş",
+        "submit": "Yuboriş",
+        "formSubmittedSuccessfully": "Sörov yuborildi."
+      }
+    },
+    "popover": {
+      "uz": {
+        "dialog": "Oyna",
+        "search": "Qidiriş"
+      }
+    },
+    "calendar": {
+      "uz": {
+        "calendar": "Taqvim",
+        "previousMonth": "Oldingi oy",
+        "nextMonth": "Keyingi oy",
+        "today": "Bugun",
+        "chooseMonth": "Oyni tanlang",
+        "chooseYear": "Yilni tanlang",
+        "previousYear": "Oldingi yil",
+        "nextYear": "Keyingi yil",
+        "previousYears": "Oldingi 12 yil",
+        "nextYears": "Keyingi 12 yil",
+        "dateLabel": "{weekday}, {day}-{month}, {year}",
+        "months": [
+          "Yanvar",
+          "Fevral",
+          "Mart",
+          "Aprel",
+          "May",
+          "Iyun",
+          "Iyul",
+          "Avgust",
+          "Sentabr",
+          "Oktabr",
+          "Noyabr",
+          "Dekabr"
+        ],
+        "monthsInDate": [
+          "yanvar",
+          "fevral",
+          "mart",
+          "aprel",
+          "may",
+          "iyun",
+          "iyul",
+          "avgust",
+          "sentabr",
+          "oktabr",
+          "noyabr",
+          "dekabr"
+        ],
+        "weekdays": [
+          "Yakşanba",
+          "Duşanba",
+          "Seşanba",
+          "Çorşanba",
+          "Payşanba",
+          "Juma",
+          "Şanba"
+        ],
+        "weekdaysShort": ["Yak", "Duş", "Seş", "Çor", "Pay", "Jum", "Şan"],
+        "weekdaysNarrow": ["Y", "D", "S", "Ç", "P", "J", "Ş"]
+      }
+    },
+    "input": {
+      "uz": {
+        "chooseDate": "Sanani tanlang",
+        "changeDate": "Sanani özgartiriş, {date}",
+        "clear": "Tozalaş",
+        "invalid": "Sanani {format} körinişida kiriting",
+        "tooEarly": "{date} yoki keyinroq sanani tanlang",
+        "tooLate": "{date} yoki oldinroq sanani tanlang",
+        "unavailable": "{date} sanasini tanlab bölmaydi",
+        "day": "k",
+        "month": "o",
+        "year": "y",
+        "open": "Oçiş",
+        "required": "Bu maydon töldirilişi şart"
+      }
+    },
+    "booking": {
+      "uz": {
+        "times": "Vaqtlar",
+        "noTimes": "Bu kunda böş vaqt yöq",
+        "loadingTimes": "Vaqtlar yuklanmoqda…",
+        "timesCount": "{count} ta böş vaqt",
+        "am": "AM",
+        "pm": "PM",
+        "bookingCalendar": "Sana va vaqt",
+        "idle": "Avval dilerni tanlang",
+        "loading": "Böş kunlar yuklanmoqda…",
+        "empty": "Bu dilerda böş vaqt yöq",
+        "error": "Böş vaqtlarni yuklab bölmadi",
+        "retry": "Qayta uriniş",
+        "pickDay": "Kunni tanlang",
+        "pickTime": "Vaqtni tanlang",
+        "selected": "{date}, {time}",
+        "dayTimes": "Böş vaqtlar: {count}",
+        "required": "Sana va vaqtni tanlang",
+        "changeDate": "Sanani özgartiriş",
+        "dayTitle": "EEE, d MMM",
+        "monthsShort": [
+          "yan",
+          "fev",
+          "mar",
+          "apr",
+          "may",
+          "iyn",
+          "iyl",
+          "avg",
+          "sen",
+          "okt",
+          "noy",
+          "dek"
+        ],
+        "timesOn": "{date} kungi vaqtlar",
+        "chooseSlot": "Sana va vaqtni tanlang",
+        "labelFormat": "d MMM, HH:mm",
+        "branchUnavailable": "Bu dilerga onlayn yoziliş mavjud emas",
+        "timesCountOne": "1 ta böş vaqt",
+        "daySummary": "{count} · {from} – {to}",
+        "emptyTitle": "Böş vaqt yöq",
+        "days": "Kunni tanlang",
+        "earlierDays": "Oldingi kunlar",
+        "laterDays": "Keyingi kunlar"
+      }
+    }
+  }
+}
