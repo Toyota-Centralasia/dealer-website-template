@@ -1,0 +1,11 @@
+{{ `<?xml version="1.0" encoding="UTF-8"?>` | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- if not site.Params.noindex }}
+{{- if not site.Home.Params.noindex }}
+  <url><loc>{{ print (strings.TrimSuffix "/" site.BaseURL) (partial "href.html" site.Home) }}</loc></url>
+{{- end }}
+{{- range sort site.RegularPages "RelPermalink" }}{{ if not (or .Params.noindex (eq .File.ContentBaseName "404")) }}
+  <url><loc>{{ print (strings.TrimSuffix "/" site.BaseURL) (partial "href.html" .) }}</loc></url>
+{{- end }}{{ end }}
+{{- end }}
+</urlset>

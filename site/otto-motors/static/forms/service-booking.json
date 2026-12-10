@@ -1,0 +1,269 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/service-booking?production=true",
+    "truncatedFields": {
+      "name": ["name", " ", "lastName"],
+      "bookingDate": ["date", " ", "time"],
+      "parse date: bookingDate": "yyyy-MM-dd HH:mm",
+      "lastName": "lastName"
+    },
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "uz": {
+        "Form submitted successfully.": "Sörovingiz muvaffaqiyatli yuborildi."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "lastName": true,
+    "phone": true,
+    "companyBranchId": true,
+    "vin": true,
+    "date": true,
+    "time": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "tag": "div",
+      "id": "inputs_2_col_wrapper",
+      "children": [
+        {
+          "name": "name",
+          "localization": {
+            "en": {
+              "label": "First name",
+              "placeholder": "First name",
+              "require": "First name is required",
+              "format": "Proper first name is required"
+            },
+            "ru": {
+              "label": "Имя",
+              "placeholder": "Имя",
+              "require": "Требуется имя",
+              "format": "Требуется правильное имя"
+            },
+            "uz": {
+              "label": "Ism",
+              "placeholder": "Ism",
+              "require": "Ism talab qilinadi",
+              "format": "Töğri ism talab qilinadi"
+            }
+          }
+        },
+        {
+          "name": "lastName",
+          "localization": {
+            "en": {
+              "label": "Last name",
+              "placeholder": "Last name",
+              "require": "Last name is required",
+              "format": "Proper last name is required"
+            },
+            "ru": {
+              "label": "Фамилия",
+              "placeholder": "Фамилия",
+              "require": "Требуется фамилия",
+              "format": "Требуется правильная фамилия"
+            },
+            "uz": {
+              "label": "Familiya",
+              "placeholder": "Familiya",
+              "require": "Familiya talab qilinadi",
+              "format": "Töğri familiya talab qilinadi"
+            }
+          }
+        },
+        {
+          "name": "email",
+          "localization": {
+            "en": {
+              "label": "Email address",
+              "placeholder": "Email address",
+              "format": "Must be a valid email"
+            },
+            "ru": {
+              "label": "Адрес электронной почты",
+              "placeholder": "Адрес электронной почты",
+              "format": "Должен быть действительный адрес электронной почты"
+            },
+            "uz": {
+              "label": "Elektron poçta manzili",
+              "placeholder": "Elektron poçta manzili",
+              "format": "Haqiqiy elektron poçta manzili bölişi kerak"
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "countryCode": "UZ",
+          "localization": {
+            "en": {
+              "label": "Phone number",
+              "placeholder": "Phone number",
+              "require": "Phone number is required",
+              "format": "Phone number format is invalid"
+            },
+            "ru": {
+              "label": "Номер телефона",
+              "placeholder": "Номер телефона",
+              "require": "Номер телефона обязателен.",
+              "format": "Неверный формат номера телефона"
+            },
+            "uz": {
+              "label": "Telefon raqami",
+              "placeholder": "Telefon raqami",
+              "require": "Telefon raqami majburiy.",
+              "format": "Telefon raqami formati notöğri"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "companyBranchId",
+      "branchApi": "https://identity-functions-adp.azurewebsites.net/api/website/company-branch?companyType=RetailerOrDealer&dropDownMode=true&countryId=789Oe",
+      "localization": {
+        "en": {
+          "label": "Choose a dealer",
+          "placeholder": "Choose a dealer",
+          "require": "Dealer is required"
+        },
+        "ru": {
+          "label": "Выбор дилера",
+          "placeholder": "Выбор дилера",
+          "require": "Требуется дилер"
+        },
+        "uz": {
+          "label": "Dilerni tanlang",
+          "placeholder": "Dilerni tanlang",
+          "require": "Diler talab qilinadi"
+        }
+      }
+    },
+    {
+      "name": "vehicle",
+      "useNamedValue": true,
+      "vehicleIdQueryParam": "model",
+      "vehicleApi": "https://vehicles-cms-functions-adp.azurewebsites.net/api/cms/website/vehicle-options",
+      "localization": {
+        "en": {
+          "label": "Vehicle model",
+          "placeholder": "Choose a model (optional)"
+        },
+        "ru": {
+          "label": "Модель автомобиля",
+          "placeholder": "Выберите модель (необязательно)"
+        },
+        "uz": {
+          "label": "Avtomobil modeli",
+          "placeholder": "Modelni tanlang (majburiy emas)"
+        }
+      }
+    },
+    {
+      "name": "vin",
+      "localization": {
+        "en": {
+          "label": "VIN",
+          "placeholder": "VIN",
+          "require": "VIN is required",
+          "format": "Enter a valid 17-character VIN"
+        },
+        "ru": {
+          "label": "VIN-код",
+          "placeholder": "VIN-код",
+          "require": "Требуется VIN-код",
+          "format": "Введите корректный 17-значный VIN"
+        },
+        "uz": {
+          "label": "VIN-kod",
+          "placeholder": "VIN-kod",
+          "require": "VIN-kod talab qilinadi",
+          "format": "17 xonali töğri VIN kiriting"
+        }
+      }
+    },
+    {
+      "tag": "div",
+      "class": "inputs_2_col_wrapper",
+      "children": [
+        {
+          "name": "date",
+          "min": [0, 0, 1],
+          "max": [0, 2, 0],
+          "localization": {
+            "en": {
+              "label": "Preferred date",
+              "placeholder": "Preferred date",
+              "require": "Date is required"
+            },
+            "ru": {
+              "label": "Желаемая дата",
+              "placeholder": "Желаемая дата",
+              "require": "Требуется дата"
+            },
+            "uz": {
+              "label": "Sizga qulay sana",
+              "placeholder": "Sizga qulay sana",
+              "require": "Sana talab qilinadi"
+            }
+          }
+        },
+        {
+          "name": "time",
+          "format": "HH:mm",
+          "min": [0, 0, 0, 9, 0],
+          "max": [0, 0, 0, 18, 0],
+          "span": [0, 0, 0, 0, 30],
+          "localization": {
+            "en": {
+              "label": "Preferred time",
+              "placeholder": "Preferred time",
+              "require": "Time is required"
+            },
+            "ru": {
+              "label": "Желаемое время",
+              "placeholder": "Желаемое время",
+              "require": "Требуется время"
+            },
+            "uz": {
+              "label": "Sizga qulay vaqt",
+              "placeholder": "Sizga qulay vaqt",
+              "require": "Vaqt talab qilinadi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "localization": {
+        "en": {
+          "label": "What needs doing?",
+          "placeholder": "What needs doing?",
+          "format": "Must be 10 characters or more"
+        },
+        "ru": {
+          "label": "Что нужно сделать?",
+          "placeholder": "Что нужно сделать?",
+          "format": "Должно быть 10 символов или более"
+        },
+        "uz": {
+          "label": "Nima bajarilişi kerak?",
+          "placeholder": "Nima bajarilişi kerak?",
+          "format": "Kamida 10 belgidan iborat bölişi kerak"
+        }
+      }
+    }
+  ]
+}

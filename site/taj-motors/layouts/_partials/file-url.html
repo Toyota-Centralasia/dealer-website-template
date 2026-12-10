@@ -1,0 +1,4 @@
+{{- /* The address of the first file in a VOLTS or Identity file list, ready for a src attribute; "" when there is none. */ -}}
+{{- $url := "" -}}
+{{- with . }}{{ with index . 0 }}{{ $url = replace (.Url | default "") " " "%20" }}{{ end }}{{ end -}}
+{{- return $url -}}

@@ -1,0 +1,51 @@
+---
+title: "Моделҳои Toyota: нархҳо ва комплектатсияҳо"
+description: "Ҳамаи моделҳои Toyota дар марказҳои дилерии Toyota Taj Motors: нархҳо, комплектатсияҳо ва хусусиятҳо. Toyota-и худро интихоб кунед, ба тест-драйв сабти ном кунед ё машварат гиред."
+url: models.html
+darkNav: true
+---
+<section id="hero" class="models-hero">
+  <div class="models-hero-in pad container">
+    <div class="models-hero-copy">
+      <h1>Қатори<br>моделҳои Toyota</h1>
+      <p class="models-hero-desc">Toyota қатори васеи автомобилҳои боэътимод, пойдор ва сарфакорро истеҳсол мекунад. Пешрави технологияҳои гибридӣ, ин бренд ҳам седанҳои ҳаррӯза ва ҳам внедорожникҳои бо худбоварӣ дар роҳҳои ноҳамворро пешниҳод мекунад.</p>
+      <a class="btn btn--outline" href="#consultation"><span>Машварат гирифтан</span></a>
+    </div>
+    <form class="finder" data-finder="all-models">
+      <h2><span class="red">Toyota</span>-и худро ёбед</h2>
+      {{< model-finder >}}
+    </form>
+  </div>
+  <div class="models-hero-cars">{{< model-drive >}}</div>
+  {{< social "dark" >}}
+</section>
+
+<section id="bestsellers" class="pad container">
+  <div class="heading">
+    <h2>Хитҳои <span class="red">фурӯш</span></h2>
+  </div>
+  {{< model-bestsellers "land-cruiser-300" "land-cruiser-prado" "rav4-hev" >}}
+</section>
+
+<section id="all-models" class="pad container">
+  <div class="heading">
+    <h2>Ҳамаи <span class="red">моделҳо</span></h2>
+  </div>
+  <div class="paragraph heading-desc"><p>Дар зер моделҳое оварда шудаанд, ки шумо метавонед дар Тоҷикистон харидорӣ кунед. Ҳар яки онҳо бо хусусиятҳо ва имкониятҳои беназир фарқ мекунад, ки имкон медиҳад барои ҳар гуна ниёз варианти беҳтаринро интихоб кунед. Ассортименти мо мунтазам бо моделҳои нав пурра мешавад, то шумо ҳамеша ҳалли муосиртаринро ёфта тавонед.</p></div>
+  {{< model-grid >}}
+</section>
+
+<section id="consultation" class="inquiry">
+  <div class="inquiry-bg">
+    <img class="inquiry-img" src="https://media.toyota-centralasia.com/dealer-websites/royal-motors/home/test-drive.avif" alt="Оила дар назди Toyota RAV4 дар маргзори кӯҳӣ" width="1920" height="666" loading="lazy">
+    <div class="inquiry-card">
+      {{< toyota-mark >}}
+      <h2>Машварат гирифтан</h2>
+      <p class="inquiry-sub">Мутахассисони мо бо шумо тамос мегиранд</p>
+      <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.models.consultation" data-subject="Подбор модели: консультация">
+        <div class="form-slot"></div>
+        <button class="btn" type="button" data-form-submit disabled><span>Фиристодани дархост</span></button>
+      </div>
+    </div>
+  </div>
+</section>

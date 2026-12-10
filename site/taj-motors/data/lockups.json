@@ -1,0 +1,7 @@
+{
+  "camry-hev": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-camry.avif", "width": 900, "height": 142, "alt": "Toyota Camry Hybrid" },
+  "rav4-hev": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/lockup-rav4.svg", "width": 294, "height": 16, "alt": "Toyota RAV4", "dark": true, "hev": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/hev-dark.webp", "width": 212, "height": 52 } },
+  "land-cruiser-prado": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-prado.avif", "width": 900, "height": 91, "alt": "Toyota Land Cruiser Prado" },
+  "land-cruiser-300": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/models/lockup-land-cruiser-300-dark.avif", "width": 1800, "height": 161, "alt": "Toyota Land Cruiser 300", "dark": true },
+  "land-cruiser-300-hev": { "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif", "width": 900, "height": 154, "alt": "Toyota Land Cruiser 300 Hybrid" }
+}

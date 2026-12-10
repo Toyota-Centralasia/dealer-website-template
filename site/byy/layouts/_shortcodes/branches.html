@@ -1,0 +1,73 @@
+{{- /* Identity: this dealer's branches, on a map (a photo without coordinates) beside their details; the tabs change the branch. Write {{< branches >}} inside a section. Its labels are in data/<language>/branches.json. */ -}}
+{{- $c := index hugo.Data site.Language.Lang "branches" -}}
+{{- $dealers := partialCached "data/dealers.html" .Page -}}
+{{- $labels := $c.detailLabels -}}
+<div class="dealer-grid" data-branches>
+  {{- range $i, $d := $dealers }}
+  {{- $b := $d.branch }}
+  {{- $photo := $c.fallbackImage }}
+  {{- with $b.MobilePhotos }}{{ $photo = replace (index . 0).Url " " "%20" }}{{ else }}{{ with $b.Photos }}{{ $photo = replace (index . 0).Url " " "%20" }}{{ end }}{{ end }}
+  <img class="dealer-photo" src="{{ $photo }}" alt="{{ replace $c.branchImageAlt "{branch}" $d.name }}" width="1600" height="1000" loading="lazy"{{ if $i }} hidden{{ end }}>
+  {{- end }}
+  {{- range $i, $d := $dealers }}
+  {{- $b := $d.branch }}
+  {{- $photo := $c.fallbackImage }}
+  {{- with $b.Photos }}{{ $photo = replace (index . 0).Url " " "%20" }}{{ end }}
+  {{- $place := $b.CityName | default $b.CountryName }}
+  {{- if and $b.CityName $b.CountryName }}{{ $place = printf "%s (%s)" $b.CityName (trim $b.CountryName " ") }}{{ end }}
+  {{- if and $b.Latitude $b.Longitude }}
+  {{ if $i }}<template data-branch="{{ $i }}">{{ end }}<div class="dealer-map" role="region" aria-label="{{ $c.mapLabel }}: {{ $d.name }}" tabindex="0" data-map data-lat="{{ $b.Latitude }}" data-lng="{{ $b.Longitude }}" data-zoom="{{ $c.zoom }}" data-key="{{ $c.cartoKey }}">
+    <button class="map-pin" type="button" aria-label="{{ $d.name }}" title="{{ $d.name }}" aria-expanded="true"><svg width="40" height="40" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 18.27 12 30 12 30C12 30 22 18.27 22 12C22 6.48 17.52 2 12 2Z" fill="#ca2027" stroke="#ca2027" stroke-width="2"/></svg>{{ partial "icons/toyota.html" $ }}</button>
+    <div class="map-popup">
+      <div class="map-card">
+        <img src="{{ $photo }}" alt="{{ replace $c.branchImageAlt "{branch}" $d.name }}" width="944" height="457" loading="lazy">
+        <div class="map-card-body">
+          <div class="map-card-head"><h3>{{ $d.name }}</h3><img src="{{ $c.flag }}" alt="{{ $c.flagAlt }}" width="25" height="16" loading="lazy"></div>
+          <p class="map-card-place">{{ partial "icons/map-pin.html" $ }}<span>{{ $place }}</span></p>
+          <div class="map-card-desc">{{ $b.Description | default $c.fallbackCardDescription | safeHTML }}</div>
+          <div class="map-card-foot"><a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $b.Latitude }},{{ $b.Longitude }}" target="_blank" rel="noopener noreferrer"><span>{{ $c.directionsText }}</span>{{ partial "icons/external-link.html" $ }}</a></div>
+        </div>
+      </div>
+      <span class="map-tip" aria-hidden="true"></span>
+    </div>
+  </div>{{ if $i }}</template>{{ end }}
+  {{- end }}
+  {{- end }}
+  <div class="dealer-panel">
+    <div class="dealer-panel-in">
+      <h3>{{ $c.panelTitle }}</h3>
+      {{- if gt (len $dealers) 1 }}
+      <div class="dealer-tabs" role="group" aria-label="{{ $c.tabsLabel }}">
+        {{- range $i, $d := $dealers }}
+        <button type="button"{{ if not $i }} aria-current="true"{{ end }}>{{ $d.label }}</button>
+        {{- end }}
+      </div>
+      {{- end }}
+      <div class="dealer-about" aria-live="polite">
+        {{- range $i, $d := $dealers }}
+        {{- $b := $d.branch }}
+        {{- $phone := $b.Phone | default $d.company.Phone | default "" }}
+        {{- $email := $b.Email | default $d.company.Email | default "" }}
+        {{- $hours := slice }}
+        {{- range slice $b.WorkingDays $b.WorkingHours }}{{ with . }}{{ with trim . " " }}{{ $hours = $hours | append . }}{{ end }}{{ end }}{{ end }}
+        {{- $details := slice
+          (dict "label" $labels.address "value" (trim ($b.Address | default "") " "))
+          (dict "label" $labels.phone "value" $phone "href" (cond (ne $phone "") (print "tel:" (replaceRE `[^+\d]` "" $phone)) ""))
+          (dict "label" $labels.email "value" $email "href" (cond (ne $email "") (print "mailto:" $email) ""))
+          (dict "label" $labels.workingHours "value" (delimit $hours ", "))
+        }}
+        <div{{ if not $i }} class="is-active"{{ end }}>
+          <dl class="dealer-details">
+            {{- range $details }}
+            {{- $value := .value | default $c.emptyValue }}
+            {{- $value = replaceRE `\b(\d{1,2}):(\d{2})\b` `<span class="hour">$1</span>:$2` (string $value) }}
+            <div><dt>{{ .label }}</dt><dd>{{ if .href }}<a href="{{ .href | safeURL }}">{{ $value | safeHTML }}</a>{{ else }}{{ $value | safeHTML }}{{ end }}</dd></div>
+            {{- end }}
+          </dl>
+          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button></div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>

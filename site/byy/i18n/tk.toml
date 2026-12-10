@@ -1,0 +1,52 @@
+# Menus
+nav_home = "Baş sahypa"
+nav_models = "Modeller"
+nav_choose_model = "Model saýlamak"
+nav_promotions = "Aksiýalar"
+nav_service = "Serwis"
+nav_about = "Diler barada"
+nav_contacts = "Habarlaşmak"
+nav_links = "Baglanyşyklar"
+nav_legal = "Hukuk maglumaty"
+nav_privacy = "Gizlinlik syýasaty"
+
+# Footer
+mission_title = "Biziň maksadymyz"
+mission_text = "Biziň maksadymyz — innowasiýalar, hil we durnukly ösüş arkaly hereket azatlygyny üpjün etmek we ýaşaýyş üçin iň gowy şertleri döretmek."
+contact_us = "Biz bilen habarlaşyň"
+phone_label = "Jaň:"
+email_label = "Email:"
+address_label = "Salgy:"
+call_me = "Jaň sargyt etmek"
+follow_us = "Bizi yzarlaň"
+copyright = "Toyota Central Asia. Kompaniýanyň razylygy bolmazdan materiallary islendik ulanmak gadagan"
+
+# Form dialogs
+contact_title = "Maslahat almak"
+contact_submit = "Arza goýmak"
+test_drive_title = "Test-drajwy bellemek"
+service_title = "Toyota serwisine ýazylyň"
+consultation_title = "Maslahat almak"
+submit = "Ibermek"
+book_now = "Ýazylmak"
+
+# Buttons and labels
+open_menu = "Menýuny açmak"
+close_menu = "Menýuny ýapmak"
+skip = "Mazmuna geçmek"
+pause = "Togtatmak"
+play = "Dowam etmek"
+loading = "Ýüklenýär"
+close = "Ýapmak"
+back = "Yza"
+forward = "Öňe"
+slide = "Slaýd"
+photo = "Suratlar"
+zoom_in = "Ulaltmak"
+zoom_out = "Kiçeltmek"
+language = "Dil"
+site_sections = "Saýtyň bölümleri"
+home_link = "baş sahypa"
+
+# The line under every form's button
+form_consent = 'Arza iberip, <a href="/tk/privacy-policy">Gizlinlik syýasatyna</a> laýyklykda şahsy maglumatlaryňyzyň işlenmegine razylyk berýärsiňiz.'

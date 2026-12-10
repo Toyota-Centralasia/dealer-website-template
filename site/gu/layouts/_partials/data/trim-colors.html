@@ -1,0 +1,23 @@
+{{- /* One VOLTS trim's exterior colours, the published one first: each with its name, tones and own photos (none when VOLTS has none). A colour without a tone, or with a name only VOLTS uses, is left out. */ -}}
+{{- $colors := slice -}}
+{{- $seen := slice -}}
+{{- range .variants | default slice -}}
+  {{- $c := .exteriorColor | default dict -}}
+  {{- $tones := slice -}}
+  {{- range $c.hexCodes | default slice }}{{ if findRE `^#[0-9A-Fa-f]{6}$` . }}{{ $tones = $tones | append . }}{{ end }}{{ end -}}
+  {{- $photos := slice -}}
+  {{- range .images | default slice }}{{ $photos = $photos | append (replace .Url " " "%20") }}{{ end -}}
+  {{- if and $tones $c.displayName -}}
+    {{- $at := -1 -}}
+    {{- range $i, $code := $seen }}{{ if eq $code $c.code }}{{ $at = $i }}{{ end }}{{ end -}}
+    {{- if lt $at 0 -}}
+      {{- $seen = $seen | append $c.code -}}
+      {{- $colors = $colors | append (dict "name" $c.displayName "tones" $tones "photos" $photos) -}}
+    {{- else if and $photos (not (index $colors $at).photos) -}}
+      {{- $next := slice -}}
+      {{- range $i, $old := $colors }}{{ $next = $next | append (cond (eq $i $at) (merge $old (dict "photos" $photos)) $old) }}{{ end -}}
+      {{- $colors = $next -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $colors -}}

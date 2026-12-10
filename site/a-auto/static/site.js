@@ -648,7 +648,8 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
   const c = JSON.parse(box.dataset.calculator);
   // Money is rounded down, so the page never quotes more than the bank charges.
   const money = (v) => Math.floor(v).toLocaleString('en-US').replaceAll(',', c.thousandsSeparator);
-  const priced = (v, unit = c.currency.metric) => `${money(v)}${c.currency.gap}${unit}`;
+  // A trim without a price (VOLTS has none for some markets) says so instead of a figure.
+  const priced = (v, unit = c.currency.metric) => (v == null ? c.unavailableLabel : `${money(v)}${c.currency.gap}${unit}`);
   const annuity = (p, rate, n) => { if (n <= 0) return 0; const i = rate / 12 / 100; if (i <= 0) return p / n; const g = (1 + i) ** n; return (p * i * g) / (g - 1); };
   const nearest = (list, target) => list.reduce((best, v, i) => (Math.abs(v - target) < Math.abs(list[best] - target) ? i : best), 0);
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -668,8 +669,8 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
     const sheet = sheetFor(programme.id), downs = sheet?.downPayments || [], terms = sheet?.terms || [], want = state.wanted[programme.id];
     const downAt = nearest(downs, want.downPaymentPercent), termAt = nearest(terms, want.termMonths);
     const down = downs[downAt] ?? 0, term = terms[termAt] ?? 0, rate = sheet?.rates[downAt]?.[termAt] ?? null;
-    const price = variant.price, downPayment = (price * down) / 100, loan = price - downPayment;
-    return { model, variant, banks, bank, conditions, condition, sheetFor, programme, downs, terms, downAt, termAt, down, term, rate, price, downPayment, loan, monthly: rate === null ? null : annuity(loan, rate, term) };
+    const price = variant.price ?? null, downPayment = price === null ? null : (price * down) / 100, loan = price === null ? null : price - downPayment;
+    return { model, variant, banks, bank, conditions, condition, sheetFor, programme, downs, terms, downAt, termAt, down, term, rate, price, downPayment, loan, monthly: rate === null || price === null ? null : annuity(loan, rate, term) };
   }
 
   // Pictures stacked in one place: the new one fades in over the old one, which stays under it until it is covered.
@@ -800,6 +801,7 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
 
   function drawSlider(el, at, stops, value, rest, caption) {
     const input = $('input', el), scale = $('.calc-scale', el), percent = stops.length > 1 ? (at / (stops.length - 1)) * 100 : 100;
+    el.hidden = !stops.length;
     $('.calc-slider-value', el).innerHTML = `<b>${value}</b>${rest}`;
     input.max = Math.max(1, stops.length - 1);
     input.disabled = stops.length < 2;
@@ -826,7 +828,7 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
     });
     showHero(r.variant.hero);
     showRenders.forEach((show, i) => show(r.variant.images[i]));
-    price.innerHTML = `${money(r.price)}${c.currency.gap}<span>${c.currency.metric}</span>`;
+    price.innerHTML = r.price === null ? esc(c.unavailableLabel) : `${money(r.price)}${c.currency.gap}<span>${c.currency.metric}</span>`;
     programmes.forEach((b) => { press(b, b.dataset.programme === r.programme.id); b.disabled = !r.sheetFor(b.dataset.programme); });
     pickers.bank(r.banks, r.bank?.id);
     pickers.condition(r.conditions, r.condition?.id);

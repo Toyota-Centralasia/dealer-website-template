@@ -1,0 +1,4 @@
+{{- /* The address of a model's page, or of the models page when VOLTS no longer lists it: href="{{< model-link "rav4-hev" >}}". */ -}}
+{{- $href := relLangURL "models" -}}
+{{- with index (where (partialCached "data/models.html" .Page) "slug" (.Get 0)) 0 }}{{ $href = .href }}{{ end -}}
+{{- $href -}}

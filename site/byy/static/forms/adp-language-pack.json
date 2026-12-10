@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "languages": {
+    "tk": {
+      "direction": "ltr",
+      "weekStartsOn": 1,
+      "numerals": "latn"
+    }
+  },
+  "strings": {
+    "global": {
+      "tk": {
+        "lang": "tk",
+        "direction": "ltr",
+        "language": "türkmençe",
+        "noData": "Maglumat ýok.",
+        "noRecords": "Ýazgy ýok",
+        "notInRecords": "Distribýutoryň ýazgylarynda ýok"
+      }
+    },
+    "errors": {
+      "tk": {
+        "invalidVin": "VIN nädogry",
+        "noPartsFound": "Ätiýaçlyk şaýlary tapylmady",
+        "noBaseUrl": "Salgy görkezilmedi",
+        "vinNumberRequired": "VIN girizilmeli",
+        "noServiceAvailable": "Hyzmat elýeterli däl",
+        "wrongResponseFormat": "Jogabyň formaty nädogry",
+        "partNumberRequired": "Ätiýaçlyk şaýynyň belgisi girizilmeli",
+        "wrongFormStructure": "Formanyň gurluşy nädogry.",
+        "wildCard": "Garaşylmadyk ýalňyşlyk ýüze çykdy. Soňrak gaýtadan synanyşyň.",
+        "requestFailedPleaseTryAgainLater": "Haýyş ýerine ýetirilmedi. Soňrak gaýtadan synanyşyň."
+      }
+    },
+    "forms": {
+      "tk": {
+        "close": "Ýap",
+        "submit": "Ugrat",
+        "reCaptchaIsRequired": "Captcha hökmany",
+        "noSelectOptions": "Saýlaw ýok.",
+        "inputValueIsIncorrect": "Meýdançanyň bahasy nädogry.",
+        "errors": {
+          "wildCard": "Garaşylmadyk ýalňyşlyk ýüze çykdy. Soňrak gaýtadan synanyşyň."
+        }
+      }
+    },
+    "general": {
+      "tk": {
+        "close": "Ýap",
+        "submit": "Ugrat",
+        "formSubmittedSuccessfully": "Haýyş ugradyldy."
+      }
+    },
+    "popover": {
+      "tk": {
+        "dialog": "Penjire",
+        "search": "Gözleg"
+      }
+    },
+    "calendar": {
+      "tk": {
+        "calendar": "Senenama",
+        "previousMonth": "Öňki aý",
+        "nextMonth": "Indiki aý",
+        "today": "Şu gün",
+        "chooseMonth": "Aýy saýlaň",
+        "chooseYear": "Ýyly saýlaň",
+        "previousYear": "Öňki ýyl",
+        "nextYear": "Indiki ýyl",
+        "previousYears": "Öňki 12 ýyl",
+        "nextYears": "Indiki 12 ýyl",
+        "dateLabel": "{weekday}, {day} {month}, {year}",
+        "months": [
+          "Ýanwar",
+          "Fewral",
+          "Mart",
+          "Aprel",
+          "Maý",
+          "Iýun",
+          "Iýul",
+          "Awgust",
+          "Sentýabr",
+          "Oktýabr",
+          "Noýabr",
+          "Dekabr"
+        ],
+        "monthsInDate": [
+          "ýanwar",
+          "fewral",
+          "mart",
+          "aprel",
+          "maý",
+          "iýun",
+          "iýul",
+          "awgust",
+          "sentýabr",
+          "oktýabr",
+          "noýabr",
+          "dekabr"
+        ],
+        "weekdays": [
+          "Ýekşenbe",
+          "Duşenbe",
+          "Sişenbe",
+          "Çarşenbe",
+          "Penşenbe",
+          "Anna",
+          "Şenbe"
+        ],
+        "weekdaysShort": ["Ýek", "Duş", "Siş", "Çar", "Pen", "Ann", "Şen"],
+        "weekdaysNarrow": ["Ý", "D", "S", "Ç", "P", "A", "Ş"]
+      }
+    },
+    "input": {
+      "tk": {
+        "chooseDate": "Senäni saýlaň",
+        "changeDate": "Senäni üýtget, {date}",
+        "clear": "Arassala",
+        "invalid": "Senäni {format} görnüşinde giriziň",
+        "tooEarly": "{date} ýa-da soňraky senäni saýlaň",
+        "tooLate": "{date} ýa-da öňräki senäni saýlaň",
+        "unavailable": "{date} senesini saýlap bolmaýar",
+        "day": "g",
+        "month": "a",
+        "year": "ý",
+        "open": "Aç",
+        "required": "Bu meýdança hökmany"
+      }
+    },
+    "booking": {
+      "tk": {
+        "times": "Wagtlar",
+        "noTimes": "Bu gün boş wagt ýok",
+        "loadingTimes": "Wagtlar ýüklenýär…",
+        "timesCount": "{count} boş wagt",
+        "am": "AM",
+        "pm": "PM",
+        "bookingCalendar": "Sene we wagt",
+        "idle": "Ilki dileri saýlaň",
+        "loading": "Boş günler ýüklenýär…",
+        "empty": "Bu dilerde boş wagt ýok",
+        "error": "Boş wagtlary ýükläp bolmady",
+        "retry": "Gaýtadan synanyş",
+        "pickDay": "Güni saýlaň",
+        "pickTime": "Wagty saýlaň",
+        "selected": "{date}, {time}",
+        "dayTimes": "Boş wagtlar: {count}",
+        "required": "Sene we wagty saýlaň",
+        "changeDate": "Senäni üýtget",
+        "dayTitle": "EEE, d MMM",
+        "monthsShort": [
+          "ýan",
+          "few",
+          "mar",
+          "apr",
+          "maý",
+          "iýn",
+          "iýl",
+          "awg",
+          "sen",
+          "okt",
+          "noý",
+          "dek"
+        ],
+        "timesOn": "{date} senesindäki wagtlar",
+        "chooseSlot": "Sene we wagty saýlaň",
+        "labelFormat": "d MMM, HH:mm",
+        "branchUnavailable": "Bu dilerde onlaýn ýazylyş elýeterli däl",
+        "timesCountOne": "1 boş wagt",
+        "daySummary": "{count} · {from} – {to}",
+        "emptyTitle": "Boş wagt ýok",
+        "days": "Güni saýlaň",
+        "earlierDays": "Öňki günler",
+        "laterDays": "Indiki günler"
+      }
+    }
+  }
+}

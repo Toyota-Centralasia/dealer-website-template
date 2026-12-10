@@ -48,6 +48,10 @@ The dealers' websites look the same. What each one says is its own.
 |---|---|---|---|---|---|
 | `royal-motors` | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
 | `a-auto` | Toyota A-Auto | Uzbekistan | https://a-auto.toyota-centralasia.com | Not yet: its Worker isn't connected | Uzbek, Russian |
+| `otto-motors` | Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | Not yet: its Worker isn't connected | Uzbek, Russian |
+| `taj-motors` | Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Tajik |
+| `byy` | Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Turkmen |
+| `gu` | Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Turkmen |
 
 A dealer's address is `https://<site>.toyota-centralasia.com`: `baseURL` in `hugo.toml`, from which the search and share tags are built.
 
@@ -277,6 +281,10 @@ Words people say that don't appear on the site, and where they point (see `.nib/
 |---|---|
 | RM, Royal, Tashkent City, Qushbegi | `royal-motors` |
 | A Auto, AA | `a-auto` |
+| Otto, Samarkand | `otto-motors` |
+| Taj, TAJ Motors, TM Tajikistan, Dushanbe, Khujand | `taj-motors` |
+| BYY, Beyik Yüpek Yoly, Beýik Ýüpek Ýoly | `byy` |
+| GU, Garagum Ulag | `gu` |
 | All dealers, the dealers, every site | Every folder in `site/` |
 | Header, menu, nav | Navigation: entries in `hugo.toml`, names in `i18n/<language>.toml`, in every site |
 | Footer links, social links, email, copyright | Footer: `hugo.toml`, texts in `i18n/<language>.toml` |

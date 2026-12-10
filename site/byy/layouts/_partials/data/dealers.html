@@ -1,0 +1,31 @@
+{{- /* Identity: this dealer's branches (the company companyId names in hugo.toml). A branch's label is its name without the words every branch of the company shares. */ -}}
+{{- $api := "https://identity-functions-adp.azurewebsites.net/api/website" -}}
+{{- $lang := site.Language.Lang -}}
+{{- $branchesUrl := print $api "/company-branch?companyType=RetailerOrDealer&accept-language=" $lang "&countryId=" site.Params.countryId -}}
+{{- $companiesUrl := print $api "/company?companyType=RetailerOrDealer&accept-language=" $lang -}}
+{{- $branches := where (partialCached "data/remote.html" $branchesUrl $branchesUrl) "CompanyId" site.Params.companyId -}}
+{{- $company := index (where (partialCached "data/remote.html" $companiesUrl $companiesUrl) "ID" site.Params.companyId) 0 | default dict -}}
+{{- $shared := slice -}}
+{{- range $i, $b := $branches -}}
+  {{- $words := split (replaceRE `\s+` " " (trim $b.Name " ")) " " -}}
+  {{- if $i }}{{ $shared = intersect $shared $words }}{{ else }}{{ $shared = $words }}{{ end -}}
+{{- end -}}
+{{- if lt (len $branches) 2 }}{{ $shared = slice }}{{ end -}}
+{{- $shared = $shared | append "Toyota" "Тойота" -}}
+{{- $dealers := slice -}}
+{{- range $branches -}}
+  {{- $name := replaceRE `\s+` " " (trim .Name " ") -}}
+  {{- $short := replaceRE `^(?i)(toyota|тойота)\s+` "" $name -}}
+  {{- $own := slice -}}
+  {{- range split $name " " }}{{ if not (in $shared .) }}{{ $own = $own | append . }}{{ end }}{{ end -}}
+  {{- $dealers = $dealers | append (dict
+    "order" (printf "%05d-%s" (int (.DisplayOrder | default 99999)) .ID)
+    "id" .ID
+    "name" (print "Toyota " $short)
+    "label" (delimit $own " " | default $short)
+    "branch" .
+    "company" $company
+  ) -}}
+{{- end -}}
+{{- if not $dealers }}{{ errorf "Identity lists no branches of company %s" site.Params.companyId }}{{ end -}}
+{{- return (sort $dealers "order") -}}
