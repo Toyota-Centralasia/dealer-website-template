@@ -910,35 +910,44 @@ $$('[data-faq]').forEach((faq) => {
 });
 
 // ========== Branches ==========
-// ---- Branch tabs: another branch's map, photo, details and button take the place of the one shown. The map changes its own
-// markup when it starts, so every branch's is put aside first.
+// ---- Branch tabs: another branch's photo, details and button take the place of the one shown, and the map flies to its pin.
+// Every branch's pin and card join the first branch's map before it starts; a click on a pin picks its tab.
 $$('[data-branches]').forEach((box) => {
   const map = $('[data-map]', box), tabs = $$('.dealer-tabs button', box), photos = $$('.dealer-photo', box), about = $('.dealer-about', box);
-  const maps = new Map(map ? [[0, map.cloneNode(true)], ...$$('template', box).map((t) => [Number(t.dataset.branch), t.content.firstElementChild])] : []);
+  if (map) {
+    $$('template', box).forEach((t) => {
+      const other = t.content.firstElementChild, pin = $('.map-pin', other), popup = $('.map-popup', other);
+      Object.assign(pin.dataset, { branch: t.dataset.branch, lat: other.dataset.lat, lng: other.dataset.lng, region: other.getAttribute('aria-label') });
+      $$('.btn', popup).forEach(glow);
+      map.append(pin, popup);
+    });
+    map.addEventListener('pick', (e) => tabs[e.detail]?.click());
+  }
   tabs.forEach((tab, to) => tab.addEventListener('click', () => {
+    map?.dispatchEvent(new CustomEvent('branch', { detail: to }));
     if (tab.hasAttribute('aria-current')) return;
     tabs.forEach((t) => { if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-    if (map && maps.has(to)) map.dispatchEvent(new CustomEvent('branch', { detail: maps.get(to).cloneNode(true) }));
     photos.forEach((p, i) => { p.hidden = i !== to; });
     [...about.children].forEach((el, i) => el.classList.toggle('is-active', i === to));
   }));
 });
 
-// ---- Map (component): CARTO tiles with the dealer's pin and its card. Drag (it coasts on), wheel, double click, pinch,
-// arrow keys and + / − move it; the pin opens its card on hover or click, and a click elsewhere or Escape closes it.
-// The card is open from the start where the map has room for both.
+// ---- Map (component): CARTO tiles with every branch's pin, and the chosen branch's card. Drag (it coasts on), wheel, double
+// click, pinch, arrow keys and + / − move it; the chosen pin opens its card on hover or click, another pin picks its branch,
+// and a click elsewhere or Escape closes the card. It starts with every pin in view, and the card open where the map has room.
 // The numbers are Leaflet's, which the Next.js site used.
 $$('[data-map]').forEach((map) => {
   const TILE = 256, LAST = 18, PAD = 24, roomy = matchMedia('(min-width: 768px)');
   // Places are kept as they lie on the one-tile world map of zoom 0.
   const world = ({ lat, lng }) => { const sin = Math.sin(Number(lat) * Math.PI / 180); return { x: (Number(lng) + 180) / 360 * TILE, y: (.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * TILE }; };
-  let home = world(map.dataset);
-  const pin = $('.map-pin', map), popup = $('.map-popup', map), retina = devicePixelRatio > 1 ? '@2x' : '';
+  const places = $$('.map-pin', map).map((p) => ({ pin: p, popup: p.nextElementSibling, at: world(p.dataset.lat ? p.dataset : map.dataset), branch: Number(p.dataset.branch || 0), region: p.dataset.region || map.getAttribute('aria-label') }));
+  let here = places[0], { pin, popup } = here, shown = places;
+  const retina = devicePixelRatio > 1 ? '@2x' : '';
   map.insertAdjacentHTML('afterbegin', '<div class="map-tiles"></div>');
   map.insertAdjacentHTML('beforeend', `<div class="map-zoom"><button type="button" aria-label="${texts.zoom_in}">+</button><button type="button" aria-label="${texts.zoom_out}">−</button></div><div class="map-credit">© <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> | Map data © OpenStreetMap contributors</div>`);
   const tiles = map.firstElementChild, [plus, minus] = $$('.map-zoom button', map);
   const levels = [];
-  let zoom = Number(map.dataset.zoom), center = { ...home }, open = roomy.matches, zooming = false, flying = false, frame = 0;
+  let zoom = Number(map.dataset.zoom), center = { ...here.at }, open = roomy.matches, zooming = false, flying = false, frame = 0;
 
   const corner = () => [Math.round(center.x * 2 ** zoom - map.clientWidth / 2), Math.round(center.y * 2 ** zoom - map.clientHeight / 2)];
   function place() {
@@ -948,9 +957,11 @@ $$('[data-map]').forEach((map) => {
       l.el.style.transform = `translate3d(${l.x * f - left}px, ${l.y * f - top}px, 0) scale(${f})`;
       l.el.style.zIndex = LAST - Math.round(Math.abs(zoom - l.zoom));
     });
-    const at = `translate3d(${Math.round(home.x * 2 ** zoom) - left}px, ${Math.round(home.y * 2 ** zoom) - top}px, 0)`;
-    pin.style.transform = at;
-    popup.style.transform = `${at} translateY(calc(-100% - 53px))`;
+    places.forEach((p) => {
+      const at = `translate3d(${Math.round(p.at.x * 2 ** zoom) - left}px, ${Math.round(p.at.y * 2 ** zoom) - top}px, 0)`;
+      p.pin.style.transform = at;
+      p.popup.style.transform = `${at} translateY(calc(-100% - 53px))`;
+    });
     plus.disabled = zoom >= LAST;
     minus.disabled = zoom <= 0;
   }
@@ -997,7 +1008,10 @@ $$('[data-map]').forEach((map) => {
   }
   const draw = () => { load(); place(); };
   function move(dx, dy) { center.x += dx / 2 ** zoom; center.y += dy / 2 ** zoom; draw(); }
-  function halt() { cancelAnimationFrame(frame); frame = 0; flying = false; }
+  // A flight cut short (a drag, the wheel, the map resizing) still does what it was flying for, where the map stops.
+  let landing = null;
+  function land(cut) { const then = landing; landing = null; then?.(cut); }
+  function halt() { cancelAnimationFrame(frame); frame = 0; if (flying) { flying = false; land(true); } }
   function glide(dx, dy, seconds = .25, power = 2) {
     halt();
     if (calm.matches) return move(dx, dy);
@@ -1031,7 +1045,8 @@ $$('[data-map]').forEach((map) => {
   // Flies to a place: out and in again, along the smoothest path there (van Wijk and Nuij's).
   function flyTo(to, z, seconds, then) {
     halt();
-    if (calm.matches || !map.clientWidth) { center = { ...to }; zoom = z; draw(); return then(); }
+    landing = then;
+    if (calm.matches || !map.clientWidth) { center = { ...to }; zoom = z; draw(); return land(false); }
     const from = { ...center }, z0 = zoom, rho = 1.42, rho2 = rho ** 2;
     const w0 = Math.max(map.clientWidth, map.clientHeight), w1 = w0 * 2 ** (z0 - z), u1 = Math.hypot(to.x - from.x, to.y - from.y) * 2 ** z0 || 1;
     const r = (sign, w) => { const b = (w1 ** 2 - w0 ** 2 + sign * rho2 ** 2 * u1 ** 2) / (2 * w * rho2 * u1), root = Math.sqrt(b * b + 1) - b; return root < 1e-9 ? -18 : Math.log(root); };
@@ -1040,7 +1055,7 @@ $$('[data-map]').forEach((map) => {
     flying = true;
     const step = (now) => {
       const t = (now - start) / (seconds * 1000);
-      if (t > 1) { flying = false; frame = 0; center = { ...to }; zoom = z; draw(); return then(); }
+      if (t > 1) { flying = false; frame = 0; center = { ...to }; zoom = z; draw(); return land(false); }
       const s = (1 - (1 - Math.max(t, 0)) ** 1.5) * S;
       const done = w0 * (Math.cosh(r0) * Math.tanh(r0 + rho * s) - Math.sinh(r0)) / rho2 / u1;
       center = { x: from.x + (to.x - from.x) * done, y: from.y + (to.y - from.y) * done };
@@ -1061,18 +1076,23 @@ $$('[data-map]').forEach((map) => {
     if (top - dy < PAD) dy = top - PAD;
     return [Math.round(dx), Math.round(dy)];
   }
-  function setOpen(to) {
+  function setOpen(to, follow = true) {
     if (to === open) return;
     open = to;
     popup.classList.toggle('is-open', to);
     pin.setAttribute('aria-expanded', String(to));
-    if (!to) return;
+    if (!to || !follow) return;
     const [dx, dy] = cardGap();
     if (dx || dy) glide(dx, dy);
   }
-  let pressed = null;
-  pin.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pressed && !flying) setOpen(true); });
-  pin.addEventListener('click', (e) => { if (!e.detail || !pin.dragged) setOpen(!open); });
+  let pressed = null, dragged = false;
+  places.forEach((p) => {
+    p.pin.addEventListener('pointerenter', (e) => { if (p === here && e.pointerType === 'mouse' && !pressed && !flying) setOpen(true); });
+    p.pin.addEventListener('click', (e) => {
+      if (e.detail && dragged) return;
+      if (p === here) setOpen(!open); else map.dispatchEvent(new CustomEvent('pick', { detail: p.branch }));
+    });
+  });
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.map-pin, .map-popup')) setOpen(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || dialogs.length) return;
@@ -1091,7 +1111,7 @@ $$('[data-map]').forEach((map) => {
     if (e.button || e.target.closest(still) || zooming) return;
     halt();
     points.set(e.pointerId, [e.clientX, e.clientY]);
-    if (points.size === 1) { pressed = { x: e.clientX, y: e.clientY, moved: false }; pin.dragged = false; trail = []; }
+    if (points.size === 1) { pressed = { x: e.clientX, y: e.clientY, moved: false }; dragged = false; trail = []; }
     if (points.size === 2) { const p = pair(); pinch = { ...p, zoom, at: { x: center.x + (p.mid[0] - map.clientWidth / 2) / 2 ** zoom, y: center.y + (p.mid[1] - map.clientHeight / 2) / 2 ** zoom } }; }
   });
   map.addEventListener('pointermove', (e) => {
@@ -1099,7 +1119,7 @@ $$('[data-map]').forEach((map) => {
     if (!last) return;
     if (!pressed.moved) {
       if (Math.abs(e.clientX - pressed.x) + Math.abs(e.clientY - pressed.y) < 3 && !pinch) return;
-      pressed.moved = pin.dragged = true;
+      pressed.moved = dragged = true;
       map.setPointerCapture(e.pointerId);
       map.classList.add('is-held');
     }
@@ -1157,29 +1177,46 @@ $$('[data-map]').forEach((map) => {
     e.preventDefault();
   });
 
-  // The pin in the middle, moved down just enough for its card to fit above it.
-  function frameHome() {
+  // The centre and zoom that show these pins whole, with the chosen one's card when it is open: as close as the map's own
+  // zoom allows, in the middle. A card too big for the map is left out.
+  function view(list, card) {
+    const box = (p) => (card && p === here ? [popup.offsetLeft, -popup.offsetHeight - 53, popup.offsetLeft + popup.offsetWidth, 0] : [-20, -40, 20, 0]);
+    const bounds = (z) => list.reduce((b, p) => {
+      const [l, t, r, d] = box(p), x = p.at.x * 2 ** z, y = p.at.y * 2 ** z;
+      return [Math.min(b[0], x + l), Math.min(b[1], y + t), Math.max(b[2], x + r), Math.max(b[3], y + d)];
+    }, [Infinity, Infinity, -Infinity, -Infinity]);
+    const fits = (b) => b[2] - b[0] <= map.clientWidth - 2 * PAD && b[3] - b[1] <= map.clientHeight - 2 * PAD;
+    let z = Number(map.dataset.zoom), b = bounds(z);
+    while (z > 0 && !fits(b)) b = bounds(--z);
+    if (card && !fits(b)) return view(list, false);
+    return [{ x: (b[0] + b[2]) / 2 / 2 ** z, y: (b[1] + b[3]) / 2 / 2 ** z }, z];
+  }
+  function fit() {
     if (!map.clientWidth) return;
     halt();
-    center = { ...home };
-    place();
-    move(...(open ? cardGap() : [0, 0]));
+    [center, zoom] = view(shown, open);
+    draw();
   }
+  places.forEach((p) => { if (p !== here) p.pin.removeAttribute('aria-expanded'); });
   popup.classList.toggle('is-open', open);
   pin.setAttribute('aria-expanded', String(open));
-  new ResizeObserver(frameHome).observe(map);
+  new ResizeObserver(fit).observe(map);
 
-  // Another branch's map (from its own page): the card closes, the pin moves there, the map flies to it and the card opens again.
+  // A branch picked: the other card closes, the map flies to its pin and its card opens.
   map.addEventListener('branch', (e) => {
-    const next = e.detail, name = $('.map-pin', next).getAttribute('aria-label');
-    setOpen(false);
-    home = world(next.dataset);
-    Object.assign(map.dataset, { lat: next.dataset.lat, lng: next.dataset.lng });
-    map.setAttribute('aria-label', next.getAttribute('aria-label'));
-    pin.setAttribute('aria-label', name);
-    pin.title = name;
-    setTimeout(() => { popup.replaceChildren(...$('.map-popup', next).children); $$('.btn', popup).forEach(glow); }, 200);
-    flyTo(home, Number(next.dataset.zoom), 1.4, () => setOpen(roomy.matches));
+    const next = places.find((p) => p.branch === e.detail);
+    if (!next) return;
+    landing = null;
+    if (next !== here) {
+      setOpen(false);
+      pin.removeAttribute('aria-expanded');
+      here = next;
+      ({ pin, popup } = here);
+      pin.setAttribute('aria-expanded', 'false');
+      map.setAttribute('aria-label', here.region);
+    }
+    shown = [here];
+    flyTo(...view(shown, roomy.matches), 1.4, (cut) => setOpen(roomy.matches, !cut));
   });
 });
 
