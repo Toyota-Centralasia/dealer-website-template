@@ -2,7 +2,7 @@
 
 **State: active · 2026-12-10.** The first dealer, Royal Motors, is built in Uzbek and Russian and waits for the owner's approval. Then it is
 copied for the other dealers ([new-dealer.md](new-dealer.md)). It is published at https://royal-motors.toyota-centralasia.com, closed to search engines.
-The second, A-Auto, is a copy of Royal Motors (2026-12-02), for testing the editing of a dealer's own content and as the start of its website; its Worker is not connected yet.
+The second, A-Auto, is a copy of Royal Motors (2026-12-02), for testing the editing of a dealer's own content and as the start of its website; published at https://a-auto.toyota-centralasia.com since 2026-12-10, closed to search engines.
 On 2026-12-10 Otto Motors (Uzbekistan), Taj Motors (Tajikistan), Beyik Yüpek Yoly (`byy`) and Garagum Ulag (`gu`, both Turkmenistan) were made
 from A-Auto; their Workers are not connected yet. With them, every dealer in Identity but Uzinavto has a website.
 

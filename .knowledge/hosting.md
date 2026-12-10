@@ -1,6 +1,6 @@
 # Hosting: setting up, launching and rolling back
 
-**State: active · 2026-12-02.** Royal Motors is connected and published at https://royal-motors.toyota-centralasia.com. The same way as the TCA websites' four Workers, which are live
+**State: active · 2026-12-10.** Royal Motors and A-Auto are connected and published at https://royal-motors.toyota-centralasia.com and https://a-auto.toyota-centralasia.com; Otto Motors, Taj Motors, BYY and GU are not connected yet. The same way as the TCA websites' four Workers, which are live
 (`Toyota-Centralasia/TCA-Website`, `.knowledge/hosting.md`). For an admin with access to Toyota Central Asia's Cloudflare account and this repo.
 
 ## How it works
