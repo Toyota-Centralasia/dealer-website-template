@@ -48,10 +48,10 @@ The dealers' websites look the same. What each one says is its own.
 |---|---|---|---|---|---|
 | `royal-motors` | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
 | `a-auto` | Toyota A-Auto | Uzbekistan | https://a-auto.toyota-centralasia.com | The same | Uzbek, Russian |
-| `otto-motors` | Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | Not yet: its Worker isn't connected | Uzbek, Russian |
-| `taj-motors` | Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Tajik |
-| `byy` | Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Turkmen |
-| `gu` | Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | Not yet: its Worker isn't connected | Russian, Turkmen |
+| `otto-motors` | Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | The same | Uzbek, Russian |
+| `taj-motors` | Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | The same | Russian, Tajik |
+| `byy` | Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | The same | Russian, Turkmen |
+| `gu` | Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | The same | Russian, Turkmen |
 
 A dealer's address is `https://<site>.toyota-centralasia.com`: `baseURL` in `hugo.toml`, from which the search and share tags are built.
 

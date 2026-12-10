@@ -10,7 +10,7 @@ passwords, no money amounts, no personal data.
 |---|---|---|
 | [status.md](status.md) | What the sites are, decisions, what is a placeholder, open questions | active · 2026-12-10, Otto Motors, Taj Motors, BYY and GU made |
 | [new-dealer.md](new-dealer.md) | Making the next dealer's website from an existing one | reference · 2026-12-10 |
-| [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-12-10, Royal Motors and A-Auto are connected; what starts a build |
+| [hosting.md](hosting.md) | Cloudflare: setting up, launching and rolling back a site | active · 2026-12-10, all six dealers are connected; what starts a build |
 
 States: `active`, `waiting`, `done`, `proposed`, `reference`, `superseded`. Add or update a row in the same
 change as the work.

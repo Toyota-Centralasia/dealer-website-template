@@ -7,10 +7,10 @@ plain words (Claude, Codex, Kimi, Cursor or any agent that works with files on y
 |---|---|---|---|---|
 | Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
 | Toyota A-Auto | Uzbekistan | https://a-auto.toyota-centralasia.com | The same | Uzbek, Russian |
-| Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | Not yet | Uzbek, Russian |
-| Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | Not yet | Russian, Tajik |
-| Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | Not yet | Russian, Turkmen |
-| Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | Not yet | Russian, Turkmen |
+| Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | The same | Uzbek, Russian |
+| Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | The same | Russian, Tajik |
+| Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | The same | Russian, Turkmen |
+| Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | The same | Russian, Turkmen |
 
 ## Start here (once per computer)
 
