@@ -1,0 +1,138 @@
+{{- $p := .Params -}}
+{{- $h := $p.hero -}}
+<section id="hero" class="banner national-hero about-hero">
+  {{ partial "content/picture.html" (dict "image" $h.image "class" "banner-img" "fetchpriority" "high") }}
+  <div class="banner-texts">
+    <div class="banner-shade banner-shade--about" aria-hidden="true"></div>
+    <div class="banner-mobile">
+      <div class="line-content"><div class="banner-mobile-title" role="heading" aria-level="1">{{ partial "content/text.html" $h.title }}</div><span class="line-after" aria-hidden="true"></span></div>
+      <div class="banner-mobile-desc"><p>{{ partial "content/text.html" $h.text }}</p></div>
+      <div class="banner-mobile-ctas banner-mobile-ctas--two">
+        {{ partial "content/button.html" (dict "button" $h.secondary "class" "btn btn--outline" "page" .) }}
+        {{ partial "content/button.html" (dict "button" $h.primary "class" "btn" "page" .) }}
+      </div>
+    </div>
+    <div class="banner-desktop national-hero-desktop">
+      <div class="line-content"><span class="line-before" aria-hidden="true"></span><div class="national-desc"><p>{{ partial "content/text.html" $h.text }}</p></div><span class="line-after" aria-hidden="true"></span></div>
+      <div class="packed">
+        <h1>{{ partial "content/text.html" $h.title }}</h1>
+        <div class="banner-ctas national-ctas">
+          {{ partial "content/button.html" (dict "button" $h.primary "class" "btn btn--squeeze" "page" .) }}
+          {{ partial "content/button.html" (dict "button" $h.secondary "class" "btn btn--squeeze btn--outline" "page" .) }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ partial "social.html" (dict "dark" false) }}
+</section>
+
+{{ $events := $p.history.events -}}
+<section id="history" data-timeline>
+  <div class="container pad"><div class="heading">
+    <h2>{{ partial "content/text.html" $p.history.title }}</h2>
+  </div></div>
+  <div class="timeline-stage">
+    <img class="timeline-line" src="{{ site.Params.design }}site/jiggly-horizontal-line.avif" alt="" width="9054" height="2296" loading="lazy">
+    <div class="carousel timeline-view" role="group" aria-roledescription="{{ T "carousel_role" }}" aria-label="{{ partial "content/plain.html" $p.history.title }}" tabindex="0">
+      <div class="carousel-track">
+        {{- range $i, $e := $events }}
+        <div class="timeline-slide" role="group" aria-roledescription="{{ T "slide_role" }}" aria-label="{{ add $i 1 }} / {{ len $events }}"><div class="timeline-photo">{{ partial "content/image.html" (dict "image" .image) }}</div></div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="timeline-nav">
+      <button class="timeline-prev" type="button" aria-label="{{ T "previous_event" }}">{{ partial "icons/arrow-left.html" }}</button>
+      {{ range $i, $e := $events }}<button class="timeline-dot" type="button" aria-label="{{ T "event" }} {{ add $i 1 }} / {{ len $events }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>{{ end }}
+      <button class="timeline-next" type="button" aria-label="{{ T "next_event" }}">{{ partial "icons/arrow-right.html" }}</button>
+    </div>
+  </div>
+  <div class="timeline-stories" aria-live="polite">
+    {{- range $i, $e := $events }}
+    {{- $year := string .year }}
+    <div class="timeline-story{{ if eq $i 0 }} is-active{{ end }}">
+      <div class="timeline-story-in">
+        <h3><span>{{ substr $year 0 2 }}<span class="red"><strong>{{ substr $year 2 }}</strong></span></span> <small>{{ T "year" }}</small></h3>
+        <div>
+          <h4>{{ partial "content/text.html" .title }}</h4>
+          <div class="paragraph">{{ partial "content/blocks.html" .text }}</div>
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section id="journey" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.journey.title }}</h2>
+  </div>
+  <div class="paragraph heading-desc"><p>{{ partial "content/text.html" $p.journey.text }}</p></div>
+  <ol class="journey">
+    {{- $steps := $p.journey.steps }}
+    {{- range $i, $s := $steps }}
+    <li>
+      <span class="journey-line" aria-hidden="true">{{ if eq (add $i 1) (len $steps) }}<i></i>{{ end }}</span>
+      <div class="journey-text">
+        <span class="journey-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ partial "content/text.html" .title }}</h3>
+        <p>{{ partial "content/text.html" .text }}</p>
+        {{ partial "content/button.html" (dict "button" .button "class" "journey-more" "plain" true "page" $) }}
+      </div>
+      <div class="journey-photo">{{ partial "content/image.html" (dict "image" .photo) }}{{ with .badge }}{{ partial "content/image.html" (dict "image" . "class" "journey-badge") }}{{ end }}</div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+
+<section id="team" class="container life-centered">
+  <div class="pad">
+    <div class="heading heading--centered">
+      <h2>{{ partial "content/text.html" $p.team.title }}</h2>
+    </div>
+    <div class="paragraph life-lead"><p>{{ partial "content/text.html" $p.team.text }}</p></div>
+  </div>
+  <div data-faces>
+    <div class="face-tabs" role="tablist" aria-label="{{ partial "content/plain.html" $p.team.title }}">
+      {{- range $i, $g := $p.team.groups }}
+      {{- $n := add $i 1 }}
+      <button class="face-tab" type="button" role="tab" id="face-tab-{{ $n }}" aria-controls="faces-{{ $n }}" aria-selected="{{ eq $i 0 }}"{{ if $i }} tabindex="-1"{{ end }}>{{ partial "content/text.html" .name }}</button>
+      {{- end }}
+    </div>
+    {{- range $i, $g := $p.team.groups }}
+    {{- $n := add $i 1 }}
+    <div class="pad faces" role="tabpanel" id="faces-{{ $n }}" aria-labelledby="face-tab-{{ $n }}" tabindex="0"{{ if $i }} hidden{{ end }}>
+      {{- range .people }}
+      <article class="face">
+        {{ partial "content/image.html" (dict "image" .photo "class" "face-img") }}
+        <div class="face-text">
+          <div><h3 class="face-name">{{ partial "content/text.html" .name }}</h3><p class="face-desc">{{ partial "content/text.html" .text }}</p></div>
+          <p class="face-role">{{ partial "content/text.html" .role }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section id="why" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.why.title }}</h2>
+  </div>
+  <div class="paragraph heading-desc"><p>{{ partial "content/text.html" $p.why.text }}</p></div>
+  <div class="outset-cards outset-cards--plates">
+    {{- range $p.why.items }}
+    <article class="outset-card">
+      {{ partial "content/image.html" (dict "image" .image) }}
+      <h3>{{ partial "content/text.html" .title }}</h3>
+      <p>{{ partial "content/text.html" .text }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- /* A promotion a journey step opens is the one on the promotions page. */}}
+{{- with site.GetPage "/promotions" }}{{ $promotions := . }}
+{{- range $p.journey.steps }}{{ with .button.open }}{{ $id := . }}
+{{- range where $promotions.Params.hero.slides "id" $id }}
+
+{{ partial "content/promo-dialog.html" (dict "id" $id "details" .details "page" $) }}{{ end }}{{ end }}{{ end }}{{ end }}

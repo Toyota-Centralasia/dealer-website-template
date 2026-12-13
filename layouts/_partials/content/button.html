@@ -1,0 +1,21 @@
+{{- /* A button from a page's data: label, an optional icon, and what it does: link (an address), model (and anchor: a part of
+the model's page), dialog (a Tickets form: title, submit, source, subject, and part for a part or accessory), or open (a promotion's
+details, with aria for screen readers). Called with the button, its class and the page; plain puts the label before the icon, without
+a span. */ -}}
+{{- $b := .button -}}
+{{- $icon := "" }}{{ with $b.icon }}{{ $icon = partial (print "icons/" . ".html") . }}{{ end -}}
+{{- $href := "" -}}
+{{- if not (or $b.dialog $b.open) }}
+  {{- $href = $b.link }}
+  {{- with $b.model }}{{ $href = print (partial "live/model-href.html" (dict "page" $.page "slug" .)) (cond (ne ($b.anchor | default "") "") (print "#" $b.anchor) "") }}{{ end }}
+{{- end -}}
+{{- if $href -}}
+<a class="{{ .class }}" href="{{ $href }}">
+{{- else -}}
+<button class="{{ .class }}" type="button"
+  {{- with $b.open }} data-open="promo-{{ . }}" aria-haspopup="dialog"{{ with $b.aria }} aria-label="{{ . }}"{{ end }}
+  {{- else }} data-dialog="{{ $b.dialog }}"{{ with $b.title }} data-title="{{ . }}"{{ end }}{{ with $b.submit }} data-submit="{{ . }}"{{ end }} data-source-form="{{ $b.source }}"{{ with $b.subject }} data-subject="{{ . }}"{{ end }}{{ if $b.part }} data-payload='{"generalTicketType":"PartInquiry"}'{{ end }}
+  {{- end }}>
+{{- end -}}
+{{- if .plain }}{{ partial "content/text.html" $b.label }}{{ $icon }}{{ else }}{{ $icon }}<span>{{ partial "content/text.html" $b.label }}</span>{{ end -}}
+{{- if $href }}</a>{{ else }}</button>{{ end -}}

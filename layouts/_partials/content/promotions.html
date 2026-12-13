@@ -1,0 +1,96 @@
+{{- $p := .Params -}}
+{{- $slides := $p.hero.slides -}}
+<section id="hero" class="banner promo-hero" data-promo-hero="5000" data-story aria-roledescription="{{ T "carousel_role" }}" aria-label="{{ $p.hero.label }}">
+  <div class="carousel">
+    <div class="carousel-track">
+      {{- range $i, $s := $slides }}
+      <div class="promo-slide" role="group" aria-roledescription="{{ T "slide_role" }}" aria-label="{{ add $i 1 }} / {{ len $slides }}">{{ partial "content/picture.html" (dict "image" .image "fetchpriority" (cond (eq $i 0) "high" "low")) }}</div>
+      {{- end }}
+    </div>
+    <div class="promo-hero-texts">
+      <div class="promo-hero-copy">
+        {{- range $i, $s := $slides }}
+        <div class="promo-hero-text{{ if eq $i 0 }} is-active{{ end }}" data-promo="promo-{{ .id }}" data-cta="{{ .button }}">
+          <div class="line-content"><span class="line-before" aria-hidden="true"></span>{{ if eq $i 0 }}<h1 class="toyota-book" data-selectable>{{ partial "content/text.html" .title }}</h1>{{ else }}<h2 class="toyota-book" data-selectable>{{ partial "content/text.html" .title }}</h2>{{ end }}<span class="line-after" aria-hidden="true"></span></div>
+          <div class="promo-hero-desc" data-selectable>{{ partial "content/text.html" .text }}</div>
+        </div>
+        {{- end }}
+      </div>
+      {{- with index $slides 0 }}
+      <button class="btn promo-hero-cta" type="button" data-open="promo-{{ .id }}" aria-label="{{ .button }}: {{ partial "content/plain.html" .title }}"><span>{{ .button }}</span></button>
+      {{- end }}
+    </div>
+  </div>
+  <div class="story"></div>
+  {{ partial "social.html" (dict "dark" false) }}
+</section>
+
+<section id="deals" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.deals.title }}</h2>
+  </div>
+  <div class="paragraph heading-desc"><p>{{ partial "content/text.html" $p.deals.text }}</p></div>
+  <div class="deals">
+    {{- range $i, $d := $p.deals.items }}
+    <article class="design-viewer" data-viewer>
+      <div>
+        <div class="design-stage" role="group" aria-label="{{ partial "content/plain.html" .title }}">
+          {{- range $n, $photo := .photos }}
+          <img {{ if eq $n 0 }}class="is-on"{{ else }}aria-hidden="true"{{ end }} src="{{ .src }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
+          {{- end }}
+          {{- if gt (len .photos) 1 }}
+          <button class="design-prev" type="button" aria-label="{{ T "previous_photo" }}">{{ partial "icons/arrow-left.html" }}</button>
+          <button class="design-next" type="button" aria-label="{{ T "next_photo" }}">{{ partial "icons/arrow-right.html" }}</button>
+          <p class="sr-only" role="status" data-said></p>
+          {{- end }}
+        </div>
+      </div>
+      <div class="design-panel">
+        <span class="design-bar" aria-hidden="true"></span>
+        <div class="design-panel-body">
+          <h3 class="calc-step"><span aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><b>{{ partial "content/text.html" .title }}</b></h3>
+          <div class="deal-text">
+            <p class="deal-eyebrow">{{ partial "content/text.html" .eyebrow }}</p>
+            <p class="deal-value">{{ with .prefix }}<small>{{ partial "content/text.html" . }}</small> {{ end }}{{ partial "content/text.html" .value }}{{ with .suffix }} <small>{{ partial "content/text.html" . }}</small>{{ end }}</p>
+            <p class="deal-note">{{ partial "content/text.html" .note }}</p>
+            <ul class="design-checks">
+            {{- range .checks }}
+            <li>{{ partial "icons/check.html" }}<span>{{ partial "content/text.html" . }}</span></li>
+            {{- end }}
+            </ul>
+            {{ partial "content/button.html" (dict "button" .button "class" (cond (.button.outline | default false) "btn btn--outline" "btn") "page" $) }}
+          </div>
+        </div>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+<section id="feedback" class="feedback">
+  <div class="feedback-mark pad container">{{ partial "icons/toyota.html" }}</div>
+  <div class="feedback-in container">
+    <div class="feedback-copy">
+      <h2 class="toyota-book">{{ partial "content/text.html" $p.feedback.title }}</h2>
+      <div class="feedback-quote">
+        <img src="{{ site.Params.design }}site/quotation.avif" alt="" width="202" height="190" loading="lazy">
+        <div class="paragraph">{{ partial "content/blocks.html" $p.feedback.text }}</div>
+      </div>
+    </div>
+    <div class="feedback-side">
+      <div class="feedback-card">
+        <h3>{{ partial "content/text.html" $p.feedback.form.title }}</h3>
+        <p class="feedback-sub">{{ partial "content/text.html" $p.feedback.form.subtitle }}</p>
+        <div class="form-embed" data-form="inquiry.json" data-source-form="dealer.promotions.feedback" data-subject="Акции: отзыв или вопрос">
+          <div class="form-slot"></div>
+          <button class="btn" type="button" data-form-submit disabled><span>{{ partial "content/text.html" $p.feedback.form.button }}</span></button>
+          <p class="form-consent">{{ T "form_consent" | safeHTML }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback-foot" aria-hidden="true">{{ partial "icons/toyota.html" }}</div>
+</section>
+{{- range $slides }}{{ $s := . }}{{ with .details }}
+
+{{ partial "content/promo-dialog.html" (dict "id" $s.id "details" . "page" $) }}{{ end }}{{ end }}

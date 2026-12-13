@@ -1,0 +1,24 @@
+# Toyota Taj Motors: what only the template's owners may change.
+baseURL = "https://taj-motors.toyota-centralasia.com/"
+title = "Toyota Taj Motors"
+defaultContentLanguage = "ru"
+[languages.ru]
+label = "Русский"
+locale = "ru-RU"
+weight = 1
+[languages.tg]
+label = "Тоҷикӣ"
+locale = "tg-TJ"
+weight = 2
+
+[params]
+# The site's id on every Tickets request.
+id = "taj-motors"
+# Kept out of search engines until launch.
+noindex = true
+# Identity's country of this dealer: scopes the VOLTS models this site lists.
+countryId = "7JPg8"
+# Identity's company: its branches are the site's showrooms, and the only ones the forms offer.
+companyId = "zARYd"
+# This dealer's folder in the media storage; the design's own pictures (logo, flags, icons, share image) are there.
+media = "https://media.toyota-centralasia.com/dealer-websites/taj-motors/"

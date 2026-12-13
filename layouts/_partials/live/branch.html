@@ -1,0 +1,7 @@
+{{- /* Identity: the first branch's phone, opening hours or photo: what "phone", "hours", or "photo" with its class. */ -}}
+{{- $d := index (partialCached "data/dealers.html" .page) 0 -}}
+{{- $b := $d.branch -}}
+{{- $c := index hugo.Data site.Language.Lang "branches" -}}
+{{- if eq (.what) "phone" }}{{ with $b.Phone }}<a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>{{ end }}
+{{- else if eq (.what) "hours" }}{{ $b.WorkingHours }}
+{{- else }}{{ $photo := $c.fallbackImage }}{{ with $b.Photos }}{{ $photo = replace (index . 0).Url " " "%20" }}{{ end }}<img class="{{ .class }}" src="{{ $photo }}" alt="{{ replace $c.branchImageAlt "{branch}" $d.name }}" width="1600" height="600" loading="lazy">{{ end -}}

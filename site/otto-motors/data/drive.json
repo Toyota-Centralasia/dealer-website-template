@@ -1,7 +1,0 @@
-{
-  "camry-hev": { "wheels": "281 638 88, 1103 638 88", "span": 1377 },
-  "rav4-hev": { "wheels": "312 616 94, 1077 616 94", "span": 1266 },
-  "land-cruiser-prado": { "wheels": "267 655 106, 1082 655 106", "span": 1343 },
-  "land-cruiser-300": { "wheels": "297 633 91, 1043 633 91", "span": 1230 },
-  "land-cruiser-300-hev": { "wheels": "307 626 94, 1060 626 94", "span": 1256 }
-}

@@ -4,6 +4,9 @@ What people and agents need to know about these sites beyond the code: status, d
 every way this folder differs from `.nib`. Everyone who can open the repo reads it, so: plain words, no keys or
 passwords, no money amounts, no personal data.
 
+**2026-12-13:** this repo, once `Dealer-Websites`, is now the dealer website template: the design, with each dealer's content in its
+own repo (see `README.md`). The notes below describe the six sites as they were built here before that move.
+
 ## Index
 
 | Item | What | State |

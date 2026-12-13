@@ -1,0 +1,24 @@
+{
+  "flag": "https://media.toyota-centralasia.com/dealer-websites/byy/site/tm-flag.avif",
+  "flagAlt": "Флаг Туркменистана",
+  "fallbackImage": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif",
+  "branchImageAlt": "Дилерский центр {branch} — фасад автосалона",
+  "fallbackCardDescription": "Официальный дилер Toyota — продажа автомобилей, сервисное обслуживание и оригинальные запчасти.",
+  "zoom": 13,
+  "mapLabel": "Карта",
+  "tabsLabel": "Дилерские центры",
+  "emptyValue": "---",
+  "detailLabels": {
+    "address": "Адрес:",
+    "phone": "Телефон:",
+    "email": "Email:",
+    "workingHours": "Время работы:"
+  },
+  "directionsText": "Построить маршрут",
+  "cta": {
+    "text": "Связаться с дилером",
+    "modalTitle": "Связаться с дилером",
+    "modalButtonText": "Отправить заявку"
+  },
+  "cartoKey": "cb1_31lf_1_826a3542417d4a2bd8a95890"
+}

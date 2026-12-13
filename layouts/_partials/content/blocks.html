@@ -1,0 +1,8 @@
+{{- /* Paragraphs (text, with gap for space above), lists (list, numbered) and headings (heading) in a row. */ -}}
+{{- range . -}}
+{{- if .heading }}<h2>{{ partial "content/text.html" .heading }}</h2>
+{{- else if .list }}<ul{{ if .gap }} class="gap"{{ end }}>{{ range .list }}<li>{{ partial "content/text.html" . }}</li>{{ end }}</ul>
+{{- else if .numbered }}<ol{{ if .gap }} class="gap"{{ end }}>{{ range .numbered }}<li>{{ partial "content/text.html" . }}</li>{{ end }}</ol>
+{{- else }}<p{{ if .gap }} class="gap"{{ end }}>{{ partial "content/text.html" .text }}</p>
+{{- end -}}
+{{- end -}}

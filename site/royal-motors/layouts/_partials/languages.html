@@ -1,9 +1,0 @@
-{{- /* The language switcher: this page in each of the site's languages, or that language's home when it has no such page. */ -}}
-{{- $page := . -}}
-<div class="langs">
-  {{- range site.Home.AllTranslations }}
-  {{- $to := . }}
-  {{- if ne $page.File.ContentBaseName "404" }}{{ with index (where $page.AllTranslations "Language.Lang" .Language.Lang) 0 }}{{ $to = . }}{{ end }}{{ end }}
-  <a href="{{ partial "href.html" $to }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.Label }}" aria-label="{{ .Language.Label }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}><img src="{{ site.Params.media }}site/flags/{{ .Language.Lang }}.avif" alt="" width="18" height="12"><span>{{ .Language.Lang }}</span></a>
-  {{- end }}
-</div>

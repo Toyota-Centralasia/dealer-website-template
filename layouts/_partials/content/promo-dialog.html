@@ -1,0 +1,15 @@
+{{- /* A promotion's details in a dialog, opened by data-open="promo-<id>". */ -}}
+{{- $d := .details -}}
+<div class="dialog promo-dialog" id="promo-{{ .id }}" role="dialog" aria-modal="true" aria-labelledby="promo-{{ .id }}-title" hidden>
+  <div class="dialog-overlay" data-close></div>
+  <div class="dialog-panel promo-panel" tabindex="-1">
+    <button class="promo-close" type="button" aria-label="{{ T "close" }}" data-close>{{ partial "icons/x.html" }}</button>
+    <h2 id="promo-{{ .id }}-title">{{ partial "content/text.html" $d.title }}</h2>
+    <div></div>
+    <div class="promo-panel-body">
+      {{- with $d.ended }}<p class="promo-ended">{{ partial "content/text.html" . }}</p>{{ end }}
+      {{- with $d.body }}<div class="promo-prose">{{ partial "content/blocks.html" . }}</div>{{ end }}
+      {{- with $d.contact }}<p>{{ replace (partial "content/text.html" .) "{phone}" (partial "live/branch.html" (dict "page" $.page "what" "phone")) | safeHTML }}</p>{{ end }}
+    </div>
+  </div>
+</div>

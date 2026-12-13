@@ -1,0 +1,13 @@
+{{- /* A dealer's text: *red*, **bold**, _italic_, [a link](address) and a new line; \* is an asterisk. A link to another website opens in a new
+tab, and so does one marked [a link](address)^. */ -}}
+{{- $s := htmlEscape (string .) -}}
+{{- $s = replace $s `\\` "&#92;" -}}
+{{- $s = replace $s `\*` "&#42;" -}}
+{{- $s = replace $s `\[` "&#91;" -}}
+{{- $s = replaceRE `\[([^\]]+)\]\(([^)\s]+)\)\^` `<a href="$2" rel="noopener noreferrer" target="_blank">$1</a>` $s -}}
+{{- $s = replaceRE `\[([^\]]+)\]\((https?://[^)\s]+)\)` `<a href="$2" rel="noopener noreferrer" target="_blank">$1</a>` $s -}}
+{{- $s = replaceRE `\[([^\]]+)\]\(([^)\s]+)\)` `<a href="$2">$1</a>` $s -}}
+{{- $s = replaceRE `\*\*(.+?)\*\*` `<strong>$1</strong>` $s -}}
+{{- $s = replaceRE `\*(.+?)\*` `<span class="red">$1</span>` $s -}}
+{{- $s = replaceRE `(^|[\s(>])_(.+?)_($|[\s.,;:!?)<])` `$1<em>$2</em>$3` $s -}}
+{{- replace $s "\n" "<br>" | safeHTML -}}

@@ -1,0 +1,12 @@
+{{- /* The site's social links over a banner, from the dealer's dealer.yaml; black on a light banner with (dict "dark" true). */ -}}
+{{- $dark := and (reflect.IsMap .) .dark -}}
+{{- with hugo.Data.dealer.social }}
+<div class="banner-social container">
+  {{- range . }}
+  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" title="Toyota — {{ .name }}" aria-label="Toyota — {{ .name }}">
+    <img src="{{ site.Params.media }}site/social/{{ .icon }}-{{ cond $dark "black" "white" }}.avif" alt="" width="30" height="30" loading="lazy">
+    <img src="{{ site.Params.media }}site/social/{{ .icon }}.avif" alt="" width="30" height="30" loading="lazy">
+  </a>
+  {{- end }}
+</div>
+{{- end }}

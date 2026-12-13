@@ -1,0 +1,15 @@
+{{- /* A page of legal text: a heading with its lead, then numbered sections. */ -}}
+{{- $p := .page.Params -}}
+<section id="{{ .head }}" class="pad container article-head">
+  <h1>{{ partial "content/text.html" $p.heading.title }}</h1>
+  <div class="article-lead">{{ partial "content/blocks.html" $p.heading.lead }}</div>
+</section>
+{{- range $p.sections }}
+
+<section id="{{ .id }}" class="pad container article">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" .title }}</h2>
+  </div>
+  <div class="article-body">{{ partial "content/blocks.html" .body }}</div>
+</section>
+{{- end }}

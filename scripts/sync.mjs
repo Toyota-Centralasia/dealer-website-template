@@ -1,71 +1,75 @@
+// Runs at the start of every prompt in a dealer repo (its .claude/settings.json does this; other agents run it themselves):
+//
+//   node .dealer-website-template/scripts/sync.mjs [--fresh]
+//
+// Keeps .nib at GitHub's main and .dealer-website-template at the release the dealer repo names in template.lock, both read-only,
+// then brings the dealer repo's latest main into the branch being worked on, in the background. Returns at once.
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { git, run, nibRoot, siteRoot, hasNib, ensureNib, undoNibChanges, defaultBranch, setup, sites } from './lib.mjs';
+import { run } from './lib.mjs';
 
-const site = siteRoot();
+export const NIB = 'https://github.com/ShiftSoftware/.nib';
+export const TEMPLATE = 'https://github.com/Toyota-Centralasia/dealer-website-template';
+
+const repo = resolve(process.cwd());
+const git = (dir, ...args) => run('git', ['-C', dir, ...args]);
+const lock = () => (existsSync(join(repo, 'template.lock')) ? readFileSync(join(repo, 'template.lock'), 'utf8').trim() : 'main');
+
+// A ghost folder is a clone that nobody edits: any change in it is undone, and it follows its ref on GitHub.
+function ghost(dir, url) {
+  if (!existsSync(join(dir, '.git'))) {
+    rmSync(dir, { recursive: true, force: true });
+    run('git', ['clone', '--quiet', url, dir]);
+  }
+  if (git(dir, 'status', '--porcelain').out) {
+    git(dir, 'reset', '--hard', '--quiet');
+    git(dir, 'clean', '-fdq');
+    return true;
+  }
+  return false;
+}
+
+// The ref a ghost folder follows: a tag stays put, a branch moves with GitHub.
+function follow(dir, ref) {
+  git(dir, 'fetch', '--quiet', '--tags', '--force', 'origin');
+  const target = git(dir, 'rev-parse', '--verify', '--quiet', `origin/${ref}`).ok ? `origin/${ref}` : ref;
+  const [here, there] = [git(dir, 'rev-parse', 'HEAD').out, git(dir, 'rev-parse', `${target}^{commit}`).out];
+  if (there && here !== there) {
+    git(dir, 'checkout', '--force', '--quiet', '--detach', there);
+    git(dir, 'clean', '-fdq');
+  }
+}
 
 if (process.argv.includes('--update')) {
-  // Runs in the background. First .nib becomes exactly GitHub's default branch, whatever was done to it.
-  if (hasNib()) {
-    const nib = (...args) => git('-C', nibRoot, ...args);
-    nib('fetch', '--quiet', 'origin');
-    const [here, there] = nib('rev-parse', 'HEAD', 'origin/HEAD').out.split('\n');
-    if (here !== there) {
-      const branch = (nib('rev-parse', '--abbrev-ref', 'origin/HEAD').out || 'origin/main').replace(/^origin\//, '');
-      nib('checkout', '--force', '--quiet', '-B', branch, `origin/${branch}`);
-      nib('clean', '-fdq');
-    }
-  }
-  // Then GitHub's main comes into the branch being worked on, so the person sees what others published.
-  const g = (...args) => git('-C', site, ...args);
-  if (!g('fetch', '--quiet', 'origin').ok) process.exit(0);
-  if (g('merge-base', '--is-ancestor', 'origin/HEAD', 'HEAD').ok) process.exit(0);
-  const main = `origin/${defaultBranch()}`;
-  if (g('rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok) process.exit(0);
-  if (g('merge', '--ff-only', '--quiet', main).ok) process.exit(0);
+  follow(join(repo, '.nib'), 'main');
+  follow(join(repo, '.dealer-website-template'), lock());
+  // GitHub's main comes into the branch being worked on, so the person works on what is live.
+  if (!git(repo, 'fetch', '--quiet', 'origin').ok) process.exit(0);
+  if (git(repo, 'merge-base', '--is-ancestor', 'origin/HEAD', 'HEAD').ok) process.exit(0);
+  if (git(repo, 'rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok) process.exit(0);
+  if (git(repo, 'merge', '--ff-only', '--quiet', 'origin/main').ok) process.exit(0);
   // Git refuses to start when the merge would touch unsaved edits; a conflict is undone and left for the send.
-  if (!g('merge', '--no-edit', '--quiet', main).ok && g('rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok) g('merge', '--abort');
+  if (!git(repo, 'merge', '--no-edit', '--quiet', 'origin/main').ok && git(repo, 'rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok) git(repo, 'merge', '--abort');
   process.exit(0);
 }
 
-// A new conversation starts from what is live. Sent changes stay on their branch; anything unsent is never moved.
-function startFresh() {
-  const g = (...args) => git('-C', site, ...args);
-  const main = defaultBranch();
-  const branch = g('branch', '--show-current').out;
-  const status = g('status', '--porcelain');
-  // Merges are left out: they are the main this sync brought in.
-  const unsent = g('log', '--no-merges', '--oneline', 'HEAD', '--not', '--remotes');
-  if (!status.ok || !unsent.ok) return;
-  const published = branch && branch !== main && g('config', `branch.${branch}.merge`).ok && !g('rev-parse', '--verify', '--quiet', '@{u}').ok;
-  // Saved, not yet sent: the send keeps every change on GitHub, and opens a pull request only for a preview link or when done.
-  const saved = () => branch && branch !== main && !published && g('log', '--no-merges', '--oneline', `origin/${main}..HEAD`).out &&
-    run('gh', ['pr', 'list', '--head', branch, '--state', 'all', '--json', 'number', '--jq', 'length'], { cwd: site, timeout: 15000 }).out === '0';
-  if (status.out || (unsent.out && !published) || g('rev-parse', '--verify', '--quiet', 'MERGE_HEAD').ok || saved()) {
-    console.log(`UNSENT changes from an earlier or another open conversation are on this computer (${branch}). Follow "A new conversation" in .nib/AGENTS.md before anything else.`);
-    return;
-  }
-  if (branch !== main && !g('switch', '--quiet', main).ok) return;
-  run('git', ['-C', site, 'fetch', '--quiet', 'origin'], { timeout: 15000 });
-  g('merge', '--ff-only', '--quiet', `origin/${main}`);
+const undone = [ghost(join(repo, '.nib'), NIB), ghost(join(repo, '.dealer-website-template'), TEMPLATE)].some(Boolean);
+if (undone) console.log('NOTE changes to .nib or .dealer-website-template were undone; both are read-only here.');
+
+if (process.argv.includes('--fresh')) {
+  const status = git(repo, 'status', '--porcelain').out;
+  const unsent = git(repo, 'log', '--no-merges', '--oneline', 'HEAD', '--not', '--remotes').out;
+  if (status || unsent) console.log('UNSENT changes from an earlier or another open conversation are on this computer. Follow "A new conversation" in .nib/AGENTS.md before anything else.');
+  else if (git(repo, 'switch', '--quiet', 'main').ok) git(repo, 'merge', '--ff-only', '--quiet', 'origin/main');
 }
 
-let event = {};
-if (process.argv.includes('--rules') && !process.stdin.isTTY) try { event = JSON.parse(readFileSync(0, 'utf8')); } catch {}
+spawn(process.execPath, [fileURLToPath(import.meta.url), '--update'], { cwd: repo, detached: true, stdio: 'ignore', windowsHide: true }).unref();
 
-ensureNib();
-if (undoNibChanges()) console.log('NOTE changes to .nib were undone; .nib is read-only in a site.');
-
-if (process.argv.includes('--fresh') || event.source === 'startup') startFresh();
-spawn(process.execPath, [fileURLToPath(import.meta.url), '--update'], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-
-// Claude Code drops hook output over 10,000 characters, so the rules are named, not printed; AGENTS.md imports them.
-if (process.argv.includes('--rules')) console.log(`Read these in full now, unless they are already in your context, and follow them: ${['.nib/AGENTS.md', 'AGENTS.md', '.knowledge/README.md'].map((f) => join(site, f)).join(', ')}`);
-const rules = join(nibRoot, 'AGENTS.md');
-const replies = existsSync(rules) ? readFileSync(rules, 'utf8').match(/^## Replies\r?\n[\s\S]*?(?=^## )/m) : null;
+const rules = ['.nib/AGENTS.md', '.dealer-website-template/dealer/AGENTS.md', 'AGENTS.md'].map((f) => join(repo, f));
+console.log(`Read these in full now, unless they are already in your context, and follow them: ${rules.join(', ')}`);
+const nib = join(repo, '.nib', 'AGENTS.md');
+const replies = existsSync(nib) ? readFileSync(nib, 'utf8').match(/^## Replies\r?\n[\s\S]*?(?=^## )/m) : null;
 if (replies) console.log(replies[0].trim());
-if (!setup().done) console.log('SETUP this site now needs something this computer may not have. Before anything else, run node scripts/doctor.mjs, run the commands it lists yourself, and repeat until it prints OK.');
-console.log(`SITES this repo holds ${sites().length} dealer websites with one design: ${sites().join(', ')}. A change of design or pages goes to every one of them; a dealer's own words, photos and contacts only to that dealer: ask which one when it isn't clear. See "One design, every dealer" in AGENTS.md.`);
-console.log('OK syncing .nib and the site in the background. Follow AGENTS.md and .nib/AGENTS.md.');
+console.log(`OK syncing .nib, the design (${lock()}) and this dealer's website in the background.`);

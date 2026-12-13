@@ -1,0 +1,96 @@
+{{- $p := .Params -}}
+{{- $h := $p.hero -}}
+<section id="hero" class="banner dual-hero">
+  {{ partial "content/picture.html" (dict "image" $h.image "class" "banner-img" "fetchpriority" "high") }}
+  <div class="banner-texts">
+    <div class="banner-shade banner-shade--support" aria-hidden="true"></div>
+    <div class="banner-mobile">
+      <div class="line-content"><div class="banner-mobile-title" role="heading" aria-level="1">{{ partial "content/text.html" $h.title }} <b>TOYOTA</b></div><span class="line-after" aria-hidden="true"></span></div>
+      <div class="banner-mobile-desc">{{ partial "content/text.html" $h.text }}</div>
+      <div class="banner-mobile-ctas banner-mobile-ctas--two">
+        {{ partial "content/button.html" (dict "button" $h.secondary "class" "btn btn--outline" "page" .) }}
+        {{ partial "content/button.html" (dict "button" $h.primary "class" "btn" "page" .) }}
+      </div>
+    </div>
+    <div class="banner-desktop dual-hero-desktop">
+      <div class="line-content"><span class="line-before" aria-hidden="true"></span><p class="dual-hero-eyebrow">{{ partial "content/text.html" $h.text }}</p><span class="line-after" aria-hidden="true"></span></div>
+      <div class="packed">
+        <h1><span>{{ partial "content/text.html" $h.title }}</span> <b>TOYOTA</b></h1>
+      </div>
+      <div class="packed banner-ctas">
+        {{ partial "content/button.html" (dict "button" $h.primary "class" "btn btn--squeeze" "page" .) }}
+        {{ partial "content/button.html" (dict "button" $h.secondary "class" "btn btn--squeeze btn--outline" "page" .) }}
+      </div>
+    </div>
+  </div>
+  {{ partial "social.html" (dict "dark" false) }}
+</section>
+
+<section id="branches" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.branches.title }}</h2>
+  </div>
+  <div class="paragraph heading-desc"><p>{{ partial "content/text.html" $p.branches.text }}</p></div>
+  {{ partial "live/branches.html" (dict "page" .) }}
+</section>
+
+{{ $shown := 5 -}}
+{{- $more := slice }}{{ range $i, $q := $p.faq.items }}{{ if ge $i $shown }}{{ $more = $more | append (printf "faq-row-%d" (add $i 1)) }}{{ end }}{{ end -}}
+<section id="faq" class="pad container faq" data-faq>
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.faq.title }}</h2>
+  </div>
+  <ol class="faq-list">
+    {{- range $i, $q := $p.faq.items }}
+    <li{{ if ge $i $shown }} class="faq-more" id="faq-row-{{ add $i 1 }}"{{ end }}><div class="faq-clip"><div class="faq-row"><span class="faq-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><div><h3>{{ partial "content/text.html" .question }}</h3><p>{{ partial "content/text.html" .answer }}</p></div></div></div></li>
+    {{- end }}
+  </ol>
+  {{- with $more }}
+  <div class="faq-toggle"><button class="btn btn--outline btn--squeeze" type="button" aria-expanded="false" aria-controls="{{ delimit . " " }}" data-more="{{ $p.faq.more }}" data-less="{{ $p.faq.less }}"><span>{{ $p.faq.more }}</span></button></div>
+  {{- end }}
+</section>
+
+{{ $s := $p.support -}}
+<section id="support-form" class="feedback feedback--support">
+  <div class="feedback-mark pad container">{{ partial "icons/toyota.html" }}</div>
+  <div class="feedback-in container">
+    <div class="feedback-copy">
+      <h2 class="toyota-book">{{ partial "content/text.html" $s.title }}</h2>
+      <div class="feedback-quote">
+        <img src="{{ site.Params.design }}site/quotation.avif" alt="" width="202" height="190" loading="lazy">
+        <div class="feedback-notes">
+          <div class="paragraph"><p>{{ partial "content/text.html" $s.text }}</p></div>
+          <ul class="feedback-contacts">
+            <li><img src="{{ site.Params.design }}support/contact-phone.avif" alt="" width="44" height="44" loading="lazy">{{ partial "live/branch.html" (dict "page" . "what" "phone") }}</li>
+            {{- with hugo.Data.dealer.email }}
+            <li><img src="{{ site.Params.design }}support/contact-email.avif" alt="" width="50" height="38" loading="lazy"><a href="mailto:{{ . }}">{{ . }}</a></li>
+            {{- end }}
+            <li><img src="{{ site.Params.design }}support/contact-hours.avif" alt="" width="48" height="48" loading="lazy"><span>{{ partial "live/branch.html" (dict "page" . "what" "hours") }}</span></li>
+          </ul>
+          <div class="paragraph">{{ partial "content/blocks.html" $s.note }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-side feedback-side--stack">
+      <div class="feedback-card">
+        <h3>{{ partial "content/text.html" $s.form.title }}</h3>
+        <p class="feedback-sub">{{ partial "content/text.html" $s.form.subtitle }}</p>
+        <div class="form-embed" data-form="general-inquiry.json" data-source-form="dealer.contacts.support">
+          <div>
+            <div class="form-slot"></div>
+            <div class="paragraph toyota-text form-note"><p class="form-consent">{{ T "form_consent" | safeHTML }}</p></div>
+          </div>
+          <button class="btn" type="button" data-form-submit disabled><span>{{ partial "content/text.html" $s.form.button }}</span></button>
+        </div>
+      </div>
+      <div class="options options--over">
+        <p class="options-label">{{ partial "content/text.html" $s.options.label }}</p>
+        <div class="options-buttons">
+          {{- range $s.options.buttons }}
+          {{ partial "content/button.html" (dict "button" . "class" "btn btn--outline" "page" $) }}
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
