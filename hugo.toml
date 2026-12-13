@@ -1,0 +1,53 @@
+# The settings every dealer shares. Each dealer's own (address, name, languages, Identity ids, media folder) are in
+# dealers/<site>.toml, and the build adds the mounts that put the dealer's content into this design.
+uglyURLs = true
+disableKinds = ["taxonomy", "term", "rss", "404"]
+disableHugoGeneratorInject = true
+enableRobotsTXT = true
+
+# Every address carries its language (/uz/hev); static/index.html sends the bare address to the first language,
+# as Hugo's own redirect overwrites that language's home page when uglyURLs is on.
+defaultContentLanguageInSubdir = true
+disableDefaultLanguageRedirect = true
+
+# An entry's name is nav_<identifier> in i18n/<language>.toml; it shows once its page exists.
+[menus]
+main = [
+  { identifier = "home", pageRef = "/", weight = 1 },
+  { identifier = "models", params = { live = "models" }, weight = 3 },
+  { identifier = "choose_model", pageRef = "/models", weight = 2 },
+  { identifier = "promotions", pageRef = "/promotions", weight = 4 },
+  { identifier = "service", pageRef = "/service", weight = 5 },
+  { identifier = "about", pageRef = "/about", weight = 6 },
+  { identifier = "contacts", pageRef = "/contacts", weight = 7 },
+]
+footer = [
+  { identifier = "links", params = { columns = 2 }, weight = 1 },
+  { identifier = "home", pageRef = "/", parent = "links", weight = 1 },
+  { identifier = "models", pageRef = "/models", parent = "links", weight = 2 },
+  { identifier = "promotions", pageRef = "/promotions", parent = "links", weight = 3 },
+  { identifier = "service", pageRef = "/service", parent = "links", weight = 4 },
+  { identifier = "about", pageRef = "/about", parent = "links", weight = 5 },
+  { identifier = "contacts", pageRef = "/contacts", parent = "links", weight = 6 },
+]
+legal = [
+  { identifier = "legal", pageRef = "/legal-information", weight = 1 },
+  { identifier = "privacy", pageRef = "/privacy-policy", weight = 2 },
+]
+
+# The design's own pictures (the 404 picture, the quotation mark, the history's line, the contact icons), the same for every dealer.
+# They were first uploaded to Toyota Royal Motors' media folder, and the storage never moves a file.
+[params]
+design = "https://media.toyota-centralasia.com/dealer-websites/royal-motors/"
+
+# Hugo 0.162 and newer refuse HTML content files unless allowed here; the template's own model pages are HTML.
+[security]
+allowContent = ['! ^text/org$']
+
+[module.hugoVersion]
+min = "0.158.0"
+
+# VOLTS and Identity data is read when the site is built; the preview reuses it for ten minutes.
+[caches.getresource]
+dir = ":cacheDir/:project"
+maxAge = "10m"

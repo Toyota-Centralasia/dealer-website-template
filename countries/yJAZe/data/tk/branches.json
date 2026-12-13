@@ -1,0 +1,24 @@
+{
+  "flag": "https://media.toyota-centralasia.com/dealer-websites/byy/site/tm-flag.avif",
+  "flagAlt": "Türkmenistanyň baýdagy",
+  "fallbackImage": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif",
+  "branchImageAlt": "{branch} diler merkezi — awtosalonyň fasady",
+  "fallbackCardDescription": "Toyotanyň resmi dileri — awtoulag satuwy, serwis hyzmaty we asyl ätiýaçlyk şaýlary.",
+  "zoom": 13,
+  "mapLabel": "Karta",
+  "tabsLabel": "Diler merkezleri",
+  "emptyValue": "---",
+  "detailLabels": {
+    "address": "Salgy:",
+    "phone": "Telefon:",
+    "email": "Email:",
+    "workingHours": "Iş wagty:"
+  },
+  "directionsText": "Ugur gurmak",
+  "cta": {
+    "text": "Diler bilen habarlaşmak",
+    "modalTitle": "Diler bilen habarlaşmak",
+    "modalButtonText": "Arza ibermek"
+  },
+  "cartoKey": "cb1_31lf_1_826a3542417d4a2bd8a95890"
+}

@@ -1,57 +1,71 @@
-# Toyota dealer websites
+# Toyota dealer website template
 
-One website per official Toyota dealer in Central Asia, all with the same design. You change them by asking your AI agent in
-plain words (Claude, Codex, Kimi, Cursor or any agent that works with files on your computer).
+The one design of every Toyota dealer website in Central Asia. Each dealer's content lives in its own repo, `dealer-<site>`, and its
+website is built by putting that content into this design. A dealer repo can change its words and pictures only: the layouts, styles,
+labels, forms, live data (VOLTS and Identity) and where the website is published are here.
 
-| Dealer | Country | Address after launch | Published at, for now | Languages |
-|---|---|---|---|---|
-| Toyota Royal Motors | Uzbekistan | https://royal-motors.toyota-centralasia.com | The same | Uzbek, Russian |
-| Toyota A-Auto | Uzbekistan | https://a-auto.toyota-centralasia.com | The same | Uzbek, Russian |
-| Toyota Otto Motors | Uzbekistan | https://otto-motors.toyota-centralasia.com | The same | Uzbek, Russian |
-| Toyota Taj Motors | Tajikistan | https://taj-motors.toyota-centralasia.com | The same | Russian, Tajik |
-| Toyota Beyik Yüpek Yoly | Turkmenistan | https://byy.toyota-centralasia.com | The same | Russian, Turkmen |
-| Toyota Garagum Ulag | Turkmenistan | https://gu.toyota-centralasia.com | The same | Russian, Turkmen |
+## How the repos fit together
 
-## Start here (once per computer)
+| Repo | Holds | Kept current by |
+|---|---|---|
+| `dealer-website-template` (this one) | The design: `layouts/`, `static/`, `i18n/` (per language), `countries/<countryId>/` (labels, rates and forms per country), `data/`, `dealers/<site>.toml` (each dealer's address, name, languages, Identity ids and media folder), the tools in `scripts/`, the rules for dealer repos in `dealer/` | |
+| `dealer-<site>` | One dealer's `content/` (one file per page and language), `dealer.yaml` (email, social links), `release`, `template.lock` | |
+| `.nib` and `.dealer-website-template` in a dealer repo | Ghost folders: clones nobody edits, ignored by the dealer repo's Git | The dealer repo's sync, on every prompt: `.nib` at its `main`, this template at the release `template.lock` names |
+| `local/<site>` in this repo | Ghost folders, for the preview only: a read-only copy of each dealer repo at its GitHub `main`, ignored by this repo's Git, to try a design change on every dealer's content. A dealer's content is changed in its own clone of `dealer-<site>`, never here | `node scripts/dealers.mjs`, on every prompt here; any change in them is undone |
 
-Copy this and give it to your agent:
+## How a dealer's website is built
 
-```text
-Set up https://github.com/Toyota-Centralasia/Dealer-Websites on this computer so I can edit it by asking you.
-Follow https://raw.githubusercontent.com/ShiftSoftware/.nib/main/setup.md step by step.
-I'm not technical: do every step yourself and keep each message to me to one short line.
-```
+`node scripts/build.mjs <dealer repo> --site <site>` writes a Hugo config whose mounts take only these from the dealer repo:
+`content/*.md` (data only: the build stops at HTML or at text after the data), `dealer.yaml` (as `data/dealer.yaml`) and, on a computer, `media/` for the preview.
+Everything else comes from here. On Cloudflare the dealer comes from the Worker's `DEALER` build variable, never from the dealer repo.
 
-If you have no access, ask the websites' admin to add your GitHub account.
-
-## Making changes
-
-1. Open this folder in your agent and say what you want.
-   - **A change of design or pages** ("make the buttons rounder", "add a news page") is made on every dealer's website by itself.
-   - **A dealer's own texts, photos or offers**: say which dealer. If you don't, the agent asks.
-2. Attach pictures or files when you have them.
-3. The agent shows you the change on your computer and asks if you're done.
-4. Ask for a preview link only when you want to share a change or open it on another device. Each one is a build, and builds are limited.
-5. Say publish when it looks right. If your account has write access, it is published at once, by merging or straight to `main`;
-   otherwise the team reviews and publishes it.
-
-## For admins
-
-General rules: [.nib](https://github.com/ShiftSoftware/.nib). These sites' rules: [AGENTS.md](AGENTS.md). Status and
-decisions: [.knowledge/](.knowledge/README.md). A new dealer: [.knowledge/new-dealer.md](.knowledge/new-dealer.md). Setting up, launching and
-rolling back a site: [.knowledge/hosting.md](.knowledge/hosting.md).
-
-| Folder | What it is |
+| On Cloudflare (each dealer's Worker, connected to its dealer repo) | |
 |---|---|
-| `site/<site>/` | One dealer's website. The design files are the same in every dealer's folder (`scripts/mirror.mjs` copies them, `scripts/check.mjs` compares them); the words, photos and settings are the dealer's own |
-| `scripts/` | The tools agents use; the hooks in [.claude/settings.json](.claude/settings.json) run them |
-| `.knowledge/` | Status, decisions, open questions |
-| `.nib/`, `temp/` | On your computer only, not in Git |
+| Build command | `git clone --depth 1 --branch "$(cat template.lock)" https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template && node .dealer-website-template/scripts/build.mjs . --host` |
+| Deploy command | `npx wrangler deploy --config .dealer-website-template/.build/$DEALER/wrangler.json` |
+| Build variable | `DEALER=<site>` |
+| Build watch paths | `release`, `preview` |
 
-- Each website is its own Cloudflare Worker, `tca-dealer-<site>`, on Toyota Central Asia's account
-  (`site/<site>/wrangler.jsonc`), connected to this repo.
-- Each website builds only when one of two files in its folder changes: `release` publishes it from `main`, `preview` builds a branch's
-  preview. The send writes them; a change pushed without them builds nothing ([.knowledge/hosting.md](.knowledge/hosting.md)).
-- Cloudflare runs one build command, [Hugo](https://gohugo.io), and serves the result. The built pages are not in the repo.
-- Models and prices are read from VOLTS, and the dealer's branches from Identity, on every build; forms go to Tickets. If one of these can't be
-  read, the build stops and the website stays as it was.
+Not tried on Cloudflare yet.
+
+## Tools
+
+| Command | What it does |
+|---|---|
+| `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and keeps it at GitHub's `main`, in the background; any change there is undone. `--guard` is Claude Code's hook that refuses edits in `local/` |
+| `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
+| `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
+| `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
+| `node scripts/split.mjs <Dealer-Websites folder> <site> <dealer repo folder>` | For the move: makes a dealer repo from its folder in the old repo: its pages as data, `dealer.yaml`, and the files in `dealer/files/` |
+
+## Pages as data
+
+A dealer's page is data only: `content/<page>.<language>.md` with its texts, pictures, buttons and lists between the `---` lines.
+The layout for each page, `layouts/_partials/content/<page>.html`, writes all of its HTML; `text.html`, `button.html`, `blocks.html`,
+`image.html` and `picture.html` there draw the pieces every page shares. The live sections (models, branches) are the partials in
+`layouts/_partials/live/`. `dealer/AGENTS.md` tells a dealer's agent how a page is written.
+
+`scripts/split.mjs` takes an old page apart with `scripts/pages.mjs` (one function per page) and `scripts/html.mjs`. Every dealer
+was taken apart and built again, and compared with its build in the old repo (`scripts/compare.mjs`, which ignores white space and how
+a character is written): Royal Motors, A-Auto, Otto Motors and Taj Motors are the same page by page. Two differences are kept on
+purpose: BYY's Turkmen promotions banner button is now read out with the words it shows, and GU's flag beside its branches is
+BYY's copy of the same picture, as the flag is the country's.
+
+The design's own pictures (404, the quotation mark, the history's line, the contact icons) are linked from `params.design` in
+`hugo.toml`, where they were first uploaded.
+
+## Status
+
+A test with one dealer, Toyota Royal Motors (`dealer-royal-motors`):
+
+- Done: the design moved here; the pages are data, drawn by the template's layouts; the build and the local preview put a dealer's
+  content into the design and refuse anything that isn't data; every dealer's pages convert and build as before; the dealer repo's sync
+  keeps `.nib` and this template current.
+- Not done: a check of each page's fields, the media command and the send for dealer repos, the publisher that uploads media and
+  merges, the release Action, Cloudflare.
+- This repo was `Dealer-Websites`, where all six sites lived in `site/<site>/`. It was renamed on 2026-12-13 and the design moved in;
+  the five other dealers are still on `main`'s `site/` folders until each moves to its own repo with `scripts/split.mjs`.
+
+## Setting up a dealer's computer
+
+Each dealer repo's README has the prompt to give the dealer's AI agent (`dealer/files/README.md`).

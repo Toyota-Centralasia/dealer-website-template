@@ -1,0 +1,42 @@
+{{- /* VOLTS: every model as a card, sorted by price and narrowed by the page's finder (the form [data-finder]). Its labels, spec rows and the finder's filters are in data/<language>/models.json. */ -}}
+{{- $c := index hugo.Data site.Language.Lang "models" -}}
+<div class="grid-sort">
+  <button class="btn btn--squeeze" type="button" data-sort="asc" aria-pressed="true" aria-label="{{ $c.grid.sortAscendingLabel }}"><span>{{ $c.grid.sortAscendingText }}</span>{{ partial "icons/bars-up.html" . }}</button>
+  <button class="btn btn--squeeze btn--outline" type="button" data-sort="desc" aria-pressed="false" aria-label="{{ $c.grid.sortDescendingLabel }}"><span>{{ $c.grid.sortDescendingText }}</span>{{ partial "icons/bars-down.html" . }}</button>
+  <button class="grid-reset" type="button" data-reset hidden>{{ $c.grid.resetText }}</button>
+</div>
+<ul class="model-grid">
+  {{- range partialCached "data/models.html" .page }}
+  {{- $m := . }}
+  {{- $specs := partial "data/trim-specs.html" .base }}
+  {{- $tags := slice }}
+  {{- range $f := $c.finder.filters }}
+    {{- range $o := .options }}
+      {{- $fits := false }}
+      {{- range $m.variants }}{{ if in $o.values (index (partial "data/trim-specs.html" .) $f.spec | default "") }}{{ $fits = true }}{{ end }}{{ end }}
+      {{- if $fits }}{{ $tags = $tags | append (print $f.id ":" $o.id) }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- $cta := $c.grid.contactCta }}
+  {{- range .variants }}{{ if .isAvailableForTestDrive }}{{ $cta = $c.grid.testDriveCta }}{{ end }}{{ end }}
+  <li class="lineup-card" data-price="{{ .base.price }}" data-tags="{{ delimit $tags " " }}">
+    <div class="lineup-card-img"><img src="{{ .image }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="1433" height="789" loading="lazy"></div>
+    <span class="lineup-card-bar" aria-hidden="true"></span>
+    <div class="lineup-card-body">
+      <h3>{{ .name }}</h3>
+      <p class="lineup-card-desc">{{ .dto.description | plainify }}</p>
+      <p class="lineup-price"><span>{{ $c.priceLabel }}</span> <span>{{ with .base.price }}{{ replace $c.price.template "{price}" (lang.FormatNumberCustom 0 . (print "- , " $c.price.thousandsSeparator)) }}{{ else }}{{ $c.emptyValue }}{{ end }}</span></p>
+      <ul>
+        {{- range $c.specs }}
+        <li><img src="{{ .icon }}" alt="" width="14" height="14" loading="lazy"><span>{{ partial "spec-text.html" (dict "row" . "specs" $specs) | default $c.emptyValue }}</span></li>
+        {{- end }}
+      </ul>
+      <div class="lineup-card-ctas">
+        <a class="btn btn--outline" href="{{ .href }}" aria-label="{{ $c.ctaText }}: {{ .name }}"><span>{{ $c.ctaText }}</span></a>
+        <button class="btn btn--outline" type="button" data-dialog="{{ $cta.action }}" data-title="{{ $cta.modalTitle }}" data-submit="{{ $cta.modalButtonText }}" data-source-form="dealer.models.grid" data-subject="Подбор модели: карточка модели" data-payload="{{ .ticket | jsonify }}" aria-label="{{ $cta.text }}: {{ .name }}"><span>{{ $cta.text }}</span></button>
+      </div>
+    </div>
+  </li>
+  {{- end }}
+</ul>
+<p class="grid-empty" role="status" hidden>{{ $c.grid.emptyText }}</p>

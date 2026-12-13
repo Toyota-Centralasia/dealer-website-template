@@ -1,0 +1,24 @@
+# Toyota Royal Motors: what only the template's owners may change.
+baseURL = "https://royal-motors.toyota-centralasia.com/"
+title = "Toyota Royal Motors"
+defaultContentLanguage = "uz"
+[languages.uz]
+label = "Özbekça"
+locale = "uz-UZ"
+weight = 1
+[languages.ru]
+label = "Русский"
+locale = "ru-RU"
+weight = 2
+
+[params]
+# The site's id on every Tickets request.
+id = "royal-motors"
+# Kept out of search engines until launch.
+noindex = true
+# Identity's country of this dealer: scopes the VOLTS models this site lists.
+countryId = "789Oe"
+# Identity's company: its branches are the site's showrooms, and the only ones the forms offer.
+companyId = "1d29P"
+# This dealer's folder in the media storage; the design's own pictures (logo, flags, icons, share image) are there.
+media = "https://media.toyota-centralasia.com/dealer-websites/royal-motors/"

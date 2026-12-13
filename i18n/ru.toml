@@ -1,0 +1,66 @@
+# Menus
+nav_home = "Главная"
+nav_models = "Модели"
+nav_choose_model = "Подбор модели"
+nav_promotions = "Акции"
+nav_service = "Сервис"
+nav_about = "О Дилере"
+nav_contacts = "Контакты"
+nav_links = "Ссылки"
+nav_legal = "Юридическая информация"
+nav_privacy = "Политика конфиденциальности"
+
+# Footer
+mission_title = "Наша миссия"
+mission_text = "Наша миссия — обеспечивать свободу передвижения и создавать лучшие условия для жизни через инновации, качество и устойчивое развитие."
+contact_us = "Свяжитесь с нами"
+phone_label = "Звонок:"
+email_label = "Email:"
+address_label = "Адрес:"
+call_me = "Заказать звонок"
+follow_us = "Следите за нами"
+copyright = "Toyota Central Asia. Любое использование материалов без согласия компании запрещено"
+
+# Form dialogs
+contact_title = "Получить консультацию"
+contact_submit = "Оставить заявку"
+test_drive_title = "Забронировать тест-драйв"
+service_title = "Запишитесь на сервис в Toyota"
+consultation_title = "Получить консультацию"
+submit = "Отправить"
+book_now = "Записаться"
+
+# Buttons and labels
+open_menu = "Открыть меню"
+close_menu = "Закрыть меню"
+skip = "Перейти к содержанию"
+pause = "Остановить"
+play = "Продолжить"
+loading = "Загрузка"
+close = "Закрыть"
+back = "Назад"
+forward = "Вперёд"
+slide = "Слайд"
+photo = "Фото"
+zoom_in = "Приблизить"
+zoom_out = "Отдалить"
+language = "Язык"
+site_sections = "Разделы сайта"
+home_link = "на главную"
+
+# The line under every form's button
+form_consent = 'Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/ru/privacy-policy">Политикой конфиденциальности</a>.'
+
+# The words a screen reader says for a page's carousels and their slides.
+carousel_role = "карусель"
+slide_role = "слайд"
+
+# The arrows of a photo viewer, of a row of products and of the history, and the word after a year.
+previous_photo = "Предыдущее фото"
+next_photo = "Следующее фото"
+previous_products = "Предыдущие товары"
+next_products = "Следующие товары"
+previous_event = "Предыдущее событие"
+next_event = "Следующее событие"
+event = "Событие"
+year = "год"

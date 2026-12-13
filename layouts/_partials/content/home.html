@@ -1,0 +1,114 @@
+{{- $p := .Params -}}
+{{- $slides := $p.hero.slides -}}
+<section id="hero" class="banner hero hero--home" data-hero="5000" data-story aria-roledescription="{{ T "carousel_role" }}" aria-label="{{ site.Title }}">
+  <div class="carousel">
+    <div class="carousel-track">
+      {{- range $i, $s := $slides }}
+      <div class="hero-slide" role="group" aria-roledescription="{{ T "slide_role" }}" aria-label="{{ add $i 1 }} / {{ len $slides }}"><picture><source media="(max-width: 639px)" srcset="{{ .image.mobile }}"><img src="{{ .image.src }}" alt="{{ .image.alt }}" width="{{ .image.width }}" height="{{ .image.height }}" fetchpriority="{{ cond (eq $i 0) "high" "low" }}"></picture></div>
+      {{- end }}
+    </div>
+    <div class="hero-texts">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          {{- range $i, $s := $slides }}
+          <div class="hero-text{{ if eq $i 0 }} is-active{{ end }}">
+            <div class="line-content">{{ if eq $i 0 }}<h1><span data-selectable>{{ partial "content/text.html" .title }}</span></h1>{{ else }}<h2><span data-selectable>{{ partial "content/text.html" .title }}</span></h2>{{ end }}<span class="line-after" aria-hidden="true"></span></div>
+            <div class="hero-desc" data-selectable><p>{{ partial "content/text.html" .text }}</p></div>
+          </div>
+          {{- end }}
+        </div>
+        <div class="hero-ctas">
+          {{- range $i, $s := $slides }}
+          <div class="hero-cta{{ if eq $i 0 }} is-active{{ end }}">{{ partial "content/button.html" (dict "button" .button "class" "btn btn--squeeze" "page" $) }}</div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="story"></div>
+  {{ partial "social.html" (dict "dark" false) }}
+</section>
+
+<section id="models" class="pad container lineup">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.models.title }}</h2>
+  </div>
+  {{ partial "live/model-lineup.html" (dict "page" .) }}
+</section>
+
+<section id="test-drive" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.testdrive.title }}</h2>
+  </div>
+  <div class="booking">
+    <div class="booking-steps">
+      {{- with $p.testdrive.image }}
+      <img class="booking-img" src="{{ .src }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
+      {{- end }}
+      <span class="booking-bar" aria-hidden="true"></span>
+      <ol class="steps steps--booking">
+        {{- range $i, $s := $p.testdrive.steps }}
+        <li><span class="steps-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><div><h3>{{ partial "content/text.html" .title }}</h3><p>{{ partial "content/text.html" .text }}</p></div></li>
+        {{- end }}
+      </ol>
+    </div>
+    <div class="booking-card">
+      {{ partial "icons/toyota.html" }}
+      <h3 class="toyota-book">{{ partial "content/text.html" $p.testdrive.form.title }}</h3>
+      <p class="booking-sub">{{ partial "content/text.html" $p.testdrive.form.subtitle }}</p>
+      <div class="form-embed" data-form="test-drive.json" data-form-type="testDrive" data-source-form="dealer.home.test-drive">
+        <div class="form-slot"></div>
+        <button class="btn" type="button" data-form-submit disabled><span>{{ $p.testdrive.form.button }}</span></button>
+        <p class="form-consent">{{ T "form_consent" | safeHTML }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.about.title }}</h2>
+  </div>
+  <div class="paragraph heading-desc"><p>{{ partial "content/text.html" $p.about.text }}</p></div>
+  {{ partial "live/branches.html" (dict "page" .) }}
+</section>
+
+<section id="offers" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" $p.offers.title }}</h2>
+  </div>
+  <div class="offers">
+    <img class="offers-car" src="{{ $p.offers.image.src }}" alt="{{ $p.offers.image.alt }}" width="{{ $p.offers.image.width }}" height="{{ $p.offers.image.height }}" loading="lazy">
+    <div class="carousel swipe" data-swipe="md" role="group" aria-label="{{ $p.offers.title | replaceRE `\*` "" }}">
+      <div class="carousel-track">
+        {{- range $p.offers.items }}
+        <article class="offer">
+          <h3>{{ partial "content/text.html" .title }}</h3>
+          <p>{{ partial "content/text.html" .text }}</p>
+          {{ partial "content/button.html" (dict "button" .button "class" "btn btn--outline" "page" $) }}
+        </article>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="reviews" data-reviews>
+  <div class="reviews-head pad container">
+    <img class="reviews-quote" src="{{ site.Params.design }}site/quotation.avif" alt="" width="202" height="190" loading="lazy">
+    <h2>{{ partial "content/text.html" $p.testimonials.title }}</h2>
+  </div>
+  <div class="carousel" role="group" aria-roledescription="{{ T "carousel_role" }}" aria-label="{{ $p.testimonials.label }}">
+    <div class="carousel-track">
+      {{- range $p.testimonials.items }}
+      <div class="review-slide"><figure class="review">
+        <img class="review-photo" src="{{ .photo.src }}" alt="{{ .photo.alt }}" width="{{ .photo.width }}" height="{{ .photo.height }}" loading="lazy">
+        <figcaption>{{ partial "content/text.html" .name }}</figcaption>
+        <blockquote>{{ partial "content/text.html" .text }}</blockquote>
+      </figure></div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="dots"></div>
+</section>

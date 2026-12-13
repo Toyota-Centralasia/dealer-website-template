@@ -1,0 +1,3 @@
+{{- /* An <img> from a page's data, with class and loading or fetchpriority when the layout gives them. */ -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ .image.src }}" alt="{{ .image.alt }}" width="{{ .image.width }}" height="{{ .image.height }}"{{ with .fetchpriority }} fetchpriority="{{ . }}"{{ else }} loading="lazy"{{ end }}>
+{{- /**/ -}}

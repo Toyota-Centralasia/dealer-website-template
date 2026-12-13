@@ -1,21 +1,11 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/sync.mjs --rules"
-          }
-        ]
-      }
-    ],
     "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/sync.mjs"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/dealers.mjs"
           }
         ]
       }
@@ -26,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/guard.mjs"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/dealers.mjs --guard"
           }
         ]
       }
@@ -37,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/guard.mjs"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/dealers.mjs --guard"
           }
         ]
       }

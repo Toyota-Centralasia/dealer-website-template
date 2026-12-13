@@ -1,0 +1,66 @@
+# Menus
+nav_home = "Boş sahifa"
+nav_models = "Modellar"
+nav_choose_model = "Model tanlaş"
+nav_promotions = "Aksiyalar"
+nav_service = "Servis"
+nav_about = "Diler haqida"
+nav_contacts = "Aloqa"
+nav_links = "Havolalar"
+nav_legal = "Yuridik ma’lumotlar"
+nav_privacy = "Maxfiylik siyosati"
+
+# Footer
+mission_title = "Bizning missiyamiz"
+mission_text = "Bizning missiyamiz — innovatsiyalar, sifat va barqaror rivojlaniş orqali harakatlaniş erkinligini ta’minlaş va hayot uçun eng yaxşi şaroitlarni yaratişdir."
+contact_us = "Biz bilan boğlaning"
+phone_label = "Qönğiroq:"
+email_label = "Email:"
+address_label = "Manzil:"
+call_me = "Qönğiroqqa buyurtma beriş"
+follow_us = "Bizni kuzatib boring"
+copyright = "Toyota Central Asia. Kompaniya roziligisiz materiallardan foydalaniş taqiqlanadi"
+
+# Form dialogs
+contact_title = "Maslahat oliş"
+contact_submit = "Ariza qoldiriş"
+test_drive_title = "Test-drayvni rejalaştiriş"
+service_title = "Toyota servisiga yoziling"
+consultation_title = "Maslahat oliş"
+submit = "Yuboriş"
+book_now = "Yoziliş"
+
+# Buttons and labels
+open_menu = "Menyuni oçiş"
+close_menu = "Menyuni yopiş"
+skip = "Asosiy mazmunga ötiş"
+pause = "Töxtatiş"
+play = "Davom ettiriş"
+loading = "Yuklanmoqda"
+close = "Yopiş"
+back = "Orqaga"
+forward = "Oldinga"
+slide = "Slayd"
+photo = "Suratlar"
+zoom_in = "Kattalaştiriş"
+zoom_out = "Kiçraytiriş"
+language = "Til"
+site_sections = "Sayt bölimlari"
+home_link = "boş sahifaga"
+
+# The line under every form's button
+form_consent = 'Arizani yuborib, Siz şaxsga doir ma’lumotlaringiz <a href="/uz/privacy-policy">Maxfiylik siyosati</a>ga muvofiq işlanişiga rozilik bildirasiz.'
+
+# The words a screen reader says for a page's carousels and their slides.
+carousel_role = "karusel"
+slide_role = "slayd"
+
+# The arrows of a photo viewer, of a row of products and of the history, and the word after a year.
+previous_photo = "Oldingi surat"
+next_photo = "Keyingi surat"
+previous_products = "Oldingi mahsulotlar"
+next_products = "Keyingi mahsulotlar"
+previous_event = "Oldingi voqea"
+next_event = "Keyingi voqea"
+event = "Voqea"
+year = "yil"
