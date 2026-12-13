@@ -1,0 +1,158 @@
+{{- /* The finance calculator (component), on every model page, opening on that model: (dict "page" <page> "model" <one of data/models.html>). Its texts, models, trims and
+banks are in data/<language>/calculator.json, the banks' rate sheets (every language's) in data/rates.json; each trim's price comes from VOLTS by its voltsTrimCode, the price in
+the file being used only when VOLTS has none. The script fills in the figures and runs it. */ -}}
+{{- $c := index hugo.Data site.Language.Lang "calculator" -}}
+{{- $prices := dict -}}
+{{- range partialCached "data/models.html" .page -}}
+  {{- range .variants -}}
+    {{- if and .variantCode (ne .price nil) -}}
+      {{- $prices = merge $prices (dict (delimit (first 3 (split .variantCode "-")) "-") .price) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $models := slice -}}
+{{- $heroes := slice -}}
+{{- $renders := slice -}}
+{{- range $c.models -}}
+  {{- $variants := slice -}}
+  {{- range .variants -}}
+    {{- $images := slice -}}
+    {{- range .images }}{{ $images = $images | append .image }}{{ end -}}
+    {{- $variants = $variants | append (dict "name" .name "price" (index $prices .voltsTrimCode | default .price) "hero" .hero.image "images" $images) -}}
+    {{- $heroes = $heroes | append .hero -}}
+    {{- $renders = $renders | append (dict "images" .images) -}}
+  {{- end -}}
+  {{- $models = $models | append (dict "name" .name "variants" $variants "rateSheets" (index hugo.Data.rates .name)) -}}
+{{- end -}}
+{{- $codes := slice -}}
+{{- range .model.variants }}{{ $codes = $codes | append (delimit (first 3 (split (.variantCode | default "") "-")) "-") }}{{ end -}}
+{{- $start := int $c.initialModelIndex -}}
+{{- $startTrim := 0 -}}
+{{- $found := false -}}
+{{- range $i, $m := $c.models }}{{ range $k, $v := .variants }}{{ if and (not $found) (in $codes .voltsTrimCode) }}{{ $found = true }}{{ $start = $i }}{{ $startTrim = $k }}{{ end }}{{ end }}{{ end -}}
+{{- $data := dict "models" $models "initialModelIndex" $start "initialTrimIndex" $startTrim -}}
+{{- range slice "programmes" "banks" "conditions" "currency" "thousandsSeparator" "monthsSuffix" "minLabel" "maxLabel" "unavailableLabel" "downPaymentLabel" "loanTermLabel" "vehiclePriceLabel" "rateLabel" "loanAmountLabel" "monthlyPaymentLabel" -}}
+  {{- $data = merge $data (dict . (index $c .)) -}}
+{{- end -}}
+{{- $first := index (index $models $start).variants $startTrim -}}
+<section id="{{ $c.id }}" class="pad container" data-calculator="{{ $data | jsonify }}">
+  <div class="heading"><h2>{{ $c.title | safeHTML }}</h2></div>
+  <div class="calc">
+    <div class="calc-steps">
+      <div role="group" aria-labelledby="calc-model-step">
+        <h3 class="calc-step"><span aria-hidden="true">01</span><b id="calc-model-step">{{ $c.modelStepLabel }}</b></h3>
+        <div class="calc-models">
+          {{- range $i, $m := $c.models }}
+          <button type="button" class="calc-model" aria-pressed="{{ eq $i $start }}"><img src="{{ .thumbnail.image }}" alt="{{ .thumbnail.imageAlt }}" width="366" height="483" loading="lazy"><span class="calc-model-name"><span>{{ .name }}</span><span>{{ .subLabel }}</span></span></button>
+          {{- end }}
+        </div>
+      </div>
+      <div role="group" aria-labelledby="calc-variant-step">
+        <h3 class="calc-step"><span aria-hidden="true">02</span><b id="calc-variant-step">{{ $c.variantStepLabel }}</b></h3>
+        <div class="calc-variants">
+          {{- range $i, $m := $models }}
+          <div{{ if ne $i $start }} inert{{ end }}>
+            {{- range $k, $v := .variants }}
+            <button type="button" class="calc-variant" aria-pressed="{{ and (eq $i $start) (eq $k $startTrim) }}"><span>{{ .name }}</span><span>{{ with .price }}{{ lang.FormatNumberCustom 0 . (print "- , " $c.thousandsSeparator) }}{{ $c.currency.gap }}{{ $c.currency.variant }}{{ else }}{{ $c.unavailableLabel }}{{ end }}</span></button>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      <div>
+        <h3 class="calc-step"><span aria-hidden="true">03</span><b>{{ $c.colorStepLabel }}</b></h3>
+        {{- with $c.colorsUnavailableNote }}
+        <p class="calc-note">{{ . | safeHTML }}</p>
+        {{- end }}
+        <div class="calc-renders">
+          {{- range $slot := slice 0 1 }}
+          <div class="calc-stack">
+            {{- $seen := slice }}
+            {{- range $renders }}
+              {{- $image := index .images $slot }}
+              {{- if not (in $seen $image.image) }}
+                {{- $seen = $seen | append $image.image }}
+                {{- $on := eq $image.image (index $first.images $slot) }}
+            <img{{ if $on }} class="is-active"{{ else }} aria-hidden="true"{{ end }} src="{{ $image.image }}" alt="{{ $image.imageAlt }}" width="900" height="610" loading="lazy">
+              {{- end }}
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+        {{- with $c.partners }}
+        <div class="calc-partners">
+          <p>{{ $c.partnersLabel }}</p>
+          <ul>
+            {{- range . }}
+            <li><img src="{{ .logo }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}" loading="lazy"></li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="calc-panel">
+      <div class="calc-hero">
+        <div class="calc-stack">
+          {{- $seen := slice }}
+          {{- range $heroes }}
+            {{- if not (in $seen .image) }}
+              {{- $seen = $seen | append .image }}
+          <img{{ if eq .image $first.hero }} class="is-active"{{ else }} aria-hidden="true"{{ end }} src="{{ .image }}" alt="{{ .imageAlt }}" width="1400" height="654" loading="lazy">
+            {{- end }}
+          {{- end }}
+        </div>
+        {{- range $i, $m := $c.models }}
+        <div class="calc-name"{{ if ne $i $start }} hidden{{ end }}>
+          {{- with .nameImage }}
+          {{- $ratio := split .aspectRatio "/" }}
+          <img class="calc-lockup{{ if .whiten }} is-white{{ end }}" src="{{ .image }}" alt="{{ .imageAlt }}" width="{{ index $ratio 0 }}" height="{{ index $ratio 1 }}" data-width="{{ .width }}" loading="lazy">
+          {{- else }}
+          <p>{{ .name }}</p>
+          {{- end }}
+          {{- range $k, $v := .variants }}
+            {{- with .badge }}
+          <img class="calc-badge" src="{{ .image }}" alt="{{ .imageAlt }}" width="293" height="71" data-variant="{{ $k }}" loading="lazy"{{ if ne $k (cond (eq $i $start) $startTrim 0) }} hidden{{ end }}>
+            {{- end }}
+          {{- end }}
+        </div>
+        {{- end }}
+        <p class="calc-price"></p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-programmes" role="group" aria-label="{{ $c.title | plainify }}">
+          {{- range $i, $p := $c.programmes }}
+          <button type="button" data-programme="{{ .id }}" aria-pressed="{{ eq $i 0 }}">{{ .label | safeHTML }}</button>
+          {{- end }}
+        </div>
+        <div class="calc-selects">
+          <div class="calc-select" data-select="bank" data-label="{{ $c.bankLabel }}"></div>
+          <div class="calc-select" data-select="condition" data-label="{{ $c.conditionLabel }}"></div>
+          <p class="calc-legal" role="status" data-legal-note data-text="{{ $c.legalNote }}" hidden></p>
+        </div>
+        {{- range slice (dict "name" "down" "label" $c.downPaymentLabel) (dict "name" "term" "label" $c.loanTermLabel) }}
+        <div class="calc-slider" data-slider="{{ .name }}">
+          <p class="calc-slider-head"><span>{{ .label | safeHTML }}</span><span class="calc-slider-value"></span></p>
+          <input class="calc-range" type="range" aria-label="{{ .label | plainify }}" min="0" max="1" step="1" value="1">
+          <p class="calc-scale"><span></span><span></span></p>
+        </div>
+        {{- end }}
+        <div class="calc-result">
+          <p class="calc-result-head"><span id="calc-monthly-label">{{ $c.monthlyPaymentLabel | safeHTML }}</span>{{ with $c.insuranceNote }}<span>{{ . | safeHTML }}</span>{{ end }}</p>
+          <p class="calc-monthly" role="status" aria-labelledby="calc-monthly-label"></p>
+          <p class="calc-price-note calc-footnote">{{ with $c.insuranceDetail }}<span class="red" aria-hidden="true">*</span> {{ . | safeHTML }} {{ end }}{{ $c.vehiclePriceNote | safeHTML }}</p>
+          <dl class="calc-metrics">
+            {{- range slice (dict "name" "price" "label" $c.vehiclePriceLabel) (dict "name" "rate" "label" $c.rateLabel) (dict "name" "loan" "label" $c.loanAmountLabel) }}
+            <div><dt>{{ .label | safeHTML }}</dt><dd data-metric="{{ .name }}"></dd></div>
+            {{- end }}
+          </dl>
+        </div>
+        <div class="calc-ctas">
+          {{- range $i, $cta := $c.ctas }}
+          <button type="button" class="btn{{ if $i }} btn--outline{{ end }}" data-dialog="{{ index (dict "contactUs" "contact-us" "testDrive" "test-drive" "consultation" "consultation" "serviceBooking" "service-booking") .action }}"{{ with .modalTitle }} data-title="{{ . }}"{{ end }}{{ with .modalButtonText }} data-submit="{{ . }}"{{ end }} data-source-form="dealer.model.calculator" data-payload="{{ $.model.ticket | jsonify }}"><span>{{ .text }}</span></button>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,99 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/general-inquiry?production=true",
+    "extraPayload": {
+      "generalTicketType": "GeneralInquiry",
+      "message": "Request a consultation"
+    },
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "tk": {
+        "Form submitted successfully.": "Haýyşyňyz üstünlikli ugradyldy."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "phone": true,
+    "companyBranchId": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "name": "companyBranchId",
+      "branchApi": "https://identity-functions-adp.azurewebsites.net/api/website/company-branch?companyType=RetailerOrDealer&dropDownMode=true&countryId=yJAZe",
+      "localization": {
+        "en": {
+          "label": "Choose a dealer",
+          "placeholder": "Choose a dealer",
+          "require": "Dealer is required"
+        },
+        "ru": {
+          "label": "Выбор дилера",
+          "placeholder": "Выбор дилера",
+          "require": "Требуется дилер"
+        },
+        "tk": {
+          "label": "Diler saýlamak",
+          "placeholder": "Diler saýlamak",
+          "require": "Diler talap edilýär"
+        }
+      }
+    },
+    {
+      "name": "name",
+      "localization": {
+        "en": {
+          "label": "Full name",
+          "placeholder": "Full name",
+          "require": "Full name is required",
+          "format": "Proper full name is required"
+        },
+        "ru": {
+          "label": "ФИО",
+          "placeholder": "ФИО",
+          "require": "Ф.И.О имя обязательно",
+          "format": "Введите корректное имя."
+        },
+        "tk": {
+          "label": "Doly adyňyz",
+          "placeholder": "Doly adyňyz",
+          "require": "Doly adyňyz hökmany",
+          "format": "Dogry ady giriziň."
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "countryCode": "TM",
+      "localization": {
+        "en": {
+          "label": "Phone number",
+          "placeholder": "Phone number",
+          "require": "Phone number is required",
+          "format": "Phone number format is invalid"
+        },
+        "ru": {
+          "label": "Номер телефона",
+          "placeholder": "Номер телефона",
+          "require": "Номер телефона обязателен.",
+          "format": "Неверный формат номера телефона"
+        },
+        "tk": {
+          "label": "Telefon belgisi",
+          "placeholder": "Telefon belgisi",
+          "require": "Telefon belgisi hökmany.",
+          "format": "Telefon belgisiniň formaty nädogry"
+        }
+      }
+    }
+  ]
+}

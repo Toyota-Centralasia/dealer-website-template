@@ -1,0 +1,160 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/general-inquiry?production=true",
+    "extraPayload": {
+      "generalTicketType": "GeneralInquiry"
+    },
+    "truncatedFields": {
+      "name": [
+        "name",
+        " ",
+        "lastName"
+      ],
+      "lastName": "lastName"
+    },
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "tg": {
+        "Form submitted successfully.": "Дархости шумо бомуваффақият фиристода шуд."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "phone": true,
+    "lastName": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "tag": "div",
+      "id": "inputs_2_col_wrapper",
+      "children": [
+        {
+          "name": "name",
+          "localization": {
+            "en": {
+              "label": "First name",
+              "placeholder": "First name",
+              "require": "First name is required",
+              "format": "Proper first name is required"
+            },
+            "ru": {
+              "label": "Имя",
+              "placeholder": "Имя",
+              "require": "Требуется имя",
+              "format": "Требуется правильное имя"
+            },
+            "tg": {
+              "label": "Ном",
+              "placeholder": "Ном",
+              "require": "Ном лозим аст",
+              "format": "Номи дуруст лозим аст"
+            }
+          }
+        },
+        {
+          "name": "lastName",
+          "localization": {
+            "en": {
+              "label": "Last name",
+              "placeholder": "Last name",
+              "require": "Last name is required",
+              "format": "Proper last name is required"
+            },
+            "ru": {
+              "label": "Фамилия",
+              "placeholder": "Фамилия",
+              "require": "Требуется фамилия",
+              "format": "Требуется правильная фамилия"
+            },
+            "tg": {
+              "label": "Насаб",
+              "placeholder": "Насаб",
+              "require": "Насаб лозим аст",
+              "format": "Насаби дуруст лозим аст"
+            }
+          }
+        },
+        {
+          "name": "email",
+          "localization": {
+            "en": {
+              "label": "Email address",
+              "placeholder": "Email address",
+              "format": "Must be a valid email",
+              "require": "Email is required"
+            },
+            "ru": {
+              "label": "Адрес электронной почты",
+              "placeholder": "Адрес электронной почты",
+              "format": "Должен быть действительный адрес электронной почты",
+              "require": "Адрес электронной почты обязателен"
+            },
+            "tg": {
+              "label": "Суроғаи почтаи электронӣ",
+              "placeholder": "Суроғаи почтаи электронӣ",
+              "format": "Суроғаи почтаи электронӣ бояд дуруст бошад",
+              "require": "Суроғаи почтаи электронӣ ҳатмист"
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "countryCode": "TJ",
+          "localization": {
+            "en": {
+              "label": "Phone number",
+              "placeholder": "Phone number",
+              "require": "Phone number is required",
+              "format": "Phone number format is invalid"
+            },
+            "ru": {
+              "label": "Номер телефона",
+              "placeholder": "Номер телефона",
+              "require": "Номер телефона обязателен.",
+              "format": "Неверный формат номера телефона"
+            },
+            "tg": {
+              "label": "Рақами телефон",
+              "placeholder": "Рақами телефон",
+              "require": "Рақами телефон ҳатмист.",
+              "format": "Формати рақами телефон нодуруст аст"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "localization": {
+        "en": {
+          "label": "Message",
+          "placeholder": "Leave a comment...",
+          "format": "Must be 10 characters or more",
+          "require": "Message is required"
+        },
+        "ru": {
+          "label": "Сообщение",
+          "placeholder": "Оставить комментарий...",
+          "format": "Должно быть 10 символов или более",
+          "require": "Сообщение обязательно"
+        },
+        "tg": {
+          "label": "Паём",
+          "placeholder": "Шарҳ гузоред...",
+          "format": "Бояд 10 аломат ё зиёдтар бошад",
+          "require": "Паём ҳатмист"
+        }
+      }
+    }
+  ]
+}

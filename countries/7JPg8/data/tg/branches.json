@@ -1,0 +1,24 @@
+{
+  "flag": "https://media.toyota-centralasia.com/dealer-websites/taj-motors/site/tj-flag.avif",
+  "flagAlt": "Парчами Тоҷикистон",
+  "fallbackImage": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/hero.avif",
+  "branchImageAlt": "Маркази дилерии {branch} — намои автосалон",
+  "fallbackCardDescription": "Дилери расмии Toyota — фурӯши автомобилҳо, хизматрасонии сервисӣ ва қисмҳои эҳтиётии аслӣ.",
+  "zoom": 13,
+  "mapLabel": "Харита",
+  "tabsLabel": "Марказҳои дилерӣ",
+  "emptyValue": "---",
+  "detailLabels": {
+    "address": "Суроға:",
+    "phone": "Телефон:",
+    "email": "Email:",
+    "workingHours": "Вақти кор:"
+  },
+  "directionsText": "Масир сохтан",
+  "cta": {
+    "text": "Тамос бо дилер",
+    "modalTitle": "Тамос бо дилер",
+    "modalButtonText": "Фиристодани дархост"
+  },
+  "cartoKey": "cb1_31lf_1_826a3542417d4a2bd8a95890"
+}

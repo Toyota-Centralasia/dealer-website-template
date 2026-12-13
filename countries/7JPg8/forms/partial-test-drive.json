@@ -1,0 +1,73 @@
+{
+  "data": {
+    "brandId": "bArLe",
+    "recaptchaKey": "6LfOQ4MrAAAAAHFQjNO9OknYKpfgTp6LfphdyMzV",
+    "requestUrl": "https://tickets-functions-adp.azurewebsites.net/api/website/test-drive?production=true",
+    "localization": {
+      "en": {
+        "Form submitted successfully.": "Your request has been submitted successfully."
+      },
+      "ru": {
+        "Form submitted successfully.": "Ваш запрос успешно отправлен."
+      },
+      "tg": {
+        "Form submitted successfully.": "Дархости шумо бомуваффақият фиристода шуд."
+      }
+    }
+  },
+  "requiredContext": {
+    "name": true,
+    "phone": true
+  },
+  "tag": "div",
+  "id": "container",
+  "children": [
+    {
+      "name": "name",
+      "localization": {
+        "en": {
+          "label": "Full name",
+          "placeholder": "Full name",
+          "require": "Full name is required",
+          "format": "Proper full name is required"
+        },
+        "ru": {
+          "label": "ФИО",
+          "placeholder": "ФИО",
+          "require": "Ф.И.О имя обязательно",
+          "format": "Введите корректное имя."
+        },
+        "tg": {
+          "label": "Ном ва насаб",
+          "placeholder": "Ном ва насаб",
+          "require": "Ном ва насаб ҳатмист",
+          "format": "Номи дурустро ворид кунед."
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "countryCode": "TJ",
+      "localization": {
+        "en": {
+          "label": "Phone number",
+          "placeholder": "Phone number",
+          "require": "Phone number is required",
+          "format": "Phone number format is invalid"
+        },
+        "ru": {
+          "label": "Номер телефона",
+          "placeholder": "Номер телефона",
+          "require": "Номер телефона обязателен.",
+          "format": "Неверный формат номера телефона"
+        },
+        "tg": {
+          "label": "Рақами телефон",
+          "placeholder": "Рақами телефон",
+          "require": "Рақами телефон ҳатмист.",
+          "format": "Формати рақами телефон нодуруст аст"
+        }
+      }
+    }
+  ]
+}

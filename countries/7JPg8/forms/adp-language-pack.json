@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "languages": {
+    "tg": {
+      "direction": "ltr",
+      "weekStartsOn": 1,
+      "numerals": "latn"
+    }
+  },
+  "strings": {
+    "global": {
+      "tg": {
+        "lang": "tg",
+        "direction": "ltr",
+        "language": "тоҷикӣ",
+        "noData": "Маълумот нест.",
+        "noRecords": "Сабт нест",
+        "notInRecords": "Дар сабтҳои дистрибютор нест"
+      }
+    },
+    "errors": {
+      "tg": {
+        "invalidVin": "VIN нодуруст аст",
+        "noPartsFound": "Қисмҳои эҳтиётӣ ёфт нашуданд",
+        "noBaseUrl": "Суроға нишон дода нашудааст",
+        "vinNumberRequired": "VIN-ро ворид кардан ҳатмист",
+        "noServiceAvailable": "Хизмат дастрас нест",
+        "wrongResponseFormat": "Формати ҷавоб нодуруст аст",
+        "partNumberRequired": "Рақами қисми эҳтиётиро ворид кардан ҳатмист",
+        "wrongFormStructure": "Сохтори шакл нодуруст аст.",
+        "wildCard": "Хатои ғайричашмдошт рух дод. Лутфан баъдтар дубора кӯшиш кунед.",
+        "requestFailedPleaseTryAgainLater": "Дархост иҷро нашуд. Лутфан баъдтар дубора кӯшиш кунед."
+      }
+    },
+    "forms": {
+      "tg": {
+        "close": "Пӯшидан",
+        "submit": "Фиристодан",
+        "reCaptchaIsRequired": "Captcha ҳатмист",
+        "noSelectOptions": "Интихоб нест.",
+        "inputValueIsIncorrect": "Қимати майдон нодуруст аст.",
+        "errors": {
+          "wildCard": "Хатои ғайричашмдошт рух дод. Лутфан баъдтар дубора кӯшиш кунед."
+        }
+      }
+    },
+    "general": {
+      "tg": {
+        "close": "Пӯшидан",
+        "submit": "Фиристодан",
+        "formSubmittedSuccessfully": "Дархост фиристода шуд."
+      }
+    },
+    "popover": {
+      "tg": {
+        "dialog": "Равзана",
+        "search": "Ҷустуҷӯ"
+      }
+    },
+    "calendar": {
+      "tg": {
+        "calendar": "Тақвим",
+        "previousMonth": "Моҳи гузашта",
+        "nextMonth": "Моҳи оянда",
+        "today": "Имрӯз",
+        "chooseMonth": "Моҳро интихоб кунед",
+        "chooseYear": "Солро интихоб кунед",
+        "previousYear": "Соли гузашта",
+        "nextYear": "Соли оянда",
+        "previousYears": "12 соли гузашта",
+        "nextYears": "12 соли оянда",
+        "dateLabel": "{weekday}, {day} {month}, {year}",
+        "months": [
+          "Январ",
+          "Феврал",
+          "Март",
+          "Апрел",
+          "Май",
+          "Июн",
+          "Июл",
+          "Август",
+          "Сентябр",
+          "Октябр",
+          "Ноябр",
+          "Декабр"
+        ],
+        "monthsInDate": [
+          "январ",
+          "феврал",
+          "март",
+          "апрел",
+          "май",
+          "июн",
+          "июл",
+          "август",
+          "сентябр",
+          "октябр",
+          "ноябр",
+          "декабр"
+        ],
+        "weekdays": [
+          "Якшанбе",
+          "Душанбе",
+          "Сешанбе",
+          "Чоршанбе",
+          "Панҷшанбе",
+          "Ҷумъа",
+          "Шанбе"
+        ],
+        "weekdaysShort": ["Яш", "Дш", "Сш", "Чш", "Пш", "Ҷм", "Шб"],
+        "weekdaysNarrow": ["Я", "Д", "С", "Ч", "П", "Ҷ", "Ш"]
+      }
+    },
+    "input": {
+      "tg": {
+        "chooseDate": "Санаро интихоб кунед",
+        "changeDate": "Тағйир додани сана, {date}",
+        "clear": "Тоза кардан",
+        "invalid": "Санаро дар шакли {format} ворид кунед",
+        "tooEarly": "{date} ё санаи баъдтарро интихоб кунед",
+        "tooLate": "{date} ё санаи пештарро интихоб кунед",
+        "unavailable": "Санаи {date}-ро интихоб кардан мумкин нест",
+        "day": "р",
+        "month": "м",
+        "year": "с",
+        "open": "Кушодан",
+        "required": "Ин майдон ҳатмист"
+      }
+    },
+    "booking": {
+      "tg": {
+        "times": "Вақтҳо",
+        "noTimes": "Дар ин рӯз вақти холӣ нест",
+        "loadingTimes": "Вақтҳо бор шуда истодаанд…",
+        "timesCount": "{count} вақти холӣ",
+        "am": "AM",
+        "pm": "PM",
+        "bookingCalendar": "Сана ва вақт",
+        "idle": "Аввал дилерро интихоб кунед",
+        "loading": "Рӯзҳои холӣ бор шуда истодаанд…",
+        "empty": "Дар ин дилер вақти холӣ нест",
+        "error": "Вақтҳои холиро бор кардан нашуд",
+        "retry": "Дубора кӯшиш кардан",
+        "pickDay": "Рӯзро интихоб кунед",
+        "pickTime": "Вақтро интихоб кунед",
+        "selected": "{date}, {time}",
+        "dayTimes": "Вақтҳои холӣ: {count}",
+        "required": "Сана ва вақтро интихоб кунед",
+        "changeDate": "Тағйир додани сана",
+        "dayTitle": "EEE, d MMM",
+        "monthsShort": [
+          "янв",
+          "фев",
+          "мар",
+          "апр",
+          "май",
+          "июн",
+          "июл",
+          "авг",
+          "сен",
+          "окт",
+          "ноя",
+          "дек"
+        ],
+        "timesOn": "Вақтҳо барои {date}",
+        "chooseSlot": "Сана ва вақтро интихоб кунед",
+        "labelFormat": "d MMM, HH:mm",
+        "branchUnavailable": "Сабти онлайн дар ин дилер дастрас нест",
+        "timesCountOne": "1 вақти холӣ",
+        "daySummary": "{count} · {from} – {to}",
+        "emptyTitle": "Вақти холӣ нест",
+        "days": "Рӯзро интихоб кунед",
+        "earlierDays": "Рӯзҳои пештар",
+        "laterDays": "Рӯзҳои баъдтар"
+      }
+    }
+  }
+}

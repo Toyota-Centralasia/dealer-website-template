@@ -1,0 +1,735 @@
+{
+  "id": "prices",
+  "title": "Нархҳо ва <span class=\"red\">молия</span>",
+  "modelStepLabel": "Моделро интихоб кунед",
+  "variantStepLabel": "Комплектатсияро интихоб кунед",
+  "colorStepLabel": "Намуди зоҳирӣ",
+  "bankLabel": "Бонки шарикро интихоб кунед",
+  "conditionLabel": "Шартҳои қарздиҳӣ",
+  "downPaymentLabel": "Пардохти аввалия:",
+  "loanTermLabel": "Муҳлати қарз:",
+  "monthsSuffix": "моҳ",
+  "minLabel": "min",
+  "maxLabel": "max",
+  "vehiclePriceLabel": "Арзиши автомобил",
+  "vehiclePriceNote": "Нархҳо, мавҷудият ва шартҳои маблағгузориро аз менеҷерони мо пурсед.",
+  "insuranceNote": "",
+  "rateLabel": "Меъёри солонаи фоиз",
+  "loanAmountLabel": "Маблағи қарз",
+  "monthlyPaymentLabel": "Пардохти ҳармоҳа",
+  "unavailableLabel": "бо дархост",
+  "currency": {
+    "variant": "USD",
+    "headline": "USD",
+    "metric": "USD",
+    "gap": " "
+  },
+  "thousandsSeparator": ",",
+  "colorsUnavailable": true,
+  "colorsUnavailableNote": "Намоиши пеш ва ақиб барои шиносоӣ бо тарҳи модел.",
+  "initialModelIndex": 1,
+  "thumbnailAspectRatio": "366/483",
+  "programmes": [
+    {
+      "id": "installment",
+      "label": "Пардохти қисм-қисм",
+      "defaults": {
+        "downPaymentPercent": 60,
+        "termMonths": 12
+      }
+    },
+    {
+      "id": "credit",
+      "label": "Автокредит",
+      "defaults": {
+        "downPaymentPercent": 45,
+        "termMonths": 36
+      }
+    }
+  ],
+  "banks": [],
+  "partnersLabel": "Шарикони барнома",
+  "partners": [],
+  "conditions": [],
+  "ctas": [
+    {
+      "action": "contactUs",
+      "text": "Бо мо тамос гиред",
+      "modalTitle": "Бо мо тамос гиред",
+      "modalButtonText": "Фиристодан"
+    }
+  ],
+  "models": [
+    {
+      "name": "Camry",
+      "subLabel": "Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-camry-portrait.avif",
+        "imageAlt": "Toyota Camry Hybrid аз пеш дар заминаи тира"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-camry.avif",
+        "imageAlt": "Toyota Camry Hybrid",
+        "aspectRatio": "1344/212",
+        "width": "46%"
+      },
+      "variants": [
+        {
+          "name": "Престиж Гибрид",
+          "price": null,
+          "voltsTrimCode": "AXVH80L-AEXGBV-H1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-camry.avif",
+            "imageAlt": "Toyota Camry Hybrid-и сафед дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-front.avif",
+              "imageAlt": "Toyota Camry Hybrid Престиж Гибрид, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/camry-prestige-hybrid-rear.avif",
+              "imageAlt": "Toyota Camry Hybrid Престиж Гибрид, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RAV4",
+      "subLabel": "Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-rav4-portrait.avif",
+        "imageAlt": "Toyota RAV4 Hybrid аз пеш дар заминаи тира"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/lockup-rav4.svg",
+        "imageAlt": "Toyota RAV4",
+        "aspectRatio": "294/16",
+        "width": "40%",
+        "whiten": true
+      },
+      "variants": [
+        {
+          "name": "Премиум Гибрид",
+          "price": null,
+          "voltsTrimCode": "AXAL64L-ANXGB-40",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/hero-rav4.avif",
+            "imageAlt": "Toyota RAV4 Hybrid-и сафед дар кӯчаи шаҳр"
+          },
+          "badge": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/hev-light.avif",
+            "imageAlt": "HEV"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-front.avif",
+              "imageAlt": "Toyota RAV4 Hybrid Премиум Гибрид, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-rear.avif",
+              "imageAlt": "Toyota RAV4 Hybrid Премиум Гибрид, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prado",
+      "subLabel": "PETROL",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-prado-portrait.avif",
+        "imageAlt": "Toyota Land Cruiser Prado 250 аз пеш дар заминаи тира"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-prado.avif",
+        "imageAlt": "Toyota Land Cruiser Prado",
+        "aspectRatio": "1344/136",
+        "width": "50%"
+      },
+      "variants": [
+        {
+          "name": "Адванс",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZAZX-A0",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toyota Land Cruiser Prado 250 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Адванс, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-advance-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Адванс, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Комфорт",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZRZX-R0",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toyota Land Cruiser Prado 250 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Комфорт, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-comfort-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Комфорт, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Престиж",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZAZX-D3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toyota Land Cruiser Prado 250 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Престиж, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-prestige-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Престиж, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Люкс",
+          "price": null,
+          "voltsTrimCode": "TJA250L-GNZLZX-L1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toyota Land Cruiser Prado 250 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Люкс, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Люкс, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Land Cruiser 300",
+      "subLabel": "Petrol/Hybrid",
+      "thumbnail": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/model-land-cruiser-300-portrait.avif",
+        "imageAlt": "Toyota Land Cruiser 300 аз пеш дар заминаи тира"
+      },
+      "nameImage": {
+        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
+        "imageAlt": "Toyota Land Cruiser 300 Hybrid",
+        "aspectRatio": "1273/218",
+        "width": "44%"
+      },
+      "variants": [
+        {
+          "name": "Элеганс",
+          "price": null,
+          "voltsTrimCode": "GRJ300L-GNTAKV-A3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Элеганс, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-elegance-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Элеганс, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Престиж",
+          "price": null,
+          "voltsTrimCode": "GRJ300L-GNTVKV-V7",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Престиж, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-prestige-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Престиж, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Люкс",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GNUVZW-X1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Люкс, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Люкс, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "GR Sport",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GMUSZW-G2",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 GR Sport, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-gr-sport-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 GR Sport, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Премиум",
+          "price": null,
+          "voltsTrimCode": "VJA300L-GMUZZW-Z3",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Премиум, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-premium-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Премиум, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        },
+        {
+          "name": "Гибрид",
+          "price": null,
+          "voltsTrimCode": "VJH300L-GNVZZV-M1",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 дар кӯчаи шаҳр"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-front.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Гибрид, аз пеш дар се чоряк"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lc300-hybrid-rear.avif",
+              "imageAlt": "Toyota Land Cruiser 300 Гибрид, аз қафо дар се чоряк"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Хокистарии металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Сурхи торики мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Сафеди қиматбаҳо",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Сиёҳи мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Кабуди торики мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Нуқрагини металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insuranceDetail": "",
+  "legalNote": "Автокредит барои шахсони ҳуқуқӣ танҳо бо доллари ИМА (USD) дода мешавад."
+}

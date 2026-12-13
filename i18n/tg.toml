@@ -1,0 +1,52 @@
+# Menus
+nav_home = "Саҳифаи асосӣ"
+nav_models = "Моделҳо"
+nav_choose_model = "Интихоби модел"
+nav_promotions = "Аксияҳо"
+nav_service = "Хизматрасонӣ"
+nav_about = "Дар бораи дилер"
+nav_contacts = "Тамос"
+nav_links = "Пайвандҳо"
+nav_legal = "Маълумоти ҳуқуқӣ"
+nav_privacy = "Сиёсати махфият"
+
+# Footer
+mission_title = "Рисолати мо"
+mission_text = "Рисолати мо — тавассути навоварӣ, сифат ва рушди устувор таъмин намудани озодии ҳаракат ва фароҳам овардани беҳтарин шароит барои зиндагӣ."
+contact_us = "Бо мо тамос гиред"
+phone_label = "Занг:"
+email_label = "Email:"
+address_label = "Суроға:"
+call_me = "Фармоиши занг"
+follow_us = "Моро пайгирӣ кунед"
+copyright = "Toyota Central Asia. Ҳар гуна истифодаи маводҳо бе розигии ширкат манъ аст"
+
+# Form dialogs
+contact_title = "Машварат гирифтан"
+contact_submit = "Дархост гузоштан"
+test_drive_title = "Тест-драйвро брон кардан"
+service_title = "Ба сервиси Toyota сабти ном кунед"
+consultation_title = "Машварат гирифтан"
+submit = "Фиристодан"
+book_now = "Сабти ном"
+
+# Buttons and labels
+open_menu = "Кушодани меню"
+close_menu = "Пӯшидани меню"
+skip = "Гузаштан ба мундариҷа"
+pause = "Боздоштан"
+play = "Идома додан"
+loading = "Бор шуда истодааст"
+close = "Пӯшидан"
+back = "Ба қафо"
+forward = "Ба пеш"
+slide = "Слайд"
+photo = "Суратҳо"
+zoom_in = "Калон кардан"
+zoom_out = "Хурд кардан"
+language = "Забон"
+site_sections = "Бахшҳои сайт"
+home_link = "ба саҳифаи асосӣ"
+
+# The line under every form's button
+form_consent = 'Бо фиристодани дархост шумо ба коркарди маълумоти шахсӣ мувофиқи <a href="/tg/privacy-policy">Сиёсати махфият</a> розӣ мешавед.'

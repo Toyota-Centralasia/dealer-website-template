@@ -1,0 +1,24 @@
+# Toyota Beyik Yüpek Yoly: what only the template's owners may change.
+baseURL = "https://byy.toyota-centralasia.com/"
+title = "Toyota Beyik Yüpek Yoly"
+defaultContentLanguage = "ru"
+[languages.ru]
+label = "Русский"
+locale = "ru-RU"
+weight = 1
+[languages.tk]
+label = "Türkmençe"
+locale = "tk-TM"
+weight = 2
+
+[params]
+# The site's id on every Tickets request.
+id = "byy"
+# Kept out of search engines until launch.
+noindex = true
+# Identity's country of this dealer: scopes the VOLTS models this site lists.
+countryId = "yJAZe"
+# Identity's company: its branches are the site's showrooms, and the only ones the forms offer.
+companyId = "gAXDA"
+# This dealer's folder in the media storage; the design's own pictures (logo, flags, icons, share image) are there.
+media = "https://media.toyota-centralasia.com/dealer-websites/byy/"

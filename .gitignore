@@ -1,0 +1,5 @@
+.build/
+local/
+.nib/
+.claude/settings.local.json
+.hugo_build.lock

@@ -1,0 +1,46 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { [ -d .dealer-website-template/.git ] || git clone -q https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template; } && node .dealer-website-template/scripts/sync.mjs --fresh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { [ -d .dealer-website-template/.git ] || git clone -q https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template; } && node .dealer-website-template/scripts/sync.mjs"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node .dealer-website-template/scripts/guard.mjs"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node .dealer-website-template/scripts/guard.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
