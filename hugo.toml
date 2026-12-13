@@ -35,6 +35,11 @@ legal = [
   { identifier = "privacy", pageRef = "/privacy-policy", weight = 2 },
 ]
 
+# The design's own pictures (the 404 picture, the quotation mark, the history's line, the contact icons), the same for every dealer.
+# They were first uploaded to Toyota Royal Motors' media folder, and the storage never moves a file.
+[params]
+design = "https://media.toyota-centralasia.com/dealer-websites/royal-motors/"
+
 # Hugo 0.162 and newer refuse HTML content files unless allowed here; the template's own model pages are HTML.
 [security]
 allowContent = ['! ^text/org$']

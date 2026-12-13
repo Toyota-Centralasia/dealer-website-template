@@ -1,4 +1,4 @@
-{{- /* VOLTS: every model as a card, sorted by price and narrowed by the page's finder (the form [data-finder]). Write {{< model-grid >}} inside a section with data-grid. Its labels, spec rows and the finder's filters are in data/<language>/models.json. */ -}}
+{{- /* VOLTS: every model as a card, sorted by price and narrowed by the page's finder (the form [data-finder]). Its labels, spec rows and the finder's filters are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 <div class="grid-sort">
   <button class="btn btn--squeeze" type="button" data-sort="asc" aria-pressed="true" aria-label="{{ $c.grid.sortAscendingLabel }}"><span>{{ $c.grid.sortAscendingText }}</span>{{ partial "icons/bars-up.html" . }}</button>
@@ -6,7 +6,7 @@
   <button class="grid-reset" type="button" data-reset hidden>{{ $c.grid.resetText }}</button>
 </div>
 <ul class="model-grid">
-  {{- range partialCached "data/models.html" .Page }}
+  {{- range partialCached "data/models.html" .page }}
   {{- $m := . }}
   {{- $specs := partial "data/trim-specs.html" .base }}
   {{- $tags := slice }}

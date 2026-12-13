@@ -1,8 +1,8 @@
-{{- /* VOLTS: the models named, each with its type, price and fuel: {{< model-bestsellers "land-cruiser-300" "rav4-hev" >}}. One VOLTS no longer lists is left out. Its labels are in data/<language>/models.json. */ -}}
+{{- /* VOLTS: the models a page names (models), each with its type, price and fuel. One VOLTS no longer lists is left out. Its labels are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
-{{- $models := partialCached "data/models.html" .Page -}}
+{{- $models := partialCached "data/models.html" .page -}}
 <ul class="hits">
-  {{- range .Params }}
+  {{- range .models }}
   {{- with index (where $models "slug" .) 0 }}
   {{- $specs := partial "data/trim-specs.html" .base }}
   <li class="hit">

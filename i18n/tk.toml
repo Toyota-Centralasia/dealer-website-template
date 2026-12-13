@@ -50,3 +50,17 @@ home_link = "baş sahypa"
 
 # The line under every form's button
 form_consent = 'Arza iberip, <a href="/tk/privacy-policy">Gizlinlik syýasatyna</a> laýyklykda şahsy maglumatlaryňyzyň işlenmegine razylyk berýärsiňiz.'
+
+# The words a screen reader says for a page's carousels and their slides.
+carousel_role = "karusel"
+slide_role = "slaýd"
+
+# The arrows of a photo viewer, of a row of products and of the history, and the word after a year.
+previous_photo = "Öňki surat"
+next_photo = "Indiki surat"
+previous_products = "Öňki harytlar"
+next_products = "Indiki harytlar"
+previous_event = "Öňki waka"
+next_event = "Indiki waka"
+event = "Waka"
+year = "ýyl"

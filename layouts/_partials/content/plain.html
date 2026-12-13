@@ -1,0 +1,2 @@
+{{- /* A dealer's text without its markup, for a label a screen reader says. */ -}}
+{{- return (replaceRE `\\([\\*\[])` "$1" (replaceRE `(^|[^\\])\*+` "$1" (replaceRE `\[([^\]]+)\]\([^)]*\)\^?` "$1" (replace (string .) "\n" " ")))) -}}

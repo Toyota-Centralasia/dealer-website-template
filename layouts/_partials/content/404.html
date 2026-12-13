@@ -1,0 +1,7 @@
+{{- $n := .Params.notfound -}}
+<section id="not-found" class="not-found flush-bottom">
+  <img class="not-found-img" src="{{ site.Params.design }}site/404.avif" alt="" width="1733" height="716">
+  <h1>{{ partial "content/text.html" $n.title }}</h1>
+  <p>{{ partial "content/text.html" $n.text }}</p>
+  <a class="btn" href="{{ relLangURL "" }}">{{ partial "content/text.html" $n.button }}</a>
+</section>

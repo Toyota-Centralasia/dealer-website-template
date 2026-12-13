@@ -16,7 +16,7 @@ labels, forms, live data (VOLTS and Identity) and where the website is published
 ## How a dealer's website is built
 
 `node scripts/build.mjs <dealer repo> --site <site>` writes a Hugo config whose mounts take only these from the dealer repo:
-`content/*.md` (no HTML, no Hugo code), `dealer.yaml` (as `data/dealer.yaml`) and, on a computer, `media/` for the preview.
+`content/*.md` (data only: the build stops at HTML or at text after the data), `dealer.yaml` (as `data/dealer.yaml`) and, on a computer, `media/` for the preview.
 Everything else comes from here. On Cloudflare the dealer comes from the Worker's `DEALER` build variable, never from the dealer repo.
 
 | On Cloudflare (each dealer's Worker, connected to its dealer repo) | |
@@ -35,35 +35,37 @@ Not tried on Cloudflare yet.
 | `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and keeps it at GitHub's `main`, in the background |
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
-| `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures left out) |
-| `node scripts/split.mjs <Dealer-Websites folder> <site> <dealer repo folder>` | For the move: makes a dealer repo's content from its folder in the old repo |
+| `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
+| `node scripts/split.mjs <Dealer-Websites folder> <site> <dealer repo folder>` | For the move: makes a dealer repo from its folder in the old repo: its pages as data, `dealer.yaml`, and the files in `dealer/files/` |
 
-`--html` takes pages still written as HTML, while the pages move to data.
+## Pages as data
+
+A dealer's page is data only: `content/<page>.<language>.md` with its texts, pictures, buttons and lists between the `---` lines.
+The layout for each page, `layouts/_partials/content/<page>.html`, writes all of its HTML; `text.html`, `button.html`, `blocks.html`,
+`image.html` and `picture.html` there draw the pieces every page shares. The live sections (models, branches) are the partials in
+`layouts/_partials/live/`. `dealer/AGENTS.md` tells a dealer's agent how a page is written.
+
+`scripts/split.mjs` takes an old page apart with `scripts/pages.mjs` (one function per page) and `scripts/html.mjs`. Every dealer
+was taken apart and built again, and compared with its build in the old repo (`scripts/compare.mjs`, which ignores white space and how
+a character is written): Royal Motors, A-Auto, Otto Motors and Taj Motors are the same page by page. Two differences are kept on
+purpose: BYY's Turkmen promotions banner button is now read out with the words it shows, and GU's flag beside its branches is
+BYY's copy of the same picture, as the flag is the country's.
+
+The design's own pictures (404, the quotation mark, the history's line, the contact icons) are linked from `params.design` in
+`hugo.toml`, where they were first uploaded.
 
 ## Status
 
 A test with one dealer, Toyota Royal Motors (`dealer-royal-motors`):
 
-- Done: the design moved here; the build and the local preview put a dealer's content into it; Royal Motors builds exactly as it did in
-  the old repo (every page compared); the dealer repo's sync keeps `.nib` and this template current.
-- Not done: the pages as data (they are still HTML), the schema check, the media command and the send for dealer repos, the publisher
-  that uploads media and merges, the release Action, Cloudflare.
+- Done: the design moved here; the pages are data, drawn by the template's layouts; the build and the local preview put a dealer's
+  content into the design and refuse anything that isn't data; every dealer's pages convert and build as before; the dealer repo's sync
+  keeps `.nib` and this template current.
+- Not done: a check of each page's fields, the media command and the send for dealer repos, the publisher that uploads media and
+  merges, the release Action, Cloudflare.
+- Planned: this design moves into the old `Dealer-Websites` repo, which is renamed to `dealer-website-template`; this repo is
+  then retired.
 
 ## Setting up a dealer's computer
 
-Give this to the dealer's AI agent (Claude Code, Codex, Cursor or another):
-
-```text
-Set up this computer to edit our Toyota dealer website with you.
-
-1. Install what is missing: Git, GitHub CLI (gh), Node.js 22 or newer, Hugo (extended, 0.158 or newer), ffmpeg and Ghostscript.
-   Use the computer's package manager (winget on Windows, Homebrew on macOS). Ask me to allow each install if you need to.
-2. If I have no GitHub account, walk me through making one at https://github.com/signup. I do the email check myself.
-3. Sign in: gh auth login --web. Then tell me my GitHub username and ask me to send it to the websites' admin, who invites me to
-   our dealer's repo. Wait until I say I have accepted the invitation in my email.
-4. Clone our dealer's repo into a folder named after it, in a folder for repos in my home folder:
-   gh repo clone Toyota-Centralasia/dealer-<our dealer> . The admin tells me the name.
-5. In that folder, run: git clone https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template
-   then node .dealer-website-template/scripts/sync.mjs, and read the files it names.
-6. Start the preview (node .dealer-website-template/scripts/preview.mjs) and show me our website.
-```
+Each dealer repo's README has the prompt to give the dealer's AI agent (`dealer/files/README.md`).

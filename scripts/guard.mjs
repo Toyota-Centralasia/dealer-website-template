@@ -5,8 +5,7 @@ import { relative, resolve } from 'node:path';
 import { run } from './lib.mjs';
 
 const repo = resolve(process.cwd());
-// HTML pages are allowed only while the pages move to data.
-const OPEN = [/^content\/.+\.md$/, /^content\/.+\.html$/, /^dealer\.yaml$/, /^media\//, /^temp\//];
+const OPEN = [/^content\/.+\.md$/, /^dealer\.yaml$/, /^media\//, /^temp\//];
 let event = {};
 try { event = JSON.parse(readFileSync(0, 'utf8')); } catch {}
 

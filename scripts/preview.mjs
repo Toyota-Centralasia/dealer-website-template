@@ -1,7 +1,7 @@
 // The local preview of one dealer's website: this design with the dealer's content, rebuilt on every change in either.
 //
-//   node scripts/preview.mjs <dealer repo> --site <site> [--html]          from the template
-//   node .dealer-website-template/scripts/preview.mjs [--html]             from a dealer repo
+//   node scripts/preview.mjs <dealer repo> --site <site>          from the template
+//   node .dealer-website-template/scripts/preview.mjs             from a dealer repo
 import { spawn } from 'node:child_process';
 import { basename, join, resolve } from 'node:path';
 import { prepare } from './build.mjs';
@@ -12,7 +12,7 @@ const option = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i 
 const repo = resolve(argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--site') || '.');
 // A dealer repo is named dealer-<site>; its own name is only a default here, the host never reads it.
 const site = option('--site') || basename(repo).replace(/^dealer-/, '');
-const { args } = prepare(site, repo, { html: argv.includes('--html') });
+const { args } = prepare(site, repo);
 
 async function free(port) {
   for (; port < 8340; port++) {

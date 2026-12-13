@@ -8,7 +8,11 @@
 <body data-site="{{ site.Params.id }}" data-company="{{ site.Params.companyId }}" data-texts="{{ $texts | jsonify }}">
 {{ partial "navigation.html" . }}
 <main id="main" tabindex="-1">
-{{ with .Params.part }}{{ partial . $ }}{{ else }}{{ .Content }}{{ end -}}
+{{- $name := "" }}
+{{- with .File }}{{ if eq .Ext "md" }}{{ $name = .Path | replaceRE `\\` "/" | replaceRE `\.[a-z]{2}\.md$` "" | replaceRE `(^|/)_index$` "" | default "home" }}{{ end }}{{ end }}
+{{ with .Params.part }}{{ partial . $ }}
+{{- else with $name }}{{ $part := print "content/" . ".html" }}{{ if templates.Exists (print "_partials/" $part) }}{{ partial $part $ }}{{ else }}{{ errorf "%s: the template has no layout for a page named %s" $.File.Path . }}{{ end }}
+{{- else }}{{ .Content }}{{ end -}}
 </main>
 {{ partial "footer.html" . }}
 </body>

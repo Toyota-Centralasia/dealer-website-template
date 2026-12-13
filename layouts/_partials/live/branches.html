@@ -1,6 +1,6 @@
-{{- /* Identity: this dealer's branches, on a map (a photo without coordinates) beside their details; the tabs change the branch. Write {{< branches >}} inside a section. Its labels are in data/<language>/branches.json. */ -}}
+{{- /* Identity: this dealer's branches, on a map (a photo without coordinates) beside their details; the tabs change the branch. Its labels are in data/<language>/branches.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "branches" -}}
-{{- $dealers := partialCached "data/dealers.html" .Page -}}
+{{- $dealers := partialCached "data/dealers.html" .page -}}
 {{- $labels := $c.detailLabels -}}
 <div class="dealer-grid" data-branches>
   {{- range $i, $d := $dealers }}

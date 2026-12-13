@@ -50,3 +50,17 @@ home_link = "boş sahifaga"
 
 # The line under every form's button
 form_consent = 'Arizani yuborib, Siz şaxsga doir ma’lumotlaringiz <a href="/uz/privacy-policy">Maxfiylik siyosati</a>ga muvofiq işlanişiga rozilik bildirasiz.'
+
+# The words a screen reader says for a page's carousels and their slides.
+carousel_role = "karusel"
+slide_role = "slayd"
+
+# The arrows of a photo viewer, of a row of products and of the history, and the word after a year.
+previous_photo = "Oldingi surat"
+next_photo = "Keyingi surat"
+previous_products = "Oldingi mahsulotlar"
+next_products = "Keyingi mahsulotlar"
+previous_event = "Oldingi voqea"
+next_event = "Keyingi voqea"
+event = "Voqea"
+year = "yil"

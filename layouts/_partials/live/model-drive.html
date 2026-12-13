@@ -1,12 +1,12 @@
 {{- /* VOLTS: every model, side on, driving right to left in an endless row (site.js, [data-drive]). Each car is the eighth showcase photo of
 its cheapest trim, the side view facing left; a model without one is left out. data/drive.json gives, by model, where its photo's wheels are
 ("x y r" in the photo's pixels) and how long the car is in the photo (span, pixels); with the length VOLTS gives (data-mm), the cars are drawn
-to scale. A model missing there drives at its photo's size with still wheels. Write {{< model-drive >}} where the row goes. */ -}}
+to scale. A model missing there drives at its photo's size with still wheels. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 {{- $drive := hugo.Data.drive | default dict -}}
 <div class="drive" data-drive>
   <div class="drive-track">
-    {{- range partialCached "data/models.html" .Page }}
+    {{- range partialCached "data/models.html" .page }}
     {{- $photos := slice }}{{ range .base.showcaseImages }}{{ $photos = $photos | append (replace .Url " " "%20") }}{{ end }}
     {{- if ge (len $photos) 8 }}
     {{- $d := index $drive .slug | default dict }}

@@ -50,3 +50,17 @@ home_link = "ба саҳифаи асосӣ"
 
 # The line under every form's button
 form_consent = 'Бо фиристодани дархост шумо ба коркарди маълумоти шахсӣ мувофиқи <a href="/tg/privacy-policy">Сиёсати махфият</a> розӣ мешавед.'
+
+# The words a screen reader says for a page's carousels and their slides.
+carousel_role = "карусел"
+slide_role = "слайд"
+
+# The arrows of a photo viewer, of a row of products and of the history, and the word after a year.
+previous_photo = "Сурати қаблӣ"
+next_photo = "Сурати навбатӣ"
+previous_products = "Молҳои қаблӣ"
+next_products = "Молҳои навбатӣ"
+previous_event = "Рӯйдоди қаблӣ"
+next_event = "Рӯйдоди навбатӣ"
+event = "Рӯйдоди"
+year = "сол"

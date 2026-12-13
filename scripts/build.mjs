@@ -1,14 +1,13 @@
 // Builds one dealer's website: this template's design with the dealer repo's content. The host runs it when it publishes, and
 // the preview and the check run it on a computer.
 //
-//   node scripts/build.mjs <dealer repo> --site <site> [--out <folder>] [--host] [--html]
+//   node scripts/build.mjs <dealer repo> --site <site> [--out <folder>] [--host]
 //
 // --host       on Cloudflare: refuses media that was never uploaded, and writes the Worker's config next to the pages.
-// --html       while a dealer moves over: also takes its pages written as HTML.
 // On Cloudflare the site comes from the DEALER variable of the Worker's build settings, never from the dealer repo, so a dealer
 // repo can't build itself as another dealer.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ACCOUNT, dealer, run, template, walk } from './lib.mjs';
 
@@ -16,12 +15,11 @@ const slash = (p) => p.replaceAll('\\', '/');
 
 // The dealer repo gives only its pages, its dealer.yaml and, on a computer, its media waiting to be sent. Everything else comes from
 // here, so nothing in a dealer repo can change the design, the live data or where the website is published.
-export function mounts(d, repo, { host = false, html = false } = {}) {
+export function mounts(d, repo, { host = false } = {}) {
   const t = (p) => slash(join(template, p));
   const r = (p) => slash(join(repo, p));
-  const pages = ['*.md', '**/*.md', ...(html ? ['*.html', '**/*.html'] : [])];
   const list = [
-    { source: r('content'), target: 'content', files: pages },
+    { source: r('content'), target: 'content', files: ['*.md', '**/*.md'] },
     { source: t('content'), target: 'content' },
     { source: t('layouts'), target: 'layouts' },
     { source: t('i18n'), target: 'i18n' },
@@ -37,6 +35,18 @@ export function mounts(d, repo, { host = false, html = false } = {}) {
 }
 
 export const work = (site) => join(template, '.build', site);
+
+// A page is its data and nothing else: the template's layout for it writes the HTML.
+function pagesAreData(repo) {
+  const wrong = [];
+  for (const file of walk(join(repo, 'content'))) {
+    const rel = slash(relative(repo, file));
+    if (!rel.endsWith('.md')) { wrong.push(`${rel} is not a page: pages are .md files`); continue; }
+    const body = readFileSync(file, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    if (body.trim()) wrong.push(`${rel} has text after its data; every word goes in the data between the --- lines`);
+  }
+  if (wrong.length) throw new Error(wrong.join('\n'));
+}
 
 // Addresses without a language go to the default one; Cloudflare reads _redirects, the local preview static/index.html.
 function addresses(d) {
@@ -72,6 +82,7 @@ export function prepare(site, repo, opts = {}) {
   const d = dealer(site);
   repo = resolve(repo);
   for (const need of ['content', 'dealer.yaml']) if (!existsSync(join(repo, need))) throw new Error(`${repo} is not a dealer repo: it has no ${need}`);
+  pagesAreData(repo);
   const dir = work(site);
   mkdirSync(join(dir, 'static'), { recursive: true });
   for (const [name, text] of Object.entries(addresses(d))) writeFileSync(join(dir, 'static', name), text);
@@ -80,8 +91,8 @@ export function prepare(site, repo, opts = {}) {
   return { d, dir, args: ['--source', template, '--config', config, '--noBuildLock', '--cacheDir', join(template, '.build', 'cache', site)] };
 }
 
-export function build(site, repo, { out, host = false, html = false } = {}) {
-  const { d, dir, args } = prepare(site, repo, { host, html });
+export function build(site, repo, { out, host = false } = {}) {
+  const { d, dir, args } = prepare(site, repo, { host });
   out = resolve(out || join(dir, 'public'));
   const r = run('hugo', [...args, '--destination', out, '--cleanDestinationDir']);
   if (r.missing) return { error: 'Hugo is not installed' };
@@ -110,7 +121,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const site = host ? process.env.DEALER : option('--site') || process.env.DEALER;
   const repo = argv.find((a, i) => !a.startsWith('--') && !['--site', '--out'].includes(argv[i - 1])) || '.';
   if (!site) { console.log(host ? 'ERROR the Worker\'s build settings must set DEALER to the dealer\'s site' : 'ERROR name the dealer: --site <site>'); process.exit(1); }
-  const r = build(site, repo, { out: option('--out'), host, html: flag('--html') });
+  let r;
+  try { r = build(site, repo, { out: option('--out'), host }); } catch (e) { r = { error: e.message }; }
   if (r.error) { console.log(`ERROR ${r.error}`); process.exit(1); }
   console.log(`BUILT ${site} ${slash(r.out)}`);
 }

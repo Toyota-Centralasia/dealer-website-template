@@ -1,9 +1,9 @@
-{{- /* VOLTS: every model, each at its cheapest trim, in a row that stops at its ends. Write {{< model-lineup >}} inside a section with class "lineup". Its labels and spec rows are in data/<language>/models.json. */ -}}
+{{- /* VOLTS: every model, each at its cheapest trim, in a row that stops at its ends. It goes inside a section with class "lineup". Its labels and spec rows are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 <div class="lineup-box" data-lineup>
   <div class="carousel" role="group" aria-label="{{ T "nav_models" }}">
     <div class="carousel-track">
-      {{- range partialCached "data/models.html" .Page }}
+      {{- range partialCached "data/models.html" .page }}
       {{- $specs := partial "data/trim-specs.html" .base }}
       <article class="lineup-card">
         <div class="lineup-card-img"><img src="{{ .image }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="1433" height="789" loading="lazy"></div>

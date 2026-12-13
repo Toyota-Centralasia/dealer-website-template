@@ -1,4 +1,4 @@
-{{- /* The site's social links over a banner, from the dealer's dealer.yaml; black on a light banner with (dict "dark" true). Write {{< social >}} inside a banner section. */ -}}
+{{- /* The site's social links over a banner, from the dealer's dealer.yaml; black on a light banner with (dict "dark" true). */ -}}
 {{- $dark := and (reflect.IsMap .) .dark -}}
 {{- with hugo.Data.dealer.social }}
 <div class="banner-social container">

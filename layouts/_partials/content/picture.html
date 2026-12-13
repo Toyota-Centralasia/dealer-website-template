@@ -1,0 +1,3 @@
+{{- /* A banner's picture from a page's data: its mobile version below 640 pixels, or below the width given. */ -}}
+<picture{{ with .class }} class="{{ . }}"{{ end }}><source media="(max-width: {{ .below | default 639 }}px)" srcset="{{ .image.mobile }}"><img src="{{ .image.src }}" alt="{{ .image.alt }}" width="{{ .image.width }}" height="{{ .image.height }}"{{ with .fetchpriority }} fetchpriority="{{ . }}"{{ else }} loading="lazy"{{ end }}></picture>
+{{- /**/ -}}
