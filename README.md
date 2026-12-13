@@ -11,7 +11,7 @@ labels, forms, live data (VOLTS and Identity) and where the website is published
 | `dealer-website-template` (this one) | The design: `layouts/`, `static/`, `i18n/` (per language), `countries/<countryId>/` (labels, rates and forms per country), `data/`, `dealers/<site>.toml` (each dealer's address, name, languages, Identity ids and media folder), the tools in `scripts/`, the rules for dealer repos in `dealer/` | |
 | `dealer-<site>` | One dealer's `content/` (one file per page and language), `dealer.yaml` (email, social links), `release`, `template.lock` | |
 | `.nib` and `.dealer-website-template` in a dealer repo | Ghost folders: clones nobody edits, ignored by the dealer repo's Git | The dealer repo's sync, on every prompt: `.nib` at its `main`, this template at the release `template.lock` names |
-| `local/<site>` in this repo | A clone of each dealer repo, ignored by this repo's Git, to try a design change on every dealer's content | `node scripts/dealers.mjs`, on every prompt here |
+| `local/<site>` in this repo | Ghost folders, for the preview only: a read-only copy of each dealer repo at its GitHub `main`, ignored by this repo's Git, to try a design change on every dealer's content. A dealer's content is changed in its own clone of `dealer-<site>`, never here | `node scripts/dealers.mjs`, on every prompt here; any change in them is undone |
 
 ## How a dealer's website is built
 
@@ -32,7 +32,7 @@ Not tried on Cloudflare yet.
 
 | Command | What it does |
 |---|---|
-| `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and keeps it at GitHub's `main`, in the background |
+| `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and keeps it at GitHub's `main`, in the background; any change there is undone. `--guard` is Claude Code's hook that refuses edits in `local/` |
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |

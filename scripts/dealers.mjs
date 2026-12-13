@@ -1,18 +1,44 @@
-// Runs at the start of every prompt in the template (its .claude/settings.json does this): clones every dealer's repo into
-// local/<site> and keeps it at GitHub's main, in the background, so a design change can be tried on every dealer's content.
+// Runs at the start of every prompt in the template (its .claude/settings.json does this): keeps a ghost copy of every dealer's repo
+// in local/<site> at GitHub's main, in the background, so a design change can be previewed on every dealer's content.
 //
-//   node scripts/dealers.mjs
+//   node scripts/dealers.mjs           every prompt
+//   node scripts/dealers.mjs --guard   Claude Code's hook around edits and commands: refuses or undoes any change in local/
 //
-// A dealer repo with unsaved edits here is left alone. Dealers whose repo doesn't exist yet, or that this account can't read,
-// are skipped.
+// local/<site> is for the preview only. Nobody edits it: any change there is undone. A dealer's content is changed in its own repo.
+// Dealers whose repo doesn't exist yet, or that this account can't read, are skipped.
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dealers, run, template } from './lib.mjs';
 
 export const repoOf = (site) => `Toyota-Centralasia/dealer-${site}`;
 export const local = (site) => join(template, 'local', site);
+const RULE = 'local/ holds read-only copies of the dealer repos, for the preview only. Change a dealer\'s content in its own repo, dealer-<site>, never in local/.';
+
+const git = (dir, ...args) => run('git', ['-C', dir, ...args]);
+const cloned = () => dealers().filter((s) => existsSync(join(local(s), '.git')));
+
+// Undoes every change in a ghost copy, its ignored files and folders included; true when there was something to undo.
+function undo(dir) {
+  if (!git(dir, 'status', '--porcelain', '--ignored').out) return false;
+  git(dir, 'reset', '--hard', '--quiet');
+  git(dir, 'clean', '-ffdxq');
+  return true;
+}
+
+if (process.argv.includes('--guard')) {
+  let event = {};
+  try { event = JSON.parse(readFileSync(0, 'utf8')); } catch {}
+  if (event.hook_event_name === 'PreToolUse') {
+    const target = event.tool_input?.file_path || event.tool_input?.notebook_path;
+    const rel = target ? relative(template, resolve(template, target)).replaceAll('\\', '/') : '';
+    if (rel.startsWith('local/')) { console.error(`Refused: ${RULE}`); process.exit(2); }
+    process.exit(0);
+  }
+  if (cloned().map(local).map(undo).some(Boolean)) { console.error(`Undone: something changed local/. ${RULE}`); process.exit(2); }
+  process.exit(0);
+}
 
 if (process.argv.includes('--update')) {
   for (const site of dealers()) {
@@ -21,13 +47,15 @@ if (process.argv.includes('--update')) {
       run('gh', ['repo', 'clone', repoOf(site), dir, '--', '--quiet'], { timeout: 120000 });
       continue;
     }
-    const git = (...args) => run('git', ['-C', dir, ...args]);
-    if (git('status', '--porcelain').out || git('branch', '--show-current').out !== 'main') continue;
-    git('pull', '--ff-only', '--quiet');
+    if (!git(dir, 'fetch', '--quiet', 'origin').ok) continue;
+    git(dir, 'checkout', '--force', '--quiet', '-B', 'main', 'origin/main');
+    git(dir, 'clean', '-ffdxq');
   }
   process.exit(0);
 }
 
+const undone = cloned().filter((s) => undo(local(s)));
+if (undone.length) console.log(`NOTE changes in local/${undone.join(', local/')} were undone. ${RULE}`);
 spawn(process.execPath, [fileURLToPath(import.meta.url), '--update'], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-const have = dealers().filter((s) => existsSync(join(local(s), '.git')));
-console.log(`DEALERS ${have.length ? have.join(', ') : 'none yet'} in local/; bringing every dealer's repo up to date in the background.`);
+const have = cloned();
+console.log(`DEALERS ${have.length ? have.join(', ') : 'none yet'} in local/, read-only, for the preview; bringing them up to date in the background.`);
