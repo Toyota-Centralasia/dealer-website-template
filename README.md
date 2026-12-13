@@ -4,6 +4,31 @@ The one design of every Toyota dealer website in Central Asia. Each dealer's con
 website is built by putting that content into this design. A dealer repo can change its words and pictures only: the layouts, styles,
 labels, forms, live data (VOLTS and Identity) and where the website is published are here.
 
+To change the design, open this folder in your AI agent and ask it, in your own words. The agent follows `AGENTS.md`.
+
+## Start here
+
+You need a GitHub account that the websites' admin has invited to this repo: accept the invitation in your email first. Then open your
+AI agent (Claude Code, Codex, Cursor or another) in an empty folder and give it this:
+
+```text
+Set up this computer so that I can change the design of the Toyota dealer websites with you. The design is the GitHub repo
+https://github.com/Toyota-Centralasia/dealer-website-template.
+
+1. Install what is missing, with the computer's package manager (winget on Windows, Homebrew on macOS), asking me to allow each
+   install when needed: Git, GitHub CLI (gh), Node.js 22 or newer, Hugo extended 0.158 or newer, ffmpeg and Ghostscript.
+2. Sign me in to GitHub: gh auth login --web, then gh auth setup-git. Use the account that was invited to the repo.
+3. Clone the repo into a folder named repos in my home folder:
+   gh repo clone Toyota-Centralasia/dealer-website-template ~/repos/dealer-websites/dealer-website-template
+4. In that folder, run node scripts/dealers.mjs. It brings .nib and a read-only copy of every dealer's website into local/; wait
+   until they are there, then read AGENTS.md and .nib/AGENTS.md and follow them from now on.
+5. Start the preview of one dealer (node scripts/preview.mjs local/royal-motors --site royal-motors) and show me the website.
+6. Tell me to open my agent in ~/repos/dealer-websites/dealer-website-template from now on, and that I can ask for changes in my own
+   words.
+```
+
+A dealer's own words and pictures are changed in that dealer's repo, not here: each dealer repo's README has its own prompt.
+
 ## How the repos fit together
 
 | Repo | Holds | Kept current by |
@@ -38,7 +63,7 @@ Not tried on Cloudflare yet.
 
 | Command | What it does |
 |---|---|
-| `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and keeps it at GitHub's `main`, in the background; any change there is undone. `--guard` is Claude Code's hook that refuses edits in `local/` |
+| `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and `.nib` into `.nib`, and keeps them at GitHub's `main`, in the background; any change there is undone. `--guard` is Claude Code's hook that refuses edits in `local/` and `.nib` |
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
@@ -62,15 +87,12 @@ The design's own pictures (404, the quotation mark, the history's line, the cont
 
 ## Status
 
-A test with one dealer, Toyota Royal Motors (`dealer-royal-motors`):
-
-- Done: the design moved here; the pages are data, drawn by the template's layouts; the build and the local preview put a dealer's
-  content into the design and refuse anything that isn't data; every dealer's pages convert and build as before; the dealer repo's sync
-  keeps `.nib` and this template current.
+- Done: the design moved here and `main` is the template; all six dealers have their own repo, with their pages as data, and build as
+  before; the build and the local preview put a dealer's content into the design and refuse anything that isn't data.
+- Moving: each Worker, from this repo's old `site/<site>` folders to its dealer repo (Royal Motors first). Until a Worker moves, its site
+  stays on its last deploy.
 - Not done: a check of each page's fields, the media command and the send for dealer repos, the publisher that uploads media and
-  merges, the release Action, Cloudflare.
-- This repo was `Dealer-Websites`, where all six sites lived in `site/<site>/`. It was renamed on 2026-12-13 and the design moved in;
-  the five other dealers are still on `main`'s `site/` folders until each moves to its own repo with `scripts/split.mjs`.
+  merges, the release Action.
 
 ## Setting up a dealer's computer
 
