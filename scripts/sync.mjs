@@ -14,6 +14,8 @@ export const NIB = 'https://github.com/ShiftSoftware/.nib';
 export const TEMPLATE = 'https://github.com/Toyota-Centralasia/dealer-website-template';
 
 const repo = resolve(process.cwd());
+// The template's own folder runs this too when an older session's hooks still name it; there is nothing to sync there.
+if (!existsSync(join(repo, 'dealer.yaml'))) process.exit(0);
 const git = (dir, ...args) => run('git', ['-C', dir, ...args]);
 const lock = () => (existsSync(join(repo, 'template.lock')) ? readFileSync(join(repo, 'template.lock'), 'utf8').trim() : 'main');
 

@@ -1,10 +1,12 @@
 // Claude Code hook in a dealer repo: refuses an edit outside the dealer's content before it happens, and undoes any change to the
 // ghost folders after each command. It helps agents keep to the rules; the build is what enforces them.
-import { readFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { run } from './lib.mjs';
 
 const repo = resolve(process.cwd());
+// Only a dealer repo is guarded; the template's own folder is not.
+if (!existsSync(join(repo, 'dealer.yaml'))) process.exit(0);
 const OPEN = [/^content\/.+\.md$/, /^dealer\.yaml$/, /^media\//, /^temp\//];
 let event = {};
 try { event = JSON.parse(readFileSync(0, 'utf8')); } catch {}
