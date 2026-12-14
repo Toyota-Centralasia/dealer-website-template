@@ -107,6 +107,7 @@ export function build(site, repo, { out, host = false } = {}) {
       compatibility_date: '2026-11-01',
       workers_dev: true,
       preview_urls: true,
+      previews: {},
       assets: { directory: slash(out), html_handling: 'auto-trailing-slash', not_found_handling: '404-page' },
     }, null, 2));
   }
