@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { run } from './lib.mjs';
+import { run, setup } from './lib.mjs';
 
 export const NIB = 'https://github.com/ShiftSoftware/.nib';
 export const TEMPLATE = 'https://github.com/Toyota-Centralasia/dealer-website-template';
@@ -59,6 +59,7 @@ if (process.argv.includes('--update')) {
 
 const undone = [ghost(join(repo, '.nib'), NIB), ghost(join(repo, '.dealer-website-template'), TEMPLATE)].some(Boolean);
 if (undone) console.log('NOTE changes to .nib or .dealer-website-template were undone; both are read-only here.');
+if (!setup(repo).done) console.log('SETUP this website now needs something this computer may not have. Before anything else, run node .dealer-website-template/scripts/doctor.mjs, run the commands it lists yourself, and repeat until it prints OK.');
 
 if (process.argv.includes('--fresh')) {
   const status = git(repo, 'status', '--porcelain').out;

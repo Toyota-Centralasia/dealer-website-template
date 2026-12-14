@@ -6,7 +6,7 @@
 // --host       on Cloudflare: refuses media that was never uploaded, and writes the Worker's config next to the pages.
 // On Cloudflare the site comes from the DEALER variable of the Worker's build settings, never from the dealer repo, so a dealer
 // repo can't build itself as another dealer.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ACCOUNT, dealer, run, template, walk } from './lib.mjs';
@@ -106,6 +106,49 @@ function unsentMedia(out, baseURL) {
   return [...missing].sort();
 }
 
+// A field no layout reads shows nothing, so a misspelt name is an error. Block texts (|-) are skipped: their lines are words.
+function unknownFields(repo) {
+  const known = new Set();
+  for (const f of walk(join(template, 'layouts'))) for (const [, w] of readFileSync(f, 'utf8').matchAll(/(?:\.|")([A-Za-z_]\w*)/g)) known.add(w);
+  const wrong = [];
+  for (const file of walk(join(repo, 'content'))) {
+    const data = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    let block = -1;
+    data.split(/\r?\n/).forEach((line, i) => {
+      if (block >= 0) { if (!line.trim() || line.match(/^ */)[0].length > block) return; block = -1; }
+      const name = line.match(/^ *(?:- +)?([A-Za-z_][\w-]*):(?=\s|$)/)?.[1];
+      if (!name) return;
+      if (!known.has(name)) wrong.push(`${slash(relative(repo, file))} line ${i + 2}: no layout has a field called "${name}"`);
+      if (/:\s*[|>][-+]?\s*$/.test(line)) block = line.indexOf(name);
+    });
+  }
+  return wrong;
+}
+
+// What a visitor would find broken in the built pages: links to pages that don't exist, forms and promotions that aren't there,
+// and pictures from other websites.
+const PICTURES = /^\/(?!\/)|^https:\/\/(media\.toyota-centralasia\.com|tca-storage-fchqc9fxcaahbjcg\.a01\.azurefd\.net)\//;
+function brokenPages(out) {
+  const page = (path) => { const full = join(out, decodeURIComponent(path)); return [full, join(full, 'index.html'), `${full}.html`].some((p) => existsSync(p) && statSync(p).isFile()); };
+  const wrong = new Set();
+  for (const file of walk(out).filter((f) => f.endsWith('.html'))) {
+    const html = readFileSync(file, 'utf8');
+    const at = slash(relative(out, file));
+    for (const [, href] of html.matchAll(/href="(\/(?!\/)[^"#?]*)/g)) if (!href.startsWith('/media/') && !page(href)) wrong.add(`${at}: a link to ${href}, which is not a page`);
+    for (const [, name] of html.matchAll(/data-dialog="([^"]*)"/g)) if (!existsSync(join(out, 'forms', `${name}.json`))) wrong.add(`${at}: a button opens the form "${name}", which does not exist`);
+    for (const [, id] of html.matchAll(/data-open="([^"]*)"/g)) if (!html.includes(`id="${id}"`)) wrong.add(`${at}: a button opens the promotion "${id.replace(/^promo-/, '')}", which is not on this page`);
+    for (const [tag] of html.matchAll(/<(?:img|source|video)\b[^>]*>/g)) {
+      for (const [, value] of tag.matchAll(/\s(?:src|srcset|poster)="([^"]*)"/g)) {
+        for (const url of value.split(',').map((u) => u.trim().split(/\s+/)[0])) {
+          if (!url) wrong.add(`${at}: a picture without an address`);
+          else if (!PICTURES.test(url)) wrong.add(`${at}: a picture from another website, ${url}; pictures go through the media command`);
+        }
+      }
+    }
+  }
+  return [...wrong].sort();
+}
+
 export function build(site, repo, { out, host = false } = {}) {
   const { d, dir, args } = prepare(site, repo, { host });
   out = resolve(out || join(dir, 'public'));
@@ -119,6 +162,8 @@ export function build(site, repo, { out, host = false } = {}) {
   if (missing.length) {
     return { error: `${host ? 'Never sent to the media storage' : 'Not in media/'}, so the website would show them broken:\n${missing.join('\n')}` };
   }
+  const wrong = [...unknownFields(repo), ...brokenPages(out)];
+  if (wrong.length) return { error: `The website would be published with these mistakes:\n${wrong.join('\n')}` };
   if (host) {
     writeFileSync(join(dir, 'wrangler.json'), JSON.stringify({
       name: `tca-dealer-${site}`,
