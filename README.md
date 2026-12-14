@@ -47,15 +47,13 @@ Everything else comes from here. On Cloudflare the dealer comes from the Worker'
 | On Cloudflare (each dealer's Worker `tca-dealer-<site>`, Settings, Build, connected to its dealer repo) | |
 |---|---|
 | Root directory | `/` |
-| Build command | `git clone --depth 1 --branch "$(cat template.lock)" "https://x-access-token:${TEMPLATE_TOKEN}@github.com/Toyota-Centralasia/dealer-website-template" .dealer-website-template && node .dealer-website-template/scripts/build.mjs . --host` |
+| Build command | `git clone --depth 1 --branch "$(cat template.lock)" https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template && node .dealer-website-template/scripts/build.mjs . --host` |
 | Deploy command | `npx wrangler deploy --config .dealer-website-template/.build/$DEALER/wrangler.json` |
 | Preview command | `npx wrangler versions upload --config .dealer-website-template/.build/$DEALER/wrangler.json` |
-| Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1`; `TEMPLATE_TOKEN`, encrypted |
+| Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1` |
 | Build watch paths | Production (`main`): `release`. Previews: `preview` |
 
-This repo is private, so the build clones it with `TEMPLATE_TOKEN`: a fine-grained GitHub token of the Toyota-Centralasia organization
-with read access to this repo's contents only (Contents: Read-only, nothing else). It expires: make a new one before the date it shows, and
-put it in all six Workers. The Worker names don't change, so their custom domains stay attached.
+This repo is public, so the build clones it without a token. The Worker names don't change, so their custom domains stay attached.
 
 Not tried on Cloudflare yet.
 

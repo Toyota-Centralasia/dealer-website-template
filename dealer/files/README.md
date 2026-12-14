@@ -7,8 +7,8 @@ To change the website, open this folder in your AI agent and ask it, in your own
 
 ## Start here
 
-You need a GitHub account that the websites' admin has invited to this repo (and, for now, to `dealer-website-template`): accept the
-invitations in your email first. Then open your AI agent (Claude Code, Codex, Cursor or another) in an empty folder and give it this:
+You need a GitHub account that the websites' admin has invited to this repo: accept the invitation in your email first. Then open your
+AI agent (Claude Code, Codex, Cursor or another) in an empty folder and give it this:
 
 ```text
 Set up this computer so that I can edit our Toyota dealer website with you. Its content is the GitHub repo
