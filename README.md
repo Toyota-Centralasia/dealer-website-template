@@ -64,6 +64,7 @@ Not tried on Cloudflare yet.
 | `node scripts/dealers.mjs` | Clones every dealer repo into `local/<site>` and `.nib` into `.nib`, and keeps them at GitHub's `main`, in the background; any change there is undone. `--guard` is Claude Code's hook that refuses edits in `local/` and `.nib` |
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
+| `node scripts/send.mjs [--preview \| --done] "<what changed>"` | Run from a dealer repo, through `.dealer-website-template/`: the dealer's send |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
 | `node scripts/split.mjs <Dealer-Websites folder> <site> <dealer repo folder>` | For the move: makes a dealer repo from its folder in the old repo: its pages as data, `dealer.yaml`, and the files in `dealer/files/` |
 
