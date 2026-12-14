@@ -5,10 +5,10 @@
 // Without a flag it saves the work on a branch and builds nothing. --preview opens the pull request and waits for Cloudflare's
 // preview link. --done opens the pull request ready to publish: merging it publishes the website.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, relative } from 'node:path';
+import { join, relative } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { build } from './build.mjs';
-import { dealer, run } from './lib.mjs';
+import { dealer, origin, run } from './lib.mjs';
 
 const words = process.argv.slice(2);
 const mode = ['--preview', '--done'].find((m) => m === words[0]);
@@ -21,9 +21,9 @@ const git = (...args) => run('git', args);
 const stop = (line) => { console.log(line); process.exit(1); };
 const MAIN = 'main';
 
-const repo = git('remote', 'get-url', 'origin').out.match(/github\.com[:/](.+?)(?:\.git)?\/?$/)?.[1];
-if (!repo) stop('ERROR origin is not a GitHub repo');
-const site = basename(repo).replace(/^dealer-/, '');
+const here = origin(root);
+if (!here) stop('ERROR origin is not a GitHub repo');
+const { repo, site } = here;
 const d = dealer(site);
 
 // Two branches that both wrote release or preview always conflict there; any new value resolves it.

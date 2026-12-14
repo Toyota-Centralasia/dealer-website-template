@@ -65,6 +65,8 @@ Not tried on Cloudflare yet.
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
 | `node scripts/send.mjs [--preview \| --done] "<what changed>"` | Run from a dealer repo, through `.dealer-website-template/`: the dealer's send |
+| `node scripts/media.mjs <file> <folder> [name]` | Run from a dealer repo: optimizes a file into its `media/`, for the send to upload |
+| `node scripts/doctor.mjs` | Run from a dealer repo: what the computer is missing. The sync asks for it again whenever this file changes |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
 | `node scripts/split.mjs <Dealer-Websites folder> <site> <dealer repo folder>` | For the move: makes a dealer repo from its folder in the old repo: its pages as data, `dealer.yaml`, and the files in `dealer/files/` |
 

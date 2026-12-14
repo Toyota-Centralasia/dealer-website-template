@@ -57,6 +57,6 @@ From this repo's folder:
 | `node .dealer-website-template/scripts/sync.mjs` | Every prompt (Claude Code runs it by itself): keeps `.nib` and `.dealer-website-template` current and read-only, and brings GitHub's latest `main` in |
 | `node .dealer-website-template/scripts/preview.mjs` | The local preview of this website, rebuilt on every change. Prints its address |
 | `node .dealer-website-template/scripts/build.mjs . --site <site>` | Builds the website the way the host does, into `.dealer-website-template/.build/<site>/public/` |
-| `node .dealer-website-template/scripts/send.mjs [--preview \| --done] "<what changed>"` | The send in `.nib/AGENTS.md`. Its check is the build above |
-
-The media command is not written yet for dealer repos, and new pictures can't be sent until the repo has its media Action.
+| `node .dealer-website-template/scripts/send.mjs [--preview \| --done] "<what changed>"` | The send in `.nib/AGENTS.md`. Its check is the build above, which also refuses misspelt fields, links to pages that don't exist, unknown forms and pictures from other websites |
+| `node .dealer-website-template/scripts/media.mjs <file> <folder> [name] [--width 1600] [--crop 560x420]` | The media command in `.nib/AGENTS.md`: optimizes the file into `media/` and prints the picture's `src`, `width` and `height`. The send uploads it to this dealer's folder in the media storage, through the repo's media Action |
+| `node .dealer-website-template/scripts/doctor.mjs` | The doctor in `.nib/AGENTS.md`: lists what this computer is missing and how to install it; prints `OK` when nothing is |

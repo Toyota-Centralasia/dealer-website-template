@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const template = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,4 +38,26 @@ export function walk(dir) {
   if (!existsSync(dir)) return [];
   if (!statSync(dir).isDirectory()) return [dir];
   return readdirSync(dir).filter((e) => !e.startsWith('.')).flatMap((e) => walk(join(dir, e)));
+}
+
+// A dealer repo's GitHub name (Toyota-Centralasia/dealer-<site>) and its site, from its origin.
+export function origin(repo) {
+  const name = run('git', ['-C', repo, 'remote', 'get-url', 'origin']).out.match(/github\.com[:/](.+?)(?:\.git)?\/?$/)?.[1];
+  return name ? { repo: name, site: basename(name).replace(/^dealer-/, '') } : null;
+}
+
+export function ghostscript() {
+  for (const name of ['gs', 'gswin64c']) if (!run(name, ['--version']).missing) return name;
+  if (process.platform !== 'win32') return null;
+  // The Windows installer doesn't add Ghostscript to PATH.
+  const base = join(process.env.ProgramFiles || 'C:\\Program Files', 'gs');
+  if (!existsSync(base)) return null;
+  return readdirSync(base).sort().reverse().map((v) => join(base, v, 'bin', 'gswin64c.exe')).find(existsSync) || null;
+}
+
+// The doctor's last OK on this computer, kept in the dealer repo's .git: a new doctor (a new tool needed) asks for it again.
+export function setup(repo) {
+  const file = join(run('git', ['-C', repo, 'rev-parse', '--absolute-git-dir']).out || join(repo, '.git'), 'dealer-setup');
+  const want = createHash('sha1').update(readFileSync(join(template, 'scripts', 'doctor.mjs'))).digest('hex');
+  return { file, want, done: existsSync(file) && readFileSync(file, 'utf8') === want };
 }
