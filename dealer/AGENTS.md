@@ -57,5 +57,6 @@ From this repo's folder:
 | `node .dealer-website-template/scripts/sync.mjs` | Every prompt (Claude Code runs it by itself): keeps `.nib` and `.dealer-website-template` current and read-only, and brings GitHub's latest `main` in |
 | `node .dealer-website-template/scripts/preview.mjs` | The local preview of this website, rebuilt on every change. Prints its address |
 | `node .dealer-website-template/scripts/build.mjs . --site <site>` | Builds the website the way the host does, into `.dealer-website-template/.build/<site>/public/` |
+| `node .dealer-website-template/scripts/send.mjs [--preview \| --done] "<what changed>"` | The send in `.nib/AGENTS.md`. Its check is the build above |
 
-The media command, the check and the send are not written yet for dealer repos.
+The media command is not written yet for dealer repos, and new pictures can't be sent until the repo has its media Action.
