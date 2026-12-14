@@ -91,6 +91,21 @@ export function prepare(site, repo, opts = {}) {
   return { d, dir, args: ['--source', template, '--config', config, '--noBuildLock', '--cacheDir', join(template, '.build', 'cache', site)] };
 }
 
+// Links to /media/... are files waiting in the dealer's media/ folder. On a computer they are in the build; on the host they
+// never are, so a page that still links one was never sent.
+function unsentMedia(out, baseURL) {
+  const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const link = new RegExp(`(?:(?<![\\w.-])|${escape(baseURL.replace(/\/$/, ''))})/media/[^\\s"'()<>,]+`, 'g');
+  const missing = new Set();
+  for (const file of walk(out).filter((f) => f.endsWith('.html'))) {
+    for (const [found] of readFileSync(file, 'utf8').matchAll(link)) {
+      const path = found.slice(found.indexOf('/media/'));
+      if (!existsSync(join(out, decodeURIComponent(path)))) missing.add(`${slash(relative(out, file))}: ${path}`);
+    }
+  }
+  return [...missing].sort();
+}
+
 export function build(site, repo, { out, host = false } = {}) {
   const { d, dir, args } = prepare(site, repo, { host });
   out = resolve(out || join(dir, 'public'));
@@ -99,6 +114,10 @@ export function build(site, repo, { out, host = false } = {}) {
   if (!r.ok) {
     const said = `${r.out}\n${r.err}`.split('\n').filter((l) => /^(error|warn)/i.test(l)).join('\n');
     return { error: `Hugo could not build ${site}:\n${said || r.out || r.err}` };
+  }
+  const missing = unsentMedia(out, d.baseURL);
+  if (missing.length) {
+    return { error: `${host ? 'Never sent to the media storage' : 'Not in media/'}, so the website would show them broken:\n${missing.join('\n')}` };
   }
   if (host) {
     writeFileSync(join(dir, 'wrangler.json'), JSON.stringify({
