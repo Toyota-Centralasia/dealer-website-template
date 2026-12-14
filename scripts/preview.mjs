@@ -4,7 +4,7 @@
 //   node .dealer-website-template/scripts/preview.mjs             from a dealer repo
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { prepare } from './build.mjs';
 import { run, template } from './lib.mjs';
@@ -48,6 +48,8 @@ for (let p = 8300; p < 8340; p++) {
   if (other?.headers.get('x-nib-site') === id) { console.log(`PREVIEW ${site} http://127.0.0.1:${p}/ (already running)`); process.exit(0); }
 }
 
+// Hugo watches only the folders it mounted when it started, so media/ is there from the start and the send only empties it.
+mkdirSync(join(repo, 'media'), { recursive: true });
 let args;
 try { ({ args } = prepare(site, repo)); } catch (e) { console.log(`ERROR ${e.message}`); process.exit(1); }
 const first = run('hugo', [...args, '--buildDrafts', '--destination', dir, '--cleanDestinationDir']);

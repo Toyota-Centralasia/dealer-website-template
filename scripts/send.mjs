@@ -86,7 +86,7 @@ if (unsent.length) {
       if (linked !== text) writeFileSync(p, linked);
     }
   }
-  rmSync(mediaRoot, { recursive: true, force: true });
+  for (const entry of readdirSync(mediaRoot)) rmSync(join(mediaRoot, entry), { recursive: true, force: true });
   console.log(`MEDIA SENT ${unsent.length}`);
 }
 
