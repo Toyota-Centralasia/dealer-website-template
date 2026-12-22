@@ -3,7 +3,8 @@
 The words and pictures of the <dealer> website, https://<site>.toyota-centralasia.com. The design is the same for every Toyota
 dealer in Central Asia and comes from `dealer-website-template`; this repo changes only what the website says and shows.
 
-To change the website, open this folder in your AI agent and ask it, in your own words. The agent follows `AGENTS.md`.
+To change the website, open this folder in your AI agent and ask it, in your own words. The agent follows `AGENTS.md`. When you are done,
+it gives you a preview link: send it to your management and to TCA. TCA checks it and publishes the website.
 
 ## Start here
 

@@ -25,6 +25,7 @@ The same as the TCA websites' (`Toyota-Centralasia/TCA-Website`, which these sit
 - 2026-11-25: many sites in one repo, each a complete Hugo site in `site/<site>/`. Unlike the TCA websites they share one design: the design
   files are the same in every site, copied by `scripts/mirror.mjs`, and the check compares the sites ("One design, every dealer" in `AGENTS.md`).
 - 2026-11-25: people with write access publish by merging or by pushing straight to `main`, whichever they choose, without a review.
+  Since 2026-12-22 only TCA publishes, after a review: dealers send for review, and a push to `main` builds nothing.
 - 2026-11-26: the media storage is Cloudflare R2, one folder per dealer, `https://media.toyota-centralasia.com/dealer-websites/<site>/`, named in each `hugo.toml`
   (`params.media`) so the layouts stay the same for every dealer; `shared/` holds what `site.css` and `site.js` use. It is locked, so a file
   there is never replaced or deleted. The former `/media/...` addresses redirect there (`static/_redirects`).

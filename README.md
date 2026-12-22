@@ -51,9 +51,25 @@ Everything else comes from here. On Cloudflare the dealer comes from the Worker'
 | Deploy command | `npx wrangler deploy --config .dealer-website-template/.build/$DEALER/wrangler.json` |
 | Preview command | `npx wrangler versions upload --config .dealer-website-template/.build/$DEALER/wrangler.json` |
 | Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1` |
-| Build watch paths | Production (`main`): `release`. Previews: `preview` |
+| Build watch paths | Production (`main`): one path that no repo has, set only in the dashboard and never written down here. Previews: `preview` |
+| Deploy hook | One, on `main`. Its URL goes only to TCA's team, for `scripts/publish.mjs` |
 
 This repo is public, so the build clones it without a token. The Worker names don't change, so their custom domains stay attached.
+
+## Publishing: TCA only
+
+Dealers never publish. A dealer's agent sends a finished change as a pull request with a preview link, and the dealer sends that link to
+its management and to TCA. TCA's agent, in this repo, reviews it (`scripts/review.mjs`) and, once TCA approves, publishes it
+(`scripts/publish.mjs`): it merges the pull request, calls the Worker's deploy hook, and records the publish as a GitHub deployment
+(`production`) of the dealer repo.
+
+A push to a dealer's `main` builds nothing, because production's watch path matches no file: a dealer who merges or pushes there by hand
+changes nothing live. The next review lists such commits, and TCA publishes only once it accepts them. Cloudflare still builds a push
+with 20 or more commits or 3,000 or more changed files, whatever the watch paths say.
+
+On TCA's computers, `~/.tca-dealer-websites/deploy-hooks.json` holds each Worker's deploy hook, as `{ "<site>": "<URL>" }`. Anyone with a
+hook's URL can start that dealer's live build: it never goes into a repo. A hook is made, or replaced if it leaks, in the Worker's
+Settings, Build, Deploy Hooks.
 
 Not tried on Cloudflare yet.
 
@@ -65,6 +81,8 @@ Not tried on Cloudflare yet.
 | `node scripts/preview.mjs local/<site> --site <site>` | The local preview of one dealer: this design with its content, rebuilt on every change in either |
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
 | `node scripts/send.mjs [--preview \| --done] "<what changed>"` | Run from a dealer repo, through `.dealer-website-template/`: the dealer's send |
+| `node scripts/review.mjs [<preview link \| pull request link>]` | TCA: what a dealer's pull request changes and what breaks the rules; without a link, every dealer's open pull requests and unpublished commits on `main` |
+| `node scripts/publish.mjs <link> --head <sha> [--accept-main]` | TCA: merges an approved pull request and starts the dealer's live build. `--deploy <site>` starts the live build of the dealer's `main` as it is |
 | `node scripts/media.mjs <file> <folder> [name]` | Run from a dealer repo: optimizes a file into its `media/`, for the send to upload |
 | `node scripts/doctor.mjs` | Run from a dealer repo: what the computer is missing. The sync asks for it again whenever this file changes |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
@@ -92,8 +110,8 @@ The design's own pictures (404, the quotation mark, the history's line, the cont
   before; the build and the local preview put a dealer's content into the design and refuse anything that isn't data.
 - Moving: each Worker, from this repo's old `site/<site>` folders to its dealer repo (Royal Motors first). Until a Worker moves, its site
   stays on its last deploy.
-- Not done: a check of each page's fields, the media command and the send for dealer repos, the publisher that uploads media and
-  merges, the release Action.
+- Not done: a check of each page's fields, the media command and the send for dealer repos, the release Action.
+- TCA publishes (2026-12-22): written, not yet tried on Cloudflare; each Worker needs its watch path and deploy hook first.
 
 ## Setting up a dealer's computer
 
