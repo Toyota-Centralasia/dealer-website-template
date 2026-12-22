@@ -48,9 +48,9 @@ Everything else comes from here. On Cloudflare the dealer comes from the Worker'
 |---|---|
 | Root directory | `/` |
 | Build command | `git clone --depth 1 --branch "$(cat template.lock)" https://github.com/Toyota-Centralasia/dealer-website-template .dealer-website-template && node .dealer-website-template/scripts/build.mjs . --host` |
-| Deploy command | `npx wrangler deploy --config .dealer-website-template/.build/$DEALER/wrangler.json` |
+| Deploy command | `node .dealer-website-template/scripts/deploy-guard.mjs && npx wrangler deploy --config .dealer-website-template/.build/$DEALER/wrangler.json` |
 | Preview command | `npx wrangler versions upload --config .dealer-website-template/.build/$DEALER/wrangler.json` |
-| Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1` |
+| Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1`; `DEALERS_GITHUB_TOKEN`, encrypted: a fine-grained token of the Toyota-Centralasia organization for this repo and the six dealer repos, read-only Deployments, Environments and Metadata, nothing else |
 | Build watch paths | Production (`main`): one path that no repo has, set only in the dashboard and never written down here. Previews: `preview` |
 | Deploy hook | One, on `main`. Its URL is the secret `DEPLOY_HOOK_<SITE>` (`ROYAL_MOTORS`, `A_AUTO`, ...) of this repo's `production` environment, and nowhere else |
 
@@ -65,8 +65,11 @@ records the publish as a GitHub deployment
 (`production`) of the dealer repo.
 
 A push to a dealer's `main` builds nothing, because production's watch path matches no file: a dealer who merges or pushes there by hand
-changes nothing live. The next review lists such commits, and TCA publishes only once it accepts them. Cloudflare still builds a push
-with 20 or more commits or 3,000 or more changed files, whatever the watch paths say.
+changes nothing live. The next review lists such commits, and TCA publishes only once it accepts them. Cloudflare still builds some
+pushes whatever the watch paths say (no changed files, 20 or more commits, 3,000 or more files), so the deploy command starts with
+`scripts/deploy-guard.mjs`: it deploys only a commit that one of TCA's managers approved, which `publish.mjs` records as a GitHub
+deployment of the dealer repo before it starts the build. Every live build writes the commit it built into `/build.txt`, and
+`publish.mjs` waits until the Worker serves it.
 
 Only TCA's managers can put a website live. The hooks are secrets of this repo's `production` environment (Settings, Environments),
 whose required reviewers are TCA's managers and which only `main` may use: the deploy workflow waits until one of them approves it, and

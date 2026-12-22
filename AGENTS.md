@@ -44,6 +44,7 @@ work in their own repo and TCA publishes.
 | `PREVIEW ... older than the latest changes` | The link doesn't show everything in the pull request | Say so: the dealer's agent sends with `--preview` again |
 | `LIVE unknown` | Nothing published this way yet | Nothing; the first publish records it |
 | `NOT A MANAGER ...` (publish) | This account isn't one of TCA's managers | Say only TCA's managers publish; the review still works |
+| `NOT LIVE YET ...` (publish) | Approved and merged, but Cloudflare hasn't deployed it after 10 minutes | Say so; the websites' developer looks at the Worker's builds in Cloudflare, then `--deploy <site>` |
 | `DEPLOY FAILED ... NO HOOK` (publish) | The `production` environment has no `DEPLOY_HOOK_<SITE>` secret for this dealer | Ask the websites' developer to add it, then `--deploy <site>` |
 | `DEPLOY FAILED ...` (publish) | Merged, but the live build didn't start | `node scripts/publish.mjs --deploy <site>` |
 
