@@ -12,7 +12,8 @@ from A-Auto, and published the same day at their addresses, closed to search eng
 |---|---|
 | 2026-11-25 | The dealers' websites are a clone of the TCA websites' setup (`Toyota-Centralasia/TCA-Website`): `.nib`, a Hugo site per folder, the same tools, rules and behaviour. They replace the earlier trial of one dealer in that repo (`astro/`, at `7371fe96`) |
 | 2026-11-25 | One design for every dealer. A change of design or pages goes to all of them, in every language; the check enforces it |
-| 2026-11-25 | People with write access publish themselves: they merge, or push straight to `main` |
+| 2026-11-25 | People with write access publish themselves: they merge, or push straight to `main`. Superseded 2026-12-22 |
+| 2026-12-22 | TCA publishes every dealer's website, after its team checks the preview, to keep the brand the same on every dealer. Dealers send for review only and never merge or push to `main`; a push to `main` builds nothing (`README.md`, Publishing: TCA only) |
 | 2026-11-25 | Languages: Russian, and the language of the dealer's country in Identity, the national site's default first |
 | 2026-11-25 | Models, trims, colours, prices, specs and photos come from VOLTS, not from the design's examples; branches, phones, addresses and hours from Identity |
 | 2026-11-25 | As few components as on the TCA websites: the navigation, footer, buttons, dialogs, calculator, and what reads live data. The rest is in the pages |

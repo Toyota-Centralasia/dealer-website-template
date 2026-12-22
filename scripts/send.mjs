@@ -1,14 +1,14 @@
-// Saves a dealer's changes on GitHub, and opens them for review or publishing. Run from the dealer repo.
+// Saves a dealer's changes on GitHub, and opens them for TCA's review. Run from the dealer repo.
 //
 //   node .dealer-website-template/scripts/send.mjs [--preview | --done] "<one line: what changed>"
 //
 // Without a flag it saves the work on a branch and builds nothing. --preview opens the pull request and waits for Cloudflare's
-// preview link. --done opens the pull request ready to publish: merging it publishes the website.
+// preview link. --done opens the pull request without a link. Only TCA publishes it, with scripts/publish.mjs.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { build } from './build.mjs';
-import { dealer, origin, run } from './lib.mjs';
+import { dealer, origin, previewLink, run } from './lib.mjs';
 
 const words = process.argv.slice(2);
 const mode = ['--preview', '--done'].find((m) => m === words[0]);
@@ -110,19 +110,14 @@ for (const ref of [`origin/${branch}`, `origin/${MAIN}`]) {
 }
 if (git('rev-parse', 'HEAD').out !== beforeMerge) stopOnFailedCheck();
 
-// Cloudflare builds only when release (on main: publish) or preview (on a branch: a preview link) changes. Every send writes
-// release once, which builds nothing on a branch, so merging publishes.
+// Cloudflare builds a branch only when its preview file changes. Pushes to main never build: TCA's publish starts the live build.
 const content = ['.', ':!release', ':!preview'];
 const lastChange = (path) => git('log', '-1', '--first-parent', '--format=%H', `origin/${MAIN}..HEAD`, '--', path).out;
 const changed = Boolean(git('diff', '--name-only', `origin/${MAIN}...HEAD`, '--', ...content).out);
-const unreleased = git('diff', '--quiet', `origin/${MAIN}`, 'HEAD', '--', 'release').ok;
 // A preview is built again only when the content changed since the last one, so running the send again only waits.
 const unpreviewed = () => { const at = lastChange('preview'); return !at || !git('diff', '--quiet', at, 'HEAD', '--', ...content).ok; };
-const write = [
-  ...(changed && unreleased ? ['release'] : []),
-  ...(mode === '--preview' && changed && unpreviewed() ? ['preview'] : []),
-];
-// preview never reaches main: every branch brings main in, and it would build a preview of each.
+const write = mode === '--preview' && changed && unpreviewed() ? ['preview'] : [];
+// preview never reaches main (publish.mjs takes it out too): every branch brings main in, and it would build a preview of each.
 const drop = mode === '--done' && existsSync('preview') ? ['preview'] : [];
 for (const f of write) writeFileSync(f, `${Date.now()}\n`);
 if (write.length && !git('add', ...write).ok) stop('ERROR could not save the changes, nothing was sent; run it again');
@@ -143,10 +138,8 @@ console.log(`SENT ${url}`);
 if (mode === '--done' || !changed) process.exit(0);
 
 // The preview is built for the push that wrote preview, so its build is on that commit or a later one.
-// Cloudflare's preview alias, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
 const worker = `tca-dealer-${site}`;
-const alias = branch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 62 - worker.length).replace(/-+$/, '');
-const link = `https://${alias}-${worker}.oasis-9c6.workers.dev`;
+const link = previewLink(site, branch);
 const commits = git('rev-list', '--first-parent', `${lastChange('preview') || 'HEAD'}^..HEAD`).out.split('\n');
 const opens = () => fetch(link, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
 const result = () => commits.map((sha) => run('gh', ['api', `repos/${repo}/commits/${sha}/check-runs`, '--jq', `.check_runs[] | select(.name == "Workers Builds: ${worker}") | .conclusion`]).out).find(Boolean);

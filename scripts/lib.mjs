@@ -7,6 +7,14 @@ import { fileURLToPath } from 'node:url';
 export const template = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const MEDIA = 'https://media.toyota-centralasia.com/dealer-websites';
 export const ACCOUNT = '9c68200716833fe9a548f581d03c6f02';
+export const ORG = 'Toyota-Centralasia';
+
+// Cloudflare's preview alias, checked 2026-11-23: lowercase, other characters to "-", cut to fit one 63-character DNS label.
+export function previewLink(site, branch) {
+  const worker = `tca-dealer-${site}`;
+  const alias = branch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 62 - worker.length).replace(/-+$/, '');
+  return `https://${alias}-${worker}.oasis-9c6.workers.dev`;
+}
 
 export function run(cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, ...opts });
