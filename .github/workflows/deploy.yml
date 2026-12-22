@@ -1,0 +1,39 @@
+# Starts one dealer's live build through its Worker's deploy hook. The hooks are secrets of the production environment, which
+# only its required reviewers (TCA's managers) can release, so nobody else can put a dealer's website live. scripts/publish.mjs
+# starts this and approves it with the manager's own account.
+name: deploy
+run-name: ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: The dealer's site, as in dealers/<site>.toml
+        required: true
+      id:
+        description: Names this run so publish.mjs can find it
+        required: true
+permissions: {}
+concurrency: deploy-${{ inputs.site }}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Call the deploy hook
+        env:
+          SITE: ${{ inputs.site }}
+          ROYAL_MOTORS: ${{ secrets.DEPLOY_HOOK_ROYAL_MOTORS }}
+          A_AUTO: ${{ secrets.DEPLOY_HOOK_A_AUTO }}
+          BYY: ${{ secrets.DEPLOY_HOOK_BYY }}
+          GU: ${{ secrets.DEPLOY_HOOK_GU }}
+          OTTO_MOTORS: ${{ secrets.DEPLOY_HOOK_OTTO_MOTORS }}
+          TAJ_MOTORS: ${{ secrets.DEPLOY_HOOK_TAJ_MOTORS }}
+        run: |
+          case "$SITE" in
+            royal-motors) hook=$ROYAL_MOTORS ;; a-auto) hook=$A_AUTO ;; byy) hook=$BYY ;; gu) hook=$GU ;;
+            otto-motors) hook=$OTTO_MOTORS ;; taj-motors) hook=$TAJ_MOTORS ;;
+            *) echo "UNKNOWN $SITE"; exit 1 ;;
+          esac
+          [ -n "$hook" ] || { echo "NO HOOK $SITE: the production environment has no DEPLOY_HOOK secret for it"; exit 1; }
+          curl -fsS -X POST "$hook" -o answer.json || { echo "DEPLOY FAILED $SITE: Cloudflare refused the hook"; exit 1; }
+          jq -r '"BUILD " + (.result.build_uuid // "started")' answer.json

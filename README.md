@@ -52,7 +52,7 @@ Everything else comes from here. On Cloudflare the dealer comes from the Worker'
 | Preview command | `npx wrangler versions upload --config .dealer-website-template/.build/$DEALER/wrangler.json` |
 | Build variables | `DEALER` = `<site>`; `HUGO_VERSION` = `0.170.1` |
 | Build watch paths | Production (`main`): one path that no repo has, set only in the dashboard and never written down here. Previews: `preview` |
-| Deploy hook | One, on `main`. Its URL goes only to TCA's team, for `scripts/publish.mjs` |
+| Deploy hook | One, on `main`. Its URL is the secret `DEPLOY_HOOK_<SITE>` (`ROYAL_MOTORS`, `A_AUTO`, ...) of this repo's `production` environment, and nowhere else |
 
 This repo is public, so the build clones it without a token. The Worker names don't change, so their custom domains stay attached.
 
@@ -60,16 +60,20 @@ This repo is public, so the build clones it without a token. The Worker names do
 
 Dealers never publish. A dealer's agent sends a finished change as a pull request with a preview link, and the dealer sends that link to
 its management and to TCA. TCA's agent, in this repo, reviews it (`scripts/review.mjs`) and, once TCA approves, publishes it
-(`scripts/publish.mjs`): it merges the pull request, calls the Worker's deploy hook, and records the publish as a GitHub deployment
+(`scripts/publish.mjs`): it merges the pull request, starts `.github/workflows/deploy.yml`, which calls the Worker's deploy hook, and
+records the publish as a GitHub deployment
 (`production`) of the dealer repo.
 
 A push to a dealer's `main` builds nothing, because production's watch path matches no file: a dealer who merges or pushes there by hand
 changes nothing live. The next review lists such commits, and TCA publishes only once it accepts them. Cloudflare still builds a push
 with 20 or more commits or 3,000 or more changed files, whatever the watch paths say.
 
-On TCA's computers, `~/.tca-dealer-websites/deploy-hooks.json` holds each Worker's deploy hook, as `{ "<site>": "<URL>" }`. Anyone with a
-hook's URL can start that dealer's live build: it never goes into a repo. A hook is made, or replaced if it leaks, in the Worker's
-Settings, Build, Deploy Hooks.
+Only TCA's managers can put a website live. The hooks are secrets of this repo's `production` environment (Settings, Environments),
+whose required reviewers are TCA's managers and which only `main` may use: the deploy workflow waits until one of them approves it, and
+`publish.mjs` approves it with the manager's own account, so for anyone else it never runs. The same reviewer list is who counts as
+TCA in the review. A manager also needs write access to this repo (to start the workflow) and to the dealer repos (to merge). Anyone
+with a hook's URL can start that dealer's live build: it is made, or replaced if it leaks, in the Worker's Settings, Build, Deploy Hooks,
+and goes only into the environment's secret.
 
 Not tried on Cloudflare yet.
 
@@ -82,7 +86,7 @@ Not tried on Cloudflare yet.
 | `node scripts/build.mjs local/<site> --site <site>` | Builds one dealer's website the way the host does |
 | `node scripts/send.mjs [--preview \| --done] "<what changed>"` | Run from a dealer repo, through `.dealer-website-template/`: the dealer's send |
 | `node scripts/review.mjs [<preview link \| pull request link>]` | TCA: what a dealer's pull request changes and what breaks the rules; without a link, every dealer's open pull requests and unpublished commits on `main` |
-| `node scripts/publish.mjs <link> --head <sha> [--accept-main]` | TCA: merges an approved pull request and starts the dealer's live build. `--deploy <site>` starts the live build of the dealer's `main` as it is |
+| `node scripts/publish.mjs <link> --head <sha> [--accept-main]` | TCA's managers: merges an approved pull request and starts the dealer's live build through the deploy workflow. `--deploy <site>` starts the live build of the dealer's `main` as it is |
 | `node scripts/media.mjs <file> <folder> [name]` | Run from a dealer repo: optimizes a file into its `media/`, for the send to upload |
 | `node scripts/doctor.mjs` | Run from a dealer repo: what the computer is missing. The sync asks for it again whenever this file changes |
 | `node scripts/compare.mjs <build> <build>` | For the move: compares two builds page by page (VOLTS's photo signatures, white space and how a character is written left out) |
