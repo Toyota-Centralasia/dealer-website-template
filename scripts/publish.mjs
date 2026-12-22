@@ -1,5 +1,5 @@
-// Publishes a dealer's change once TCA's team has approved it: merges its pull request and starts the live build. Run from this repo,
-// with an account that can push to it:
+// Publishes a dealer's change once TCA has approved it: merges its pull request and starts the live build. Run from this repo, by
+// one of TCA's managers (the required reviewers of the production environment):
 //
 //   node scripts/publish.mjs <preview link | pull request link> --head <sha> [--accept-main]
 //   node scripts/publish.mjs --deploy <site> [--accept-main]
@@ -8,48 +8,62 @@
 // --accept-main the person has seen the MAIN lines of the review (commits on the dealer's main that TCA never published) and accepts them.
 // --deploy      starts the live build of what is on the dealer's main already: after a build failed, or after a design release.
 //
-// Pushes to a dealer's main never build on Cloudflare; only the Worker's deploy hook does. Its URL is TCA's secret: it is kept in
-// ~/.tca-dealer-websites/deploy-hooks.json, as { "<site>": "<deploy hook URL>" }, and never in a repo.
-import { existsSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+// Pushes to a dealer's main never build on Cloudflare; only the Worker's deploy hook does. The hooks are secrets of this repo's
+// production environment, used by .github/workflows/deploy.yml, which waits for a manager's approval; this approves it.
+import { setTimeout as sleep } from 'node:timers/promises';
 import { dealer, run } from './lib.mjs';
-import { canPush, find, inspect, lastPublished, mainProblems, repoOf } from './review.mjs';
+import { find, inspect, isTca, lastPublished, mainProblems, repoOf, TEMPLATE_REPO } from './review.mjs';
 
-const HOOKS = join(homedir(), '.tca-dealer-websites', 'deploy-hooks.json');
 const argv = process.argv.slice(2);
 const option = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
 const acceptMain = argv.includes('--accept-main');
 const stop = (...lines) => { console.log(lines.join('\n')); process.exit(1); };
 const gh = (...args) => run('gh', args);
 
-function hook(site) {
-  const hooks = existsSync(HOOKS) ? JSON.parse(readFileSync(HOOKS, 'utf8')) : {};
-  return hooks[site] || stop(`NO HOOK ${site}: ${HOOKS} has no deploy hook for it; the websites' developer gives it`);
-}
-
 function refuseOnMain(main) {
   if (main.problems.length && !acceptMain) stop('REFUSED main has commits TCA never published:', ...main.problems);
 }
 
 async function deploy(site, sha, description) {
-  const repo = repoOf(site);
-  const res = await fetch(hook(site), { method: 'POST', signal: AbortSignal.timeout(30_000) }).catch((e) => ({ ok: false, status: e.message }));
-  const body = res.ok ? await res.json().catch(() => ({})) : {};
-  if (!res.ok || body.success === false) stop(`DEPLOY FAILED ${site} (${res.status}); try again with: node scripts/publish.mjs --deploy ${site}`);
+  const failed = (why) => stop(`DEPLOY FAILED ${site}: ${why}; try again with: node scripts/publish.mjs --deploy ${site}`);
+  const id = `${site}-${Date.now()}`;
+  const started = gh('workflow', 'run', 'deploy.yml', '--repo', TEMPLATE_REPO, '--ref', 'main', '-f', `site=${site}`, '-f', `id=${id}`);
+  if (!started.ok) failed(started.err);
+  let runId = '';
+  for (let i = 0; i < 40 && !runId; i++) {
+    await sleep(3000);
+    runId = gh('run', 'list', '--repo', TEMPLATE_REPO, '--workflow', 'deploy.yml', '--limit', '20', '--json', 'databaseId,displayTitle', '--jq', `.[] | select(.displayTitle == "${id}") | .databaseId`).out;
+  }
+  if (!runId) failed('the deploy workflow did not start on GitHub');
+  const env = gh('api', `repos/${TEMPLATE_REPO}/environments/production`, '--jq', '.id').out;
+  for (let i = 0; i < 40; i++) {
+    const waiting = gh('api', `repos/${TEMPLATE_REPO}/actions/runs/${runId}/pending_deployments`, '--jq', 'length').out;
+    if (waiting && waiting !== '0') {
+      const approved = gh('api', '--method', 'POST', `repos/${TEMPLATE_REPO}/actions/runs/${runId}/pending_deployments`,
+        '-F', `environment_ids[]=${env}`, '-f', 'state=approved', '-f', `comment=Publish ${site}: ${description}`.slice(0, 200));
+      if (!approved.ok) failed(`GitHub refused the approval: ${approved.err}`);
+      break;
+    }
+    if (gh('run', 'view', runId, '--repo', TEMPLATE_REPO, '--json', 'status', '--jq', '.status').out === 'completed') break;
+    await sleep(3000);
+  }
+  if (!gh('run', 'watch', runId, '--repo', TEMPLATE_REPO, '--exit-status', '--interval', '5').ok) {
+    const log = gh('run', 'view', runId, '--repo', TEMPLATE_REPO, '--log-failed').out;
+    failed(log.match(/(NO HOOK|UNKNOWN|DEPLOY FAILED)[^\n]*/)?.[0] || 'the deploy workflow failed');
+  }
   const record = { ref: sha, environment: 'production', auto_merge: false, required_contexts: [], description: description.slice(0, 140) };
-  const recorded = run('gh', ['api', '--method', 'POST', `repos/${repo}/deployments`, '--input', '-'], { input: JSON.stringify(record) });
+  const recorded = run('gh', ['api', '--method', 'POST', `repos/${repoOf(site)}/deployments`, '--input', '-'], { input: JSON.stringify(record) });
   if (!recorded.ok) console.log(`NOT RECORDED the live build started, but the next review won't know it: ${recorded.err}`);
-  console.log(`PUBLISHED ${site} ${dealer(site).baseURL} (live in a few minutes; build ${body.result?.build_uuid || 'started'})`);
+  console.log(`PUBLISHED ${site} ${dealer(site).baseURL} (live in a few minutes)`);
 }
 
-if (!canPush()) stop('NOT TCA this GitHub account can\'t push to the template: publishing is TCA\'s');
-
+const me = gh('api', 'user', '--jq', '.login').out;
 try {
+  if (!isTca(me)) stop(`NOT A MANAGER ${me || 'this account'} is not a required reviewer of the template's production environment: only TCA's managers publish`);
+
   const site = option('--deploy');
   if (site) {
     dealer(site);
-    hook(site);
     const repo = repoOf(site);
     refuseOnMain(mainProblems(repo, lastPublished(repo)));
     const sha = gh('api', `repos/${repo}/commits/main`, '--jq', '.sha').out || stop(`ERROR could not read ${repo}'s main`);
@@ -61,7 +75,6 @@ try {
   const link = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--head');
   if (!link || !head) stop('ERROR usage: publish.mjs <preview link | pull request link> --head <sha> [--accept-main]');
   const { site: dealerSite, number } = find(link);
-  hook(dealerSite);
   const r = inspect(dealerSite, number);
   const { repo, pr } = r;
   if (pr.state !== 'OPEN') stop(`NOT OPEN #${number} is ${pr.state.toLowerCase()}`);

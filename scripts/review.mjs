@@ -7,7 +7,7 @@
 import { pathToFileURL } from 'node:url';
 import { dealer, dealers, ORG, previewLink, run } from './lib.mjs';
 
-const TEMPLATE_REPO = `${ORG}/dealer-website-template`;
+export const TEMPLATE_REPO = `${ORG}/dealer-website-template`;
 const PULL = /github\.com\/toyota-centralasia\/dealer-([a-z0-9-]+)\/pull\/(\d+)/i;
 const PREVIEW = /^https?:\/\/([a-z0-9-]+?)-tca-dealer-([a-z0-9-]+)\.oasis-9c6\.workers\.dev/i;
 const allowed = (path) => /^content\/.+\.md$/.test(path) || ['dealer.yaml', 'release', 'preview'].includes(path);
@@ -21,16 +21,15 @@ function json(...args) {
 
 export const repoOf = (site) => `${ORG}/dealer-${site}`;
 
-// TCA's team are the accounts that can push to this template; dealers can only read it.
+// TCA's team can push to this template; dealers can only read it.
 export const canPush = () => gh('api', `repos/${TEMPLATE_REPO}`, '--jq', '.permissions.push').out === 'true';
-const tca = new Map();
+
+// TCA's managers are the required reviewers of this template's production environment: only they can release the deploy hooks.
+let managers;
 export function isTca(login) {
-  if (!login) return false;
-  if (!tca.has(login)) {
-    const permission = gh('api', `repos/${TEMPLATE_REPO}/collaborators/${login}/permission`, '--jq', '.permission').out;
-    tca.set(login, ['admin', 'maintain', 'write'].includes(permission));
-  }
-  return tca.get(login);
+  managers ??= json('api', `repos/${TEMPLATE_REPO}/environments/production`).protection_rules
+    .filter((r) => r.type === 'required_reviewers').flatMap((r) => r.reviewers.map((x) => x.reviewer.login).filter(Boolean));
+  return Boolean(login) && managers.includes(login);
 }
 
 export function find(link) {
@@ -48,7 +47,7 @@ export function find(link) {
   return { site, number: pr.number };
 }
 
-// Each publish is recorded as a GitHub deployment of the dealer repo; only one made by TCA's team counts.
+// Each publish is recorded as a GitHub deployment of the dealer repo; only one made by a TCA manager counts.
 export function lastPublished(repo) {
   const list = json('api', `repos/${repo}/deployments?environment=production&per_page=100`);
   return list.find((d) => isTca(d.creator?.login))?.sha || null;
@@ -59,7 +58,7 @@ function publishedByTca(repo, sha) {
   return pulls.some((p) => p.merge_commit_sha === sha && p.merged_at && isTca(json('api', `repos/${repo}/pulls/${p.number}`).merged_by?.login));
 }
 
-// Every commit on main since the last publish must be a pull request that TCA's team merged.
+// Every commit on main since the last publish must be a pull request that one of TCA's managers merged.
 export function mainProblems(repo, since) {
   if (!since) return { problems: [], note: 'LIVE unknown: no publish recorded yet, so main was not checked' };
   const compare = json('api', `repos/${repo}/compare/${since}...main`);
