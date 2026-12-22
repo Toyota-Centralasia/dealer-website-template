@@ -165,6 +165,8 @@ export function build(site, repo, { out, host = false } = {}) {
   const wrong = [...unknownFields(repo), ...brokenPages(out)];
   if (wrong.length) return { error: `The website would be published with these mistakes:\n${wrong.join('\n')}` };
   if (host) {
+    // publish.mjs reads it to know when the commit it approved is live.
+    writeFileSync(join(out, 'build.txt'), `${run('git', ['-C', repo, 'rev-parse', 'HEAD']).out}\n`);
     writeFileSync(join(dir, 'wrangler.json'), JSON.stringify({
       name: `tca-dealer-${site}`,
       account_id: ACCOUNT,

@@ -9,7 +9,8 @@
 // --deploy      starts the live build of what is on the dealer's main already: after a build failed, or after a design release.
 //
 // Pushes to a dealer's main never build on Cloudflare; only the Worker's deploy hook does. The hooks are secrets of this repo's
-// production environment, used by .github/workflows/deploy.yml, which waits for a manager's approval; this approves it.
+// production environment, used by .github/workflows/deploy.yml, which waits for a manager's approval; this approves it. The approval of the
+// commit is recorded first, as a GitHub deployment, because the Worker's deploy guard (scripts/deploy-guard.mjs) deploys nothing else.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { dealer, run } from './lib.mjs';
 import { find, inspect, isTca, lastPublished, mainProblems, repoOf, TEMPLATE_REPO } from './review.mjs';
@@ -24,8 +25,18 @@ function refuseOnMain(main) {
   if (main.problems.length && !acceptMain) stop('REFUSED main has commits TCA never published:', ...main.problems);
 }
 
+// The approval comes first: the Worker's deploy guard lets a build go live only for a commit a manager recorded this way.
+function approve(site, sha, description) {
+  const record = { ref: sha, environment: 'production', auto_merge: false, required_contexts: [], description: description.slice(0, 140) };
+  const made = run('gh', ['api', '--method', 'POST', `repos/${repoOf(site)}/deployments`, '--input', '-', '--jq', '.id'], { input: JSON.stringify(record) });
+  if (!made.ok || !made.out) stop(`ERROR could not record the approval of ${site}, so its build would be refused: ${made.err}`);
+  return (state) => gh('api', '--method', 'POST', `repos/${repoOf(site)}/deployments/${made.out}/statuses`, '-f', `state=${state}`);
+}
+
 async function deploy(site, sha, description) {
-  const failed = (why) => stop(`DEPLOY FAILED ${site}: ${why}; try again with: node scripts/publish.mjs --deploy ${site}`);
+  const status = approve(site, sha, description);
+  const failed = (why) => { status('failure'); stop(`DEPLOY FAILED ${site}: ${why}; try again with: node scripts/publish.mjs --deploy ${site}`); };
+  status('in_progress');
   const id = `${site}-${Date.now()}`;
   const started = gh('workflow', 'run', 'deploy.yml', '--repo', TEMPLATE_REPO, '--ref', 'main', '-f', `site=${site}`, '-f', `id=${id}`);
   if (!started.ok) failed(started.err);
@@ -51,10 +62,17 @@ async function deploy(site, sha, description) {
     const log = gh('run', 'view', runId, '--repo', TEMPLATE_REPO, '--log-failed').out;
     failed(log.match(/(NO HOOK|UNKNOWN|DEPLOY FAILED)[^\n]*/)?.[0] || 'the deploy workflow failed');
   }
-  const record = { ref: sha, environment: 'production', auto_merge: false, required_contexts: [], description: description.slice(0, 140) };
-  const recorded = run('gh', ['api', '--method', 'POST', `repos/${repoOf(site)}/deployments`, '--input', '-'], { input: JSON.stringify(record) });
-  if (!recorded.ok) console.log(`NOT RECORDED the live build started, but the next review won't know it: ${recorded.err}`);
-  console.log(`PUBLISHED ${site} ${dealer(site).baseURL} (live in a few minutes)`);
+  // Every live build writes the commit it built into build.txt; the Worker's own address skips the domain's cache.
+  const live = `https://tca-dealer-${site}.oasis-9c6.workers.dev/build.txt`;
+  for (const end = Date.now() + 10 * 60_000; Date.now() < end; await sleep(10_000)) {
+    const built = await fetch(live, { cache: 'no-store', signal: AbortSignal.timeout(10_000) }).then((r) => (r.ok ? r.text() : ''), () => '');
+    if (built.trim() === sha) {
+      status('success');
+      console.log(`PUBLISHED ${site} ${dealer(site).baseURL}`);
+      return;
+    }
+  }
+  stop(`NOT LIVE YET ${site}: Cloudflare has not deployed ${sha.slice(0, 7)} after 10 minutes; look at the Worker's builds in Cloudflare`);
 }
 
 const me = gh('api', 'user', '--jq', '.login').out;
@@ -78,7 +96,9 @@ try {
   const r = inspect(dealerSite, number);
   const { repo, pr } = r;
   if (pr.state !== 'OPEN') stop(`NOT OPEN #${number} is ${pr.state.toLowerCase()}`);
-  if (!pr.headRefOid.startsWith(head)) stop(`CHANGED the dealer sent more after the review; review it again (HEAD ${pr.headRefOid})`);
+  // A head that only took the preview file out (an earlier publish that stopped half-way) is still what was reviewed.
+  const since = pr.headRefOid.startsWith(head) ? [] : gh('api', `repos/${repo}/compare/${head}...${pr.headRefOid}`, '--jq', '.files[].filename').out.split('\n').filter((f) => f && f !== 'preview');
+  if (since.length) stop(`CHANGED the dealer sent more after the review; review it again (HEAD ${pr.headRefOid})`);
   if (r.problems.length) stop('REFUSED the dealer must fix this in the pull request first:', ...r.problems);
   refuseOnMain(r.main);
 
@@ -90,6 +110,11 @@ try {
       '-f', `sha=${blob}`, '-f', `branch=${pr.headRefName}`, '--jq', '.commit.sha');
     if (!removed.ok) stop(`ERROR could not take the preview file out: ${removed.err}`);
     sha = removed.out;
+  }
+  // GitHub refuses a merge until it has checked the newest commit.
+  for (let i = 0; i < 20; i++) {
+    if (gh('pr', 'view', String(number), '--repo', repo, '--json', 'mergeable', '--jq', '.mergeable').out === 'MERGEABLE') break;
+    await sleep(3000);
   }
   const merged = gh('pr', 'merge', String(number), '--repo', repo, '--squash', '--match-head-commit', sha);
   if (!merged.ok) stop(`ERROR GitHub refused the merge: ${merged.err}`);
