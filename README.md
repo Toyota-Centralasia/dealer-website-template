@@ -115,10 +115,10 @@ The design's own pictures (404, the quotation mark, the history's line, the cont
 
 - Done: the design moved here and `main` is the template; all six dealers have their own repo, with their pages as data, and build as
   before; the build and the local preview put a dealer's content into the design and refuse anything that isn't data.
-- Moving: each Worker, from this repo's old `site/<site>` folders to its dealer repo (Royal Motors first). Until a Worker moves, its site
-  stays on its last deploy.
-- Not done: a check of each page's fields, the media command and the send for dealer repos, the release Action.
-- TCA publishes (2026-12-22): written, not yet tried on Cloudflare; each Worker needs its watch path and deploy hook first.
+- Every Worker builds from its dealer repo. A site stays on its last deploy until TCA first publishes it.
+- Not done: a check of each page's fields, the media command and the send for dealer repos.
+- TCA publishes (2026-12-22): set up on all six Workers. Royal Motors was published end to end, and an empty commit on each dealer's
+  `main` was built by Cloudflare and did not go live.
 
 ## Setting up a dealer's computer
 
