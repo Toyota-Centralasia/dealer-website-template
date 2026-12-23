@@ -4,7 +4,7 @@
 {{- if not site.Home.Params.noindex }}
   <url><loc>{{ print (strings.TrimSuffix "/" site.BaseURL) (partial "href.html" site.Home) }}</loc></url>
 {{- end }}
-{{- range sort site.RegularPages "RelPermalink" }}{{ if not (or .Params.noindex (eq .File.ContentBaseName "404")) }}
+{{- range sort (where site.Pages "Kind" "in" (slice "page" "section")) "RelPermalink" }}{{ if not (or .Params.noindex (eq .File.ContentBaseName "404")) }}
   <url><loc>{{ print (strings.TrimSuffix "/" site.BaseURL) (partial "href.html" .) }}</loc></url>
 {{- end }}{{ end }}
 {{- end }}
