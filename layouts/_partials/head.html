@@ -38,15 +38,24 @@
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
 {{- /* The forms' lists of models, for this market only. A country's forms name one as their vehicleApi: /forms/models.json has the models of
-the models page; /forms/test-drive.models.{lang}.json has the trims on sale here that VOLTS offers for a test drive, or every model while it offers none. */ -}}
+the models page; /forms/test-drive.models.{lang}.json has the trims on sale here that VOLTS offers for a test drive, or every model while it offers none.
+A trim is in capitals after its model's name, and doesn't say "hybrid" again after HEV. */ -}}
 {{- if .IsHome }}
-  {{- $options := slice }}{{ $onSale := slice }}{{ $drives := slice }}
+  {{- $options := slice }}{{ $onSale := slice }}{{ $drives := slice }}{{ $names := dict }}
   {{- range partial "data/models.html" . }}
     {{- $options = $options | append (dict "ID" .slug "Title" .name) }}
+    {{- $names = merge $names (dict (string .dto.id) .name) }}
     {{- range .variants }}{{ $onSale = $onSale | append (string .id) }}{{ end }}
   {{- end }}
   {{- $url := print "https://vehicles-cms-functions-adp.azurewebsites.net/api/cms/website/vehicle-options?availableForTestDrive=true&accept-language=" site.Language.Lang }}
-  {{- range partialCached "data/remote.html" $url $url }}{{ if in $onSale (string .ID) }}{{ $drives = $drives | append (dict "ID" .ID "Title" .Title) }}{{ end }}{{ end }}
+  {{- range partialCached "data/remote.html" $url $url }}
+    {{- if in $onSale (string .ID) }}
+      {{- $name := index $names (string .ModelID) | default "" }}
+      {{- $trim := strings.TrimPrefix $name .Title | upper }}
+      {{- if strings.HasSuffix $name "HEV" }}{{ $trim = replaceRE `\s+(GIBRID|HYBRID|ГИБРИД|HEV)$` "" $trim }}{{ end }}
+      {{- $drives = $drives | append (dict "ID" .ID "Title" (print $name $trim)) }}
+    {{- end }}
+  {{- end }}
   {{- (resources.FromString "forms/models.json" ($options | jsonify)).Publish }}
   {{- (resources.FromString (print "forms/test-drive.models." site.Language.Lang ".json") ($drives | default $options | jsonify)).Publish }}
 {{- end }}
