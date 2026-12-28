@@ -154,7 +154,7 @@
       "name": "vehicle",
       "useNamedValue": true,
       "vehicleIdQueryParam": "model",
-      "vehicleApi": "https://vehicles-cms-functions-adp.azurewebsites.net/api/cms/website/vehicle-options",
+      "vehicleApi": "/forms/models.json",
       "localization": {
         "en": {
           "label": "Vehicle model",

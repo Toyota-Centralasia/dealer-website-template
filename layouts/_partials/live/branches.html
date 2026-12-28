@@ -49,7 +49,8 @@
         {{- $phone := $b.Phone | default $d.company.Phone | default "" }}
         {{- $email := $b.Email | default $d.company.Email | default "" }}
         {{- $hours := slice }}
-        {{- range slice $b.WorkingDays $b.WorkingHours }}{{ with . }}{{ with trim . " " }}{{ $hours = $hours | append . }}{{ end }}{{ end }}{{ end }}
+        {{- /* Identity has the working days in Russian only; workingDays in branches.json has them in the page's language. */}}
+        {{- range slice $b.WorkingDays $b.WorkingHours }}{{ with . }}{{ with trim . " " }}{{ $hours = $hours | append (index ($c.workingDays | default dict) . | default .) }}{{ end }}{{ end }}{{ end }}
         {{- $details := slice
           (dict "label" $labels.address "value" (trim ($b.Address | default "") " "))
           (dict "label" $labels.phone "value" $phone "href" (cond (ne $phone "") (print "tel:" (replaceRE `[^+\d]` "" $phone)) ""))
@@ -64,7 +65,8 @@
             <div><dt>{{ .label }}</dt><dd>{{ if .href }}<a href="{{ .href | safeURL }}">{{ $value | safeHTML }}</a>{{ else }}{{ $value | safeHTML }}{{ end }}</dd></div>
             {{- end }}
           </dl>
-          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button></div>
+          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button>
+            {{- if and $b.Latitude $b.Longitude }}<a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $b.Latitude }},{{ $b.Longitude }}" target="_blank" rel="noopener noreferrer"><span>{{ $c.directionsText }}</span>{{ partial "icons/external-link.html" $ }}</a>{{ end }}</div>
         </div>
         {{- end }}
       </div>

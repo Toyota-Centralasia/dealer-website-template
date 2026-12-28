@@ -512,9 +512,18 @@ function storyBar(bar, api, { duration = 5000 } = {}) {
 // ---- Tickets forms: the ADP web components post every request to Tickets, with the site and the page it came from.
 const ADP = 'https://cdn.jsdelivr.net/npm/adp-web-components@latest/dist/components/';
 let adpReady;
+// The forms' own requests. Identity's short list of dealer centres comes unsorted, so it is put in Identity's order, as on the contacts page.
+async function formFetch(url, init) {
+  const response = await fetch(url, init);
+  if (!response.ok || !String(url).includes('/company-branch?')) return response;
+  const list = await response.clone().json().catch(() => null);
+  if (!Array.isArray(list)) return response;
+  const order = (b) => b.DisplayOrder ?? Infinity;
+  return Response.json(list.sort((a, b) => (order(a) === order(b) ? 0 : order(a) - order(b))));
+}
 function loadForms() {
   adpReady ||= fetch('/forms/adp-language-pack.json').then((r) => r.json()).catch(() => null).then((languagePacks) => {
-    if (languagePacks) globalThis[Symbol.for('shiftsoftware.adp-web-components.host-config')] = { languagePacks };
+    globalThis[Symbol.for('shiftsoftware.adp-web-components.host-config')] = { fetch: formFetch, ...(languagePacks && { languagePacks }) };
     for (const name of ['general-inquiry-form', 'test-drive-form', 'service-booking-form']) {
       const s = document.createElement('script');
       s.type = 'module'; s.async = true; s.src = `${ADP}${name}.js`;
@@ -524,9 +533,10 @@ function loadForms() {
   return adpReady;
 }
 
-// A form structure whose dealer list only offers one company's branches.
+// A form structure whose dealer list only offers one company's branches, and whose list of models is in the page's language.
 const scopeToCompany = (node, id) => (Array.isArray(node) ? node.map((n) => scopeToCompany(n, id)) : node && typeof node === 'object'
-  ? Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === 'branchApi' && typeof v === 'string' ? `${v}${v.includes('?') ? '&' : '?'}companyId=${id}` : scopeToCompany(v, id)])) : node);
+  ? Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === 'branchApi' && typeof v === 'string' ? `${v}${v.includes('?') ? '&' : '?'}companyId=${id}`
+    : k === 'vehicleApi' && typeof v === 'string' ? v.replace('{lang}', document.documentElement.lang) : scopeToCompany(v, id)])) : node);
 
 // Puts a form in slot and ties it to its submit button. `on` receives ready/loading/success events.
 const FORM_TAGS = { inquiry: 'general-inquiry-form', testDrive: 'test-drive-form', serviceBooking: 'service-booking-form' };

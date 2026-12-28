@@ -14,6 +14,10 @@
     "email": "Email:",
     "workingHours": "Iş vaqti:"
   },
+  "workingDays": {
+    "Ежедневно": "Har kuni",
+    "Пн - Сб": "Du - Şa"
+  },
   "directionsText": "Yönaliş belgilaş",
   "cta": {
     "text": "Diler bilan boğlaniş",
