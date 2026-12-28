@@ -49,7 +49,8 @@
         {{- $phone := $b.Phone | default $d.company.Phone | default "" }}
         {{- $email := $b.Email | default $d.company.Email | default "" }}
         {{- $hours := slice }}
-        {{- range slice $b.WorkingDays $b.WorkingHours }}{{ with . }}{{ with trim . " " }}{{ $hours = $hours | append . }}{{ end }}{{ end }}{{ end }}
+        {{- /* Identity has the working days in Russian only; workingDays in branches.json has them in the page's language. */}}
+        {{- range slice $b.WorkingDays $b.WorkingHours }}{{ with . }}{{ with trim . " " }}{{ $hours = $hours | append (index ($c.workingDays | default dict) . | default .) }}{{ end }}{{ end }}{{ end }}
         {{- $details := slice
           (dict "label" $labels.address "value" (trim ($b.Address | default "") " "))
           (dict "label" $labels.phone "value" $phone "href" (cond (ne $phone "") (print "tel:" (replaceRE `[^+\d]` "" $phone)) ""))
