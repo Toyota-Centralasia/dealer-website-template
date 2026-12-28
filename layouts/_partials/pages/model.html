@@ -30,6 +30,11 @@ labels and spec rows in data/<language>/model.json. */ -}}
   ) -}}
 {{- end -}}
 
+{{- /* The finance calculator stands only where the country has bank terms (data/rates.json); without it the price button leads to the consultation form. */ -}}
+{{- $calculator := false -}}
+{{- range hugo.Data.rates }}{{ if . }}{{ $calculator = true }}{{ end }}{{ end -}}
+{{- $priceTarget := cond $calculator (index hugo.Data site.Language.Lang "calculator").id $c.consultation.id -}}
+
 {{- /* Hero: the market's own title, copy and photo. */ -}}
 {{- $heroImage := partial "file-url.html" $hero.desktopPhoto | default (partial "file-url.html" $dto.heroImage) -}}
 {{- $heroMobile := partial "file-url.html" $hero.mobilePhoto -}}
@@ -47,7 +52,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
       {{- with $hero.description }}
       <div class="banner-mobile-desc">{{ . | safeHTML }}</div>
       {{- end }}
-      <div class="banner-mobile-ctas"><a class="btn" href="#prices"><span>{{ $c.hero.ctaText }}</span></a></div>
+      <div class="banner-mobile-ctas"><a class="btn" href="#{{ $priceTarget }}"><span>{{ $c.hero.ctaText }}</span></a></div>
     </div>
     <div class="banner-desktop model-hero-desktop">
       <div class="container pad">
@@ -58,7 +63,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
         {{- with $hero.description }}
         <div class="model-hero-desc">{{ . | safeHTML }}</div>
         {{- end }}
-        <div class="banner-ctas"><a class="btn btn--squeeze" href="#prices"><span>{{ $c.hero.ctaText }}</span></a></div>
+        <div class="banner-ctas"><a class="btn btn--squeeze" href="#{{ $priceTarget }}"><span>{{ $c.hero.ctaText }}</span></a></div>
       </div>
     </div>
   </div>
@@ -219,7 +224,9 @@ labels and spec rows in data/<language>/model.json. */ -}}
 </section>
 {{- end }}
 
-{{ partial "finance-calculator.html" (dict "page" . "model" $m) }}
+{{- with $calculator }}
+{{ partial "finance-calculator.html" (dict "page" $ "model" $m) }}
+{{- end }}
 
 <section id="benefits" class="pad container">
   <ul class="benefits">
