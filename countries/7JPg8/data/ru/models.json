@@ -99,7 +99,7 @@
       {
         "id": "fuel",
         "spec": "fuel",
-        "label": "Топливо:",
+        "label": "Двигатель:",
         "options": [
           {
             "id": "petrol",

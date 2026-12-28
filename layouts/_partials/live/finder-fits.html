@@ -1,0 +1,11 @@
+{{- /* Whether a model (model) belongs to an option (option) of one of the model finder's filters (filter): one of its trims has one of the option's values.
+VOLTS gives a hybrid's fuel as petrol, so by fuel a model with HEV in its name is a hybrid and nothing else. */ -}}
+{{- $fits := false -}}
+{{- $spec := .filter.spec -}}
+{{- $values := .option.values -}}
+{{- if and (eq $spec "fuel") (findRE `\bHEV\b` .model.name) -}}
+  {{- $fits = in $values "Hybrid" -}}
+{{- else -}}
+  {{- range .model.variants }}{{ if in $values (index (partial "data/trim-specs.html" .) $spec | default "") }}{{ $fits = true }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $fits -}}
