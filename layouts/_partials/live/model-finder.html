@@ -7,7 +7,7 @@
   <div>
     {{- range $o := .options }}
     {{- $any := false }}
-    {{- range $models }}{{ range .variants }}{{ if in $o.values (index (partial "data/trim-specs.html" .) $f.spec | default "") }}{{ $any = true }}{{ end }}{{ end }}{{ end }}
+    {{- range $models }}{{ if partial "live/finder-fits.html" (dict "model" . "filter" $f "option" $o) }}{{ $any = true }}{{ end }}{{ end }}
     <label><input class="sr-only" type="checkbox" name="{{ $f.id }}" value="{{ .id }}"{{ if not $any }} disabled{{ end }}>{{ .label }}</label>
     {{- end }}
   </div>

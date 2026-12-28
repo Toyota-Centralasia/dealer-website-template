@@ -896,27 +896,6 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 @media (min-width: 1280px) { .national-hero-desktop { margin-top: 222px; } .national-desc { max-width: 440px; font-size: 18px; } }
 @media (min-width: 1536px) { .national-hero h1 { font-size: 78px; } }
 
-/* Inquiry form over a wide picture (HEV, dealer pages). */
-.inquiry { padding-bottom: 24px; }
-.inquiry-bg { position: relative; width: 100%; background: #000; }
-.inquiry-img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.inquiry-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 32px 24px 56px; background: #fff; box-shadow: 0 0 30px 0 rgba(13, 16, 45, .07), 0 23px 46px -11px rgba(13, 16, 45, .1); }
-.inquiry-card .toyota-mark { width: 45px; height: 45px; }
-.inquiry-card h2 { font-size: 30px; color: #1c244b; text-transform: uppercase; }
-.inquiry-sub { margin-bottom: 16px; font-size: 16px; font-weight: 300; color: #172640; }
-.inquiry-card .form-embed { width: 100%; gap: 37px; }
-.inquiry-card .form-slot { justify-content: flex-start; height: 367px; min-height: 0; }
-@media (min-width: 640px) { .inquiry-card .form-slot { height: 233px; } }
-@media (min-width: 768px) { .inquiry-card { padding-inline: 32px; } }
-@media (min-width: 1024px) {
-  .inquiry { padding-bottom: 0; }
-  .inquiry-bg { aspect-ratio: 1920 / 667; padding: 79px 0 92px; }
-  .inquiry-img { display: block; }
-  .inquiry-card { max-width: 666px; margin: 0 24px 0 auto; padding: 48px; }
-  .inquiry-card .toyota-mark { display: none; }
-}
-@media (min-width: 1536px) { .inquiry-card { margin: 0 0 0 55%; } }
-
 .ink { color: var(--ink); }
 .semibold { font-weight: 600; }
 
@@ -1476,6 +1455,12 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .dealer-tabs a:hover { border-color: var(--primary); color: var(--primary); }
 .dealer-tabs > * { transition: background-color .25s cubic-bezier(.4, 0, .2, 1), border-color .25s cubic-bezier(.4, 0, .2, 1), color .25s cubic-bezier(.4, 0, .2, 1); }
 .dealer-tabs [aria-current] { border-color: var(--primary); background: var(--primary); font-weight: 600; color: #fff; pointer-events: none; }
+/* The chosen tab lies over its neighbours, and the borders they share are red, so no grey line shows at its edge. */
+.dealer-tabs > * { position: relative; }
+.dealer-tabs > :hover { z-index: 1; }
+.dealer-tabs > [aria-current] { z-index: 2; }
+.dealer-tabs > [aria-current] + * { border-inline-start-color: var(--primary); }
+.dealer-tabs > :has(+ [aria-current]) { border-inline-end-color: var(--primary); }
 .dealer-details { margin-top: 18px; border-top: 1px solid #d9d9d9; }
 .dealer-details div { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-block: 11px; border-bottom: 1px solid #d9d9d9; }
 .dealer-details dt { font-size: 14px; font-weight: 300; color: #6b6b6b; }
@@ -1820,14 +1805,6 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 @media (min-width: 1280px) { .hero--home .hero-desc { margin-top: 40px; } }
 @media (min-width: 1568px) { .hero--home .hero-inner { padding-inline: 0; } }
 
-/* Inquiry card with the long test-drive form: as tall as the form. */
-.inquiry-card--tall .form-slot { height: auto; min-height: 367px; }
-.inquiry-card h2, .inquiry-sub { text-align: center; }
-@media (min-width: 1024px) {
-  .inquiry-bg:has(.inquiry-card--tall) { aspect-ratio: auto; padding-block: 68px; }
-  .inquiry-card--tall .form-slot { min-height: 380px; }
-}
-
 /* A card's button is the size of its label on wide screens, as drawn. */
 @media (min-width: 768px) {
   #models .lineup-card .btn { align-self: center; width: 246px; max-width: 100%; min-height: 50px; font-size: 16px; font-weight: 300; }
@@ -1968,7 +1945,7 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .hit-head { display: flex; align-items: center; gap: 16px; }
 .hit-head img { flex-shrink: 0; width: 38%; max-width: 148px; aspect-ratio: 148 / 95; object-fit: contain; }
 .hit-head > div { min-width: 0; padding: 4px 0 4px 16px; border-inline-start: 1px solid var(--primary); }
-.hit h3 { font-size: 20px; line-height: 120%; font-weight: 300; color: #111; text-transform: uppercase; }
+.hit h3 { font-size: clamp(14px, 4.7vw, 20px); line-height: 120%; font-weight: 300; color: #111; text-transform: uppercase; }
 .hit-head p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 8px; font-size: 14px; line-height: 150%; font-weight: 300; color: #444; }
 .hit-stats { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 0 12px; margin-top: 28px; text-align: center; }
 .hit-stats div { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }

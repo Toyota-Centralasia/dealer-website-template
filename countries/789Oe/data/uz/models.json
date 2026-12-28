@@ -99,7 +99,7 @@
       {
         "id": "fuel",
         "spec": "fuel",
-        "label": "Yoqilği:",
+        "label": "Dvigatel:",
         "options": [
           {
             "id": "petrol",

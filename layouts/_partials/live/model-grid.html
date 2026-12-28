@@ -12,9 +12,7 @@
   {{- $tags := slice }}
   {{- range $f := $c.finder.filters }}
     {{- range $o := .options }}
-      {{- $fits := false }}
-      {{- range $m.variants }}{{ if in $o.values (index (partial "data/trim-specs.html" .) $f.spec | default "") }}{{ $fits = true }}{{ end }}{{ end }}
-      {{- if $fits }}{{ $tags = $tags | append (print $f.id ":" $o.id) }}{{ end }}
+      {{- if partial "live/finder-fits.html" (dict "model" $m "filter" $f "option" $o) }}{{ $tags = $tags | append (print $f.id ":" $o.id) }}{{ end }}
     {{- end }}
   {{- end }}
   {{- $cta := $c.grid.contactCta }}
