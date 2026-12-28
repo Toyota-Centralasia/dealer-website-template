@@ -37,9 +37,16 @@
 <link rel="preconnect" href="https://tca-storage-fchqc9fxcaahbjcg.a01.azurefd.net" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
-{{- /* The forms' list of models: the same models as the models page. A country's forms use it by naming /forms/models.json as their vehicleApi. */ -}}
+{{- /* The forms' lists of models, for this market only. A country's forms name one as their vehicleApi: /forms/models.json has the models of
+the models page; /forms/test-drive.models.{lang}.json has the trims on sale here that VOLTS offers for a test drive, or every model while it offers none. */ -}}
 {{- if .IsHome }}
-  {{- $options := slice }}
-  {{- range partial "data/models.html" . }}{{ $options = $options | append (dict "ID" .slug "Title" .name) }}{{ end }}
+  {{- $options := slice }}{{ $onSale := slice }}{{ $drives := slice }}
+  {{- range partial "data/models.html" . }}
+    {{- $options = $options | append (dict "ID" .slug "Title" .name) }}
+    {{- range .variants }}{{ $onSale = $onSale | append (string .id) }}{{ end }}
+  {{- end }}
+  {{- $url := print "https://vehicles-cms-functions-adp.azurewebsites.net/api/cms/website/vehicle-options?availableForTestDrive=true&accept-language=" site.Language.Lang }}
+  {{- range partialCached "data/remote.html" $url $url }}{{ if in $onSale (string .ID) }}{{ $drives = $drives | append (dict "ID" .ID "Title" .Title) }}{{ end }}{{ end }}
   {{- (resources.FromString "forms/models.json" ($options | jsonify)).Publish }}
+  {{- (resources.FromString (print "forms/test-drive.models." site.Language.Lang ".json") ($drives | default $options | jsonify)).Publish }}
 {{- end }}

@@ -524,9 +524,10 @@ function loadForms() {
   return adpReady;
 }
 
-// A form structure whose dealer list only offers one company's branches.
+// A form structure whose dealer list only offers one company's branches, and whose list of models is in the page's language.
 const scopeToCompany = (node, id) => (Array.isArray(node) ? node.map((n) => scopeToCompany(n, id)) : node && typeof node === 'object'
-  ? Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === 'branchApi' && typeof v === 'string' ? `${v}${v.includes('?') ? '&' : '?'}companyId=${id}` : scopeToCompany(v, id)])) : node);
+  ? Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === 'branchApi' && typeof v === 'string' ? `${v}${v.includes('?') ? '&' : '?'}companyId=${id}`
+    : k === 'vehicleApi' && typeof v === 'string' ? v.replace('{lang}', document.documentElement.lang) : scopeToCompany(v, id)])) : node);
 
 // Puts a form in slot and ties it to its submit button. `on` receives ready/loading/success events.
 const FORM_TAGS = { inquiry: 'general-inquiry-form', testDrive: 'test-drive-form', serviceBooking: 'service-booking-form' };
