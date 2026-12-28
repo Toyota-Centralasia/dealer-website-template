@@ -1645,9 +1645,9 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .xp-turns [aria-current="true"] { background: var(--primary); }
 .xp-list { display: grid; column-gap: 32px; }
 .xp-list div { display: flex; align-items: center; gap: 12px; padding-block: 11px; border-bottom: 1px solid #e6e6e6; }
-.xp-list dt { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 300; color: #6b6b6b; }
+.xp-list dt { display: flex; min-width: 0; align-items: center; gap: 12px; font-size: 14px; font-weight: 300; color: #6b6b6b; }
 .xp-list img { flex-shrink: 0; width: 18px; height: 18px; object-fit: contain; }
-.xp-list dd { flex: 1; min-width: 0; padding-inline-start: 8px; text-align: right; font-size: 14px; color: #1e1e1e; text-wrap: pretty; }
+.xp-list dd { flex: 1; min-width: min-content; padding-inline-start: 8px; text-align: right; font-size: 14px; color: #1e1e1e; text-wrap: pretty; }
 @media (min-width: 1024px) {
   .xp-stage { order: 0; }
   .xp-stage { aspect-ratio: 666 / 315; }
@@ -2084,6 +2084,7 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
   .ks-trims, .ks-engine { display: flex; flex-direction: column; }
   .ks-chips { align-content: start; flex: 1; }
   .ks-engine .ks-more { margin-top: auto; }
+  .ks-engine .xp-list { margin-bottom: 16px; }
 }
 .specs-dialog { width: 90vw; max-width: 1100px; padding: 24px; color: #fff; }
 .specs-dialog h2 { padding-inline-end: 48px; font-size: 24px; font-weight: 300; }
