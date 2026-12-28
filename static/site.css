@@ -1968,7 +1968,6 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .hit-head { display: flex; align-items: center; gap: 16px; }
 .hit-head img { flex-shrink: 0; width: 38%; max-width: 148px; aspect-ratio: 148 / 95; object-fit: contain; }
 .hit-head > div { min-width: 0; padding: 4px 0 4px 16px; border-inline-start: 1px solid var(--primary); }
-.hit--hev .hit-head > div { border-image: linear-gradient(to bottom, #00427f, #0077e5) 1; }
 .hit h3 { font-size: clamp(14px, 4.7vw, 20px); line-height: 120%; font-weight: 300; color: #111; text-transform: uppercase; }
 .hit-head p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 8px; font-size: 14px; line-height: 150%; font-weight: 300; color: #444; }
 .hit-stats { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 0 12px; margin-top: 28px; text-align: center; }

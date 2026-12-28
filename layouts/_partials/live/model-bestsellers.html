@@ -1,6 +1,6 @@
 {{- /* VOLTS: the models a page names (models), each with its type, price and fuel. One VOLTS no longer lists is left out. The name takes two lines, so the cards
 line up: Land Cruiser / 300, RAV4 / HEV. A model with HEV in
-its name has the hybrid blue gradient on its line and fuel instead of red. Its labels are in data/<language>/models.json. */ -}}
+its name has the hybrid blue gradient on its fuel instead of red. Its labels are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 {{- $models := partialCached "data/models.html" .page -}}
 <ul class="hits">
@@ -8,7 +8,7 @@ its name has the hybrid blue gradient on its line and fuel instead of red. Its l
   {{- with index (where $models "slug" .) 0 }}
   {{- $specs := partial "data/trim-specs.html" .base }}
   {{- $hev := findRE `\bHEV\b` .name }}
-  <li class="hit{{ if $hev }} hit--hev{{ end }}">
+  <li class="hit">
     <div class="hit-head">
       <img src="{{ .icon }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="200" height="80" loading="lazy">
       <div>
