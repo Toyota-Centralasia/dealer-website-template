@@ -106,7 +106,14 @@ the file being used only when VOLTS has none. The script fills in the figures an
         <div class="calc-name"{{ if ne $i $start }} hidden{{ end }}>
           {{- with .nameImage }}
           {{- $ratio := split .aspectRatio "/" }}
-          <img class="calc-lockup{{ if .whiten }} is-white{{ end }}" src="{{ .image }}" alt="{{ .imageAlt }}" width="{{ index $ratio 0 }}" height="{{ index $ratio 1 }}" data-width="{{ .width }}" loading="lazy">
+          {{- $lockup := . }}
+          {{- $shown := cond (eq $i $start) $startTrim 0 }}
+          {{- /* A trim with its own name picture (a petrol and a hybrid model under one name) shows it instead, while chosen. */}}
+          {{- $own := slice }}{{ range $k, $v := $m.variants }}{{ if $v.nameImage }}{{ $own = $own | append $k }}{{ end }}{{ end }}
+          <img class="calc-lockup{{ if .whiten }} is-white{{ end }}" src="{{ .image }}" alt="{{ .imageAlt }}" width="{{ index $ratio 0 }}" height="{{ index $ratio 1 }}" data-width="{{ .width }}" data-lockup=""{{ if in $own $shown }} hidden{{ end }} loading="lazy">
+          {{- range $k, $v := $m.variants }}{{ with $v.nameImage }}
+          <img class="calc-lockup{{ if $lockup.whiten }} is-white{{ end }}" src="{{ .image }}" alt="{{ .imageAlt }}" width="{{ index $ratio 0 }}" height="{{ index $ratio 1 }}" data-width="{{ $lockup.width }}" data-lockup="{{ $k }}"{{ if ne $k $shown }} hidden{{ end }} loading="lazy">
+          {{- end }}{{ end }}
           {{- else }}
           <p>{{ .name }}</p>
           {{- end }}
@@ -134,18 +141,19 @@ the file being used only when VOLTS has none. The script fills in the figures an
         <div class="calc-slider" data-slider="{{ .name }}">
           <p class="calc-slider-head"><span>{{ .label | safeHTML }}</span><span class="calc-slider-value"></span></p>
           <input class="calc-range" type="range" aria-label="{{ .label | plainify }}" min="0" max="1" step="1" value="1">
+          <span class="calc-ticks" aria-hidden="true"></span>
           <p class="calc-scale"><span></span><span></span></p>
         </div>
         {{- end }}
         <div class="calc-result">
           <p class="calc-result-head"><span id="calc-monthly-label">{{ $c.monthlyPaymentLabel | safeHTML }}</span>{{ with $c.insuranceNote }}<span>{{ . | safeHTML }}</span>{{ end }}</p>
           <p class="calc-monthly" role="status" aria-labelledby="calc-monthly-label"></p>
-          <p class="calc-price-note calc-footnote">{{ with $c.insuranceDetail }}<span class="red" aria-hidden="true">*</span> {{ . | safeHTML }} {{ end }}{{ $c.vehiclePriceNote | safeHTML }}</p>
           <dl class="calc-metrics">
             {{- range slice (dict "name" "price" "label" $c.vehiclePriceLabel) (dict "name" "rate" "label" $c.rateLabel) (dict "name" "loan" "label" $c.loanAmountLabel) }}
             <div><dt>{{ .label | safeHTML }}</dt><dd data-metric="{{ .name }}"></dd></div>
             {{- end }}
           </dl>
+          <p class="calc-price-note calc-footnote">{{ with $c.insuranceDetail }}<span class="red" aria-hidden="true">*</span> {{ . | safeHTML }} {{ end }}{{ $c.vehiclePriceNote | safeHTML }}</p>
         </div>
         <div class="calc-ctas">
           {{- range $i, $cta := $c.ctas }}

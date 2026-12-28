@@ -1,6 +1,6 @@
 {
   "id": "prices",
-  "title": "Narxlar va <span class=\"red\">moliya</span>",
+  "title": "Bölib tölaş / <span class=\"red\">avtokredit</span>",
   "modelStepLabel": "Modelni tanlang",
   "variantStepLabel": "Komplektatsiyani tanlang",
   "colorStepLabel": "Taşqi köriniş",
@@ -53,11 +53,6 @@
       "name": "Kapital Bank"
     }
   ],
-  "partnersLabel": "Dastur hamkorlari",
-  "partners": [
-    { "name": "Toyota Central Asia", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/tca-logo.svg", "width": 3784, "height": 734 },
-    { "name": "Kapital Bank", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg", "width": 174, "height": 20 }
-  ],
   "conditions": [
     {
       "id": "individual",
@@ -75,6 +70,11 @@
       "modalTitle": "Biz bilan boğlaniş",
       "modalButtonText": "Yuboriş"
     }
+  ],
+  "partnersLabel": "Dastur hamkorlari",
+  "partners": [
+    { "name": "Toyota Central Asia", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/tca-logo.svg", "width": 3784, "height": 734 },
+    { "name": "Kapital Bank", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg", "width": 174, "height": 20 }
   ],
   "models": [
     {
@@ -163,7 +163,7 @@
           "price": 701200000,
           "voltsTrimCode": "AXAL64L-ANXGB-40",
           "hero": {
-            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/hero-rav4.avif",
+            "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/site/finance-calculator/hero-rav4-gibrid-angled.avif",
             "imageAlt": "Toşkentning şahar köçasidagi oq Toyota RAV4 Hybrid"
           },
           "badge": {
@@ -172,7 +172,7 @@
           },
           "images": [
             {
-              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-front.avif",
+              "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/site/finance-calculator/rav4-premium-hybrid-front-retouched.avif",
               "imageAlt": "Toyota RAV4 Hybrid Premium Hybrid old tomondan uçdan tört qismi körinişi"
             },
             {
@@ -427,6 +427,55 @@
               "swatch": "#c8c8c8"
             }
           ]
+        },
+        {
+          "name": "Luxury 2025",
+          "price": 1040000000, "voltsTrimCode": "TJA250L-GNZLZX-L1-2025",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toşkentning şahar köçasidagi Toyota Land Cruiser Prado 250"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Luxury old tomondan uçdan tört qismi körinişi"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Luxury orqa tomondan uçdan tört qismi körinişi"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Kulrang metallik",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Töq qizil mika",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Qimmatbaho oq",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Qora mika",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Töq kök mika",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Kumuşrang metallik",
+              "swatch": "#c8c8c8"
+            }
+          ]
         }
       ]
     },
@@ -438,8 +487,8 @@
         "imageAlt": "Qoronği fonda old tomondan Toyota Land Cruiser 300"
       },
       "nameImage": {
-        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
-        "imageAlt": "Toyota Land Cruiser 300 Hybrid",
+        "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/financing/calculator/lockup-land-cruiser-300-petrol.webp",
+        "imageAlt": "Toyota Land Cruiser 300",
         "aspectRatio": "1273/218",
         "width": "44%"
       },
@@ -697,6 +746,10 @@
         {
           "name": "Hybrid",
           "price": 1562200000,
+          "nameImage": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 Hybrid"
+          },
           "voltsTrimCode": "VJH300L-GNVZZV-M1",
           "hero": {
             "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",
