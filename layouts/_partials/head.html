@@ -37,3 +37,9 @@
 <link rel="preconnect" href="https://tca-storage-fchqc9fxcaahbjcg.a01.azurefd.net" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
+{{- /* The forms' list of models: the same models as the models page. A country's forms use it by naming /forms/models.json as their vehicleApi. */ -}}
+{{- if .IsHome }}
+  {{- $options := slice }}
+  {{- range partial "data/models.html" . }}{{ $options = $options | append (dict "ID" .slug "Title" .name) }}{{ end }}
+  {{- (resources.FromString "forms/models.json" ($options | jsonify)).Publish }}
+{{- end }}
