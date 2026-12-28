@@ -47,9 +47,15 @@
       <div class="mosaic-card-body">
         <span class="mosaic-card-tag">{{ partial "content/text.html" .tag }}</span>
         <h3 class="toyota-book">{{ partial "content/text.html" .title }}</h3>
+        {{- with .text }}
+        <div class="mosaic-card-desc">{{ partial "content/text.html" . }}</div>
+        {{- end }}
         {{ partial "content/button.html" (dict "button" .button "class" "btn btn--squeeze" "page" $) }}
       </div>
     </article>
+    {{- end }}
+    {{- with $p.services.wide }}
+    <div class="mosaic-wide">{{ partial "content/picture.html" (dict "image" . "below" 1023) }}</div>
     {{- end }}
     <div class="carousel swipe" data-swipe="lg" role="group" aria-label="{{ partial "content/plain.html" $p.services.title }}">
       <div class="carousel-track">
@@ -68,10 +74,12 @@
 </section>
 
 <section id="warranty">
-  <div class="reasons">
+  <div class="reasons reasons--titled">
+    <div class="heading">
+      <h2>{{ partial "content/text.html" $p.warranty.title }}</h2>
+    </div>
     <div class="reasons-img">{{ partial "content/picture.html" (dict "image" $p.warranty.image "below" 1023) }}</div>
     <div class="reasons-text">
-      <h2>{{ partial "content/text.html" $p.warranty.title }}</h2>
       <ol class="steps steps--reasons">
         {{- range $i, $s := $p.warranty.steps }}
         <li><span class="steps-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><div><h3>{{ partial "content/text.html" .title }}</h3><p>{{ partial "content/text.html" .text }}</p></div></li>
