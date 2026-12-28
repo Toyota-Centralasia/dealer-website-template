@@ -1455,6 +1455,12 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 .dealer-tabs a:hover { border-color: var(--primary); color: var(--primary); }
 .dealer-tabs > * { transition: background-color .25s cubic-bezier(.4, 0, .2, 1), border-color .25s cubic-bezier(.4, 0, .2, 1), color .25s cubic-bezier(.4, 0, .2, 1); }
 .dealer-tabs [aria-current] { border-color: var(--primary); background: var(--primary); font-weight: 600; color: #fff; pointer-events: none; }
+/* The chosen tab lies over its neighbours, and the borders they share are red, so no grey line shows at its edge. */
+.dealer-tabs > * { position: relative; }
+.dealer-tabs > :hover { z-index: 1; }
+.dealer-tabs > [aria-current] { z-index: 2; }
+.dealer-tabs > [aria-current] + * { border-inline-start-color: var(--primary); }
+.dealer-tabs > :has(+ [aria-current]) { border-inline-end-color: var(--primary); }
 .dealer-details { margin-top: 18px; border-top: 1px solid #d9d9d9; }
 .dealer-details div { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-block: 11px; border-bottom: 1px solid #d9d9d9; }
 .dealer-details dt { font-size: 14px; font-weight: 300; color: #6b6b6b; }
