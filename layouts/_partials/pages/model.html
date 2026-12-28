@@ -221,4 +221,4 @@ labels and spec rows in data/<language>/model.json. */ -}}
 </section>
 
 {{- $f := $c.consultation }}
-{{ partial "live/consultation.html" (dict "id" $f.id "image" (dict "src" $f.image "alt" $f.imageAlt "width" 1920 "height" 668) "title" $f.title "subtitle" $f.subtitle "button" $f.buttonText "source" "dealer.model.consultation" "subject" "Страница модели: консультация" "payload" (merge $m.ticket (dict "companyId" site.Params.companyId))) }}
+{{ partial "live/consultation.html" (dict "id" $f.id "page" $ "title" $f.title "subtitle" $f.subtitle "button" $f.buttonText "source" "dealer.model.consultation" "subject" "Страница модели: консультация" "payload" (merge $m.ticket (dict "companyId" site.Params.companyId))) }}

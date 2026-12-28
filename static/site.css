@@ -1028,10 +1028,6 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
 
 /* Booking: numbered steps beside a form card. */
 .booking-img { width: 100%; aspect-ratio: 2310 / 867; object-fit: cover; }
-.booking-photo img { display: block; width: 100%; aspect-ratio: 2310 / 867; object-fit: cover; }
-/* A banner whose right part is black: the 1120 x 509 of its 1920 x 667 with the car. */
-.booking-photo--banner { overflow: hidden; aspect-ratio: 1120 / 509; }
-.booking-photo--banner img { width: 171.43%; max-width: none; height: auto; aspect-ratio: auto; translate: 0 -14.7%; }
 .booking-bar { display: block; height: 8.63px; background: var(--primary); }
 .booking-card { margin: 36px -24px 0; padding: 36px 24px; border: 1px solid #f1f1f1; background: #fff; text-align: center; box-shadow: 0 11.1px 22.21px rgba(13, 16, 45, .1), 0 23.13px 46.27px rgba(13, 16, 45, .1); }
 .booking-card .toyota-mark { width: auto; height: 32px; margin-inline: auto; color: #1c244b; }

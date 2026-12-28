@@ -1,5 +1,4 @@
-{{- /* The consultation form as the test drive and service bookings look: heading, photo, three steps and the form's card. The steps and the heading are in i18n.
-image (src, alt, width, height) can be a wide banner whose right part is black: its left part with the car is shown. */ -}}
+{{- /* The consultation form as the test drive and service bookings look: heading, photo, three steps and the form's card. The steps and the heading are in i18n. The photo is the dealership's, as in the service booking. */ -}}
 {{- $steps := slice (dict "title" (T "consult_step1") "text" (T "consult_step1_text")) (dict "title" (T "consult_step2") "text" (T "consult_step2_text")) (dict "title" (T "consult_step3") "text" (T "consult_step3_text")) -}}
 <section id="{{ .id }}" class="pad container">
   <div class="heading">
@@ -7,9 +6,7 @@ image (src, alt, width, height) can be a wide banner whose right part is black: 
   </div>
   <div class="booking">
     <div class="booking-steps">
-      {{- with .image }}
-      <div class="booking-photo{{ if gt (div (float .width) .height) 2.75 }} booking-photo--banner{{ end }}"><img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy"></div>
-      {{- end }}
+      {{ partial "live/branch.html" (dict "page" .page "what" "photo" "class" "booking-img") }}
       <span class="booking-bar" aria-hidden="true"></span>
       <ol class="steps steps--booking">
         {{- range $i, $s := $steps }}

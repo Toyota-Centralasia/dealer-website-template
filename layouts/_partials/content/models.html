@@ -30,4 +30,4 @@
   {{ partial "live/model-grid.html" (dict "page" .) }}
 </section>
 
-{{ partial "live/consultation.html" (dict "id" "consultation" "image" $p.consultation.image "title" $p.consultation.title "subtitle" $p.consultation.subtitle "button" $p.consultation.button "source" "dealer.models.consultation" "subject" "Подбор модели: консультация") }}
+{{ partial "live/consultation.html" (dict "id" "consultation" "page" . "title" $p.consultation.title "subtitle" $p.consultation.subtitle "button" $p.consultation.button "source" "dealer.models.consultation" "subject" "Подбор модели: консультация") }}
