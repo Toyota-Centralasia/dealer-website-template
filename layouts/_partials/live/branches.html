@@ -64,7 +64,8 @@
             <div><dt>{{ .label }}</dt><dd>{{ if .href }}<a href="{{ .href | safeURL }}">{{ $value | safeHTML }}</a>{{ else }}{{ $value | safeHTML }}{{ end }}</dd></div>
             {{- end }}
           </dl>
-          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button></div>
+          <div class="dealer-site"><button class="btn" type="button" data-dialog="contact-us" data-title="{{ $c.cta.modalTitle }}" data-submit="{{ $c.cta.modalButtonText }}" data-source-form="dealer.branch" data-subject="Дилерский центр: связаться" data-payload="{{ dict "companyBranchId" $d.id "dealer" $d.name | jsonify }}"><span>{{ $c.cta.text }}</span>{{ partial "icons/phone.html" $ }}</button>
+            {{- if and $b.Latitude $b.Longitude }}<a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ $b.Latitude }},{{ $b.Longitude }}" target="_blank" rel="noopener noreferrer"><span>{{ $c.directionsText }}</span>{{ partial "icons/external-link.html" $ }}</a>{{ end }}</div>
         </div>
         {{- end }}
       </div>
