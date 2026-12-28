@@ -1,4 +1,5 @@
-{{- /* VOLTS: the models a page names (models), each with its type, price and fuel. One VOLTS no longer lists is left out. Its labels are in data/<language>/models.json. */ -}}
+{{- /* VOLTS: the models a page names (models), each with its type, price and fuel. One VOLTS no longer lists is left out. The name takes two lines, so the cards
+line up: Land Cruiser / 300, RAV4 / HEV. Its labels are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 {{- $models := partialCached "data/models.html" .page -}}
 <ul class="hits">
@@ -9,7 +10,7 @@
     <div class="hit-head">
       <img src="{{ .icon }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="200" height="80" loading="lazy">
       <div>
-        <h3>{{ .name }}</h3>
+        <h3>{{ replaceRE `^(Land Cruiser|\S+) (.+)$` "$1<br>$2" (htmlEscape .name) | safeHTML }}</h3>
         <p>{{ .dto.description | plainify }}</p>
       </div>
     </div>
