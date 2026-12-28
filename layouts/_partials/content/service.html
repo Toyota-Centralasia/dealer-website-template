@@ -74,10 +74,10 @@
 </section>
 
 <section id="warranty">
-  <div class="pad container"><div class="heading">
-    <h2>{{ partial "content/text.html" (replace $p.warranty.title "\n" " ") }}</h2>
-  </div></div>
-  <div class="reasons">
+  <div class="reasons reasons--titled">
+    <div class="heading">
+      <h2>{{ partial "content/text.html" $p.warranty.title }}</h2>
+    </div>
     <div class="reasons-img">{{ partial "content/picture.html" (dict "image" $p.warranty.image "below" 1023) }}</div>
     <div class="reasons-text">
       <ol class="steps steps--reasons">

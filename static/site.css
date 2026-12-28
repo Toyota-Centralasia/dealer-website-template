@@ -1025,6 +1025,17 @@ ol { margin-inline-start: 8px; list-style: decimal inside; }
   .reasons-text { flex: 1; min-width: 0; margin-top: 0; padding: 0 max(24px, calc((100vw - 1520px) / 2)) 0 0; }
 }
 @media (min-width: 1280px) { .reasons-text h2 { font-size: 54.03px; } }
+/* With its heading: above the photo on phones, above the reasons on wide screens, its line beside the last row. */
+.reasons--titled .heading { align-items: flex-end; padding-inline: 24px; }
+@media (min-width: 1024px) {
+  .reasons--titled { display: grid; grid-template: 1fr auto auto 1fr / 50% minmax(0, 1fr); gap: 0 53px; }
+  .reasons--titled .reasons-img { grid-area: 1 / 1 / 5 / 2; width: auto; }
+  .reasons--titled .heading { grid-area: 2 / 2; margin: 0; padding: 0 max(24px, calc((100vw - 1520px) / 2)) 0 0; }
+  .reasons--titled .heading h2 { flex-shrink: 0; max-width: none; font-size: 44px; line-height: 115%; color: #1e1e1e; }
+  .reasons--titled .heading::after { height: 1.15em; font-size: 44px; }
+  .reasons--titled .reasons-text { grid-area: 3 / 2; }
+}
+@media (min-width: 1280px) { .reasons--titled .heading h2, .reasons--titled .heading::after { font-size: 54.03px; } }
 
 /* Booking: numbered steps beside a form card. */
 .booking-img { width: 100%; aspect-ratio: 2310 / 867; object-fit: cover; }
