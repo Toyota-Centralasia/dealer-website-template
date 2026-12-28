@@ -51,6 +51,15 @@ home_link = "boş sahifaga"
 # The line under every form's button
 form_consent = 'Arizani yuborib, Siz şaxsga doir ma’lumotlaringiz <a href="/uz/privacy-policy">Maxfiylik siyosati</a>ga muvofiq işlanişiga rozilik bildirasiz.'
 
+# The consultation form on the models page and on every model
+consult_heading = "Mutaxassis *maslahati*"
+consult_step1 = "Formani töldiring"
+consult_step1_text = "Kontaktlaringizni qoldiring va qaysi model qiziqtirişini yozing."
+consult_step2 = "Maslahatçi qönğiroği"
+consult_step2_text = "Dilerlik markazi maslahatçisi siz bilan boğlanadi."
+consult_step3 = "Javob oling"
+consult_step3_text = "Modellar, narxlar va xarid şartlari haqida gapirib beramiz."
+
 # The words a screen reader says for a page's carousels and their slides.
 carousel_role = "karusel"
 slide_role = "slayd"

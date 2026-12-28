@@ -1,0 +1,31 @@
+{{- /* The consultation form as the test drive and service bookings look: heading, photo, three steps and the form's card. The steps and the heading are in i18n.
+image (src, alt, width, height) can be a wide banner whose right part is black: its left part with the car is shown. */ -}}
+{{- $steps := slice (dict "title" (T "consult_step1") "text" (T "consult_step1_text")) (dict "title" (T "consult_step2") "text" (T "consult_step2_text")) (dict "title" (T "consult_step3") "text" (T "consult_step3_text")) -}}
+<section id="{{ .id }}" class="pad container">
+  <div class="heading">
+    <h2>{{ partial "content/text.html" (T "consult_heading") }}</h2>
+  </div>
+  <div class="booking">
+    <div class="booking-steps">
+      {{- with .image }}
+      <div class="booking-photo{{ if gt (div (float .width) .height) 2.75 }} booking-photo--banner{{ end }}"><img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy"></div>
+      {{- end }}
+      <span class="booking-bar" aria-hidden="true"></span>
+      <ol class="steps steps--booking">
+        {{- range $i, $s := $steps }}
+        <li><span class="steps-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div></li>
+        {{- end }}
+      </ol>
+    </div>
+    <div class="booking-card">
+      {{ partial "icons/toyota.html" }}
+      <h3 class="toyota-book">{{ partial "content/text.html" .title }}</h3>
+      <p class="booking-sub">{{ partial "content/text.html" .subtitle }}</p>
+      <div class="form-embed" data-form="inquiry.json" data-source-form="{{ .source }}" data-subject="{{ .subject }}"{{ with .payload }} data-payload="{{ . | jsonify }}"{{ end }}>
+        <div class="form-slot"></div>
+        <button class="btn" type="button" data-form-submit disabled><span>{{ partial "content/text.html" .button }}</span></button>
+        <p class="form-consent">{{ T "form_consent" | safeHTML }}</p>
+      </div>
+    </div>
+  </div>
+</section>

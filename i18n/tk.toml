@@ -51,6 +51,15 @@ home_link = "baş sahypa"
 # The line under every form's button
 form_consent = 'Arza iberip, <a href="/tk/privacy-policy">Gizlinlik syýasatyna</a> laýyklykda şahsy maglumatlaryňyzyň işlenmegine razylyk berýärsiňiz.'
 
+# The consultation form on the models page and on every model
+consult_heading = "Hünärmeniň *maslahaty*"
+consult_step1 = "Formany dolduryň"
+consult_step1_text = "Habarlaşmak üçin maglumatyňyzy galdyryň we haýsy modeliň gyzyklandyrýandygyny ýazyň."
+consult_step2 = "Geňeşçiniň jaňy"
+consult_step2_text = "Diler merkeziniň geňeşçisi siziň bilen habarlaşar."
+consult_step3 = "Jogap alyň"
+consult_step3_text = "Modeller, bahalar we satyn alyş şertleri barada gürrüň bereris."
+
 # The words a screen reader says for a page's carousels and their slides.
 carousel_role = "karusel"
 slide_role = "slaýd"

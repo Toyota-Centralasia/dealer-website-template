@@ -51,6 +51,15 @@ home_link = "на главную"
 # The line under every form's button
 form_consent = 'Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/ru/privacy-policy">Политикой конфиденциальности</a>.'
 
+# The consultation form on the models page and on every model
+consult_heading = "Консультация *специалиста*"
+consult_step1 = "Заполните форму"
+consult_step1_text = "Оставьте контакты и напишите, какая модель вас интересует."
+consult_step2 = "Звонок консультанта"
+consult_step2_text = "Консультант дилерского центра свяжется с вами."
+consult_step3 = "Получите ответы"
+consult_step3_text = "Расскажем о моделях, ценах и условиях покупки."
+
 # The words a screen reader says for a page's carousels and their slides.
 carousel_role = "карусель"
 slide_role = "слайд"

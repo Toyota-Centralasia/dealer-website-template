@@ -51,6 +51,15 @@ home_link = "ба саҳифаи асосӣ"
 # The line under every form's button
 form_consent = 'Бо фиристодани дархост шумо ба коркарди маълумоти шахсӣ мувофиқи <a href="/tg/privacy-policy">Сиёсати махфият</a> розӣ мешавед.'
 
+# The consultation form on the models page and on every model
+consult_heading = "Машварати *мутахассис*"
+consult_step1 = "Шаклро пур кунед"
+consult_step1_text = "Маълумоти тамосро гузоред ва нависед, ки кадом модел ба шумо писанд аст."
+consult_step2 = "Занги мушовир"
+consult_step2_text = "Мушовири маркази дилерӣ бо шумо тамос мегирад."
+consult_step3 = "Ҷавоб гиред"
+consult_step3_text = "Дар бораи моделҳо, нархҳо ва шартҳои харид нақл мекунем."
+
 # The words a screen reader says for a page's carousels and their slides.
 carousel_role = "карусел"
 slide_role = "слайд"
