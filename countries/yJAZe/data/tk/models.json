@@ -99,7 +99,7 @@
       {
         "id": "fuel",
         "spec": "fuel",
-        "label": "Hereketlendiriji:",
+        "label": "Motor:",
         "options": [
           {
             "id": "petrol",
