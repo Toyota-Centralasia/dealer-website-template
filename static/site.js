@@ -1443,7 +1443,9 @@ $$('[data-drive]').forEach((box) => {
   // The band of the photo that is shown, in photo pixels; the cars are moved within it so their wheels touch the same line.
   const TOP = 200, BAND = 660;
   const wheelsOf = (car) => (car.dataset.wheels || '').split(',').map((s) => s.trim().split(/\s+/).map(Number)).filter((n) => n.length === 3);
-  const ground = Math.max(0, ...cars.flatMap((car) => wheelsOf(car).map(([, y, r]) => y + r)));
+  // Where the tyres meet the shadow in the photo (data-ground); without it, the bottom of the turning circles.
+  const groundOf = (car) => Number(car.dataset.ground) || Math.max(0, ...wheelsOf(car).map(([, y, r]) => y + r));
+  const ground = Math.max(0, ...cars.map(groundOf));
   // To scale: a car with its real length (data-mm) and its length in the photo (data-span) is drawn at --k of the row's height, the
   // photo that shows the most millimetres per pixel at 1; the space under the wheels stays the same for every car (--gap).
   const mmPerPx = (car) => Number(car.dataset.mm) / Number(car.dataset.span) || 0;
@@ -1460,7 +1462,7 @@ $$('[data-drive]').forEach((box) => {
   const rolls = [];
   all.forEach((car) => {
     const img = $('img', car), W = Number(img.getAttribute('width')), list = wheelsOf(car);
-    const top = TOP - (list.length ? ground - Math.max(...list.map(([, y, r]) => y + r)) : 0);
+    const top = TOP - (groundOf(car) ? ground - groundOf(car) : 0);
     car.style.aspectRatio = `${W} / ${BAND}`;
     img.style.top = `${(-top / BAND) * 100}%`;
     list.forEach(([x, y, r]) => {
