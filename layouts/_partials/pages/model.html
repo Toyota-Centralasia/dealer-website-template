@@ -190,7 +190,7 @@ labels and spec rows in data/<language>/model.json. */ -}}
           {{- range $s.details }}
           {{- $text := partial "spec-text.html" (dict "row" . "specs" $trim.specs) }}
           {{- if or $text (not .optional) }}
-          <div><dt><img src="{{ .icon }}" alt="" width="18" height="18" loading="lazy"><span>{{ .label }}</span></dt><dd>{{ $text | default $c.emptyValue }}</dd></div>
+          <div{{ with .column }} class="xp-col-{{ . }}"{{ end }}><dt><img src="{{ .icon }}" alt="" width="18" height="18" loading="lazy"><span>{{ .label }}</span></dt><dd>{{ $text | default $c.emptyValue }}</dd></div>
           {{- end }}
           {{- end }}
         </dl>

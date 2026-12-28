@@ -100,7 +100,8 @@
         "values": {
           "i#": "Qatorli # silindrli",
           "V#": "V şaklidagi # silindrli"
-        }
+        },
+        "column": 1
       },
       {
         "key": "fuel",
@@ -115,7 +116,8 @@
           "Electric": "Elektr",
           "Plug-in Hybrid": "Plagin-gibrid",
           "Petrol, # or more": "Benzin, AI-# va undan yuqori"
-        }
+        },
+        "column": 1
       },
       {
         "key": "transmission",
@@ -127,7 +129,8 @@
           "#MT": "# poğonali mexanik",
           "CVT": "Variator (CVT)",
           "e-CVT": "Elektron variator (e-CVT)"
-        }
+        },
+        "column": 1
       },
       {
         "key": "bodyType",
@@ -141,50 +144,93 @@
           "Minivan": "Miniven",
           "Crossover": "Krossover",
           "SUV": "Yöltanlamas"
-        }
+        },
+        "column": 1
       },
       {
         "key": "doors",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/body.avif",
         "label": "Eşiklar soni",
-        "template": "{value} ta"
+        "template": "{value} ta",
+        "column": 1
       },
       {
         "key": "seats",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/seats.avif",
         "label": "Örindiqlar soni",
-        "template": "{value} örin"
+        "template": "{value} örin",
+        "column": 1
       },
       {
         "key": "length",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
         "label": "Uzunligi",
-        "template": "{value} mm"
+        "template": "{value} mm",
+        "column": 1
+      },
+      {
+        "key": "width",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
+        "label": "Kengligi",
+        "template": "{value} mm",
+        "column": 1
+      },
+      {
+        "key": "height",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
+        "label": "Balandligi",
+        "template": "{value} mm",
+        "column": 1
+      },
+      {
+        "key": "grossWeight",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/gross-weight.avif",
+        "label": "Töliq vazni",
+        "template": "{value} kg",
+        "column": 1
+      },
+      {
+        "key": "fuelTank",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
+        "label": "Yoqilği baki hajmi",
+        "template": "{value} l",
+        "column": 1
+      },
+      {
+        "key": "trunk",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/trunk.avif",
+        "label": "Yukxona hajmi",
+        "template": "{value} l[, 3-qator yiğilganda {trunkFolded} l]",
+        "column": 1
       },
       {
         "key": "power",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/power.avif",
         "label": "Quvvat",
-        "template": "{value} ot kuçi[ / {motorPower} kVt]"
+        "template": "{value} ot kuçi[ / {motorPower} kVt]",
+        "column": 2
       },
       {
         "key": "torque",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
         "label": "Burovçi moment",
-        "template": "{value} N·m"
+        "template": "{value} N·m",
+        "column": 2
       },
       {
         "key": "motorTorque",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/torque.avif",
         "label": "Elektromotor burovçi momenti",
         "template": "{value} N·m",
-        "optional": true
+        "optional": true,
+        "column": 2
       },
       {
         "key": "topSpeed",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
         "label": "Maksimal tezlik",
-        "template": "{value} km/soat"
+        "template": "{value} km/soat",
+        "column": 2
       },
       {
         "key": "drive",
@@ -198,7 +244,8 @@
           "PartTimeFourWheel": "Ulanadigan töliq yuritma",
           "OnDemandAllWheel": "Avtomatik ulanadigan töliq yuritma",
           "ElectricAllWheel": "Elektr töliq yuritma (E-Four)"
-        }
+        },
+        "column": 2
       },
       {
         "key": "climate",
@@ -211,7 +258,8 @@
           "DualZone": "2 zonali",
           "ThreeZone": "3 zonali",
           "FourZone": "4 zonali"
-        }
+        },
+        "column": 2
       },
       {
         "key": "upholstery",
@@ -225,43 +273,15 @@
           "FabricAndLeather": "mato va çarm",
           "EcoLeather": "eko-çarm",
           "SmoothLeather": "silliq çarm"
-        }
+        },
+        "column": 2
       },
       {
         "key": "multimedia",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/multimedia.avif",
         "label": "Multimedia",
-        "template": "[{screen}\" displey][, {audio}][, {speakers} ta dinamik]"
-      },
-      {
-        "key": "width",
-        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/length.avif",
-        "label": "Kengligi",
-        "template": "{value} mm"
-      },
-      {
-        "key": "height",
-        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/height.avif",
-        "label": "Balandligi",
-        "template": "{value} mm"
-      },
-      {
-        "key": "grossWeight",
-        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/gross-weight.avif",
-        "label": "Töliq vazni",
-        "template": "{value} kg"
-      },
-      {
-        "key": "fuelTank",
-        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
-        "label": "Yoqilği baki hajmi",
-        "template": "{value} l"
-      },
-      {
-        "key": "trunk",
-        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/trunk.avif",
-        "label": "Yukxona hajmi",
-        "template": "{value} l[, 3-qator yiğilganda {trunkFolded} l]"
+        "template": "[{screen}\" displey][, {audio}][, {speakers} ta dinamik]",
+        "column": 2
       },
       {
         "key": "connectivity",
@@ -278,19 +298,22 @@
           "WirelessCharging": "simsiz quvvatlaş",
           "WiFi": "Wi-Fi",
           "UsbC": "USB-C"
-        }
+        },
+        "column": 2
       },
       {
         "key": "airbags",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/airbags.avif",
         "label": "Xavfsizlik yostiqçalari",
-        "template": "{value} ta"
+        "template": "{value} ta",
+        "column": 2
       },
       {
         "key": "serviceInterval",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/service.avif",
         "label": "Texnik xizmat körsatiş oraliği",
-        "template": "{value} km"
+        "template": "{value} km",
+        "column": 2
       },
       {
         "key": "origin",
@@ -310,7 +333,8 @@
           "Canada": "Kanada",
           "UnitedKingdom": "Buyuk Britaniya",
           "CzechRepublic": "Çexiya"
-        }
+        },
+        "column": 2
       }
     ],
     "comfortLabel": "Qulaylik va texnologiyalar",
