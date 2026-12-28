@@ -1,12 +1,14 @@
 {{- /* VOLTS: the models a page names (models), each with its type, price and fuel. One VOLTS no longer lists is left out. The name takes two lines, so the cards
-line up: Land Cruiser / 300, RAV4 / HEV. Its labels are in data/<language>/models.json. */ -}}
+line up: Land Cruiser / 300, RAV4 / HEV. A model with HEV in
+its name has the hybrid blue gradient on its line and fuel instead of red. Its labels are in data/<language>/models.json. */ -}}
 {{- $c := index hugo.Data site.Language.Lang "models" -}}
 {{- $models := partialCached "data/models.html" .page -}}
 <ul class="hits">
   {{- range .models }}
   {{- with index (where $models "slug" .) 0 }}
   {{- $specs := partial "data/trim-specs.html" .base }}
-  <li class="hit">
+  {{- $hev := findRE `\bHEV\b` .name }}
+  <li class="hit{{ if $hev }} hit--hev{{ end }}">
     <div class="hit-head">
       <img src="{{ .icon }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="200" height="80" loading="lazy">
       <div>
@@ -17,7 +19,7 @@ line up: Land Cruiser / 300, RAV4 / HEV. Its labels are in data/<language>/model
     <dl class="hit-stats">
       <div><dt>{{ $c.bestsellers.typeLabel }}</dt><dd>{{ partial "spec-text.html" (dict "row" $c.bestsellers.type "specs" $specs) | default $c.emptyValue }}</dd></div>
       <div><dt>{{ $c.bestsellers.priceLabel }}</dt><dd>{{ with .base.price }}{{ replace $c.price.template "{price}" (lang.FormatNumberCustom 0 . (print "- , " $c.price.thousandsSeparator)) }}{{ else }}{{ $c.emptyValue }}{{ end }}</dd></div>
-      <div><dt>{{ $c.bestsellers.fuelLabel }}</dt><dd class="{{ if eq .base.fuel "Hybrid" }}hev-blue{{ else }}red{{ end }}">{{ partial "spec-text.html" (dict "row" $c.bestsellers.fuel "specs" $specs) | default $c.emptyValue }}</dd></div>
+      <div><dt>{{ $c.bestsellers.fuelLabel }}</dt><dd class="{{ if $hev }}hev-gradient{{ else }}red{{ end }}">{{ partial "spec-text.html" (dict "row" $c.bestsellers.fuel "specs" $specs) | default $c.emptyValue }}</dd></div>
     </dl>
     <div class="hit-foot"><a class="btn btn--outline" href="{{ .href }}" aria-label="{{ $c.ctaText }}: {{ .name }}"><span>{{ $c.ctaText }}</span></a></div>
   </li>
