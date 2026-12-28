@@ -1,6 +1,6 @@
 {
   "id": "prices",
-  "title": "Цены и <span class=\"red\">финансы</span>",
+  "title": "Рассрочка / <span class=\"red\">автокредит</span>",
   "modelStepLabel": "Выберите модель",
   "variantStepLabel": "Выберите комплектацию",
   "colorStepLabel": "Внешний вид",
@@ -53,11 +53,6 @@
       "name": "Kapital Bank"
     }
   ],
-  "partnersLabel": "Партнёры программы",
-  "partners": [
-    { "name": "Toyota Central Asia", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/tca-logo.svg", "width": 3784, "height": 734 },
-    { "name": "Kapital Bank", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg", "width": 174, "height": 20 }
-  ],
   "conditions": [
     {
       "id": "individual",
@@ -75,6 +70,11 @@
       "modalTitle": "Связаться с нами",
       "modalButtonText": "Отправить"
     }
+  ],
+  "partnersLabel": "Партнёры программы",
+  "partners": [
+    { "name": "Toyota Central Asia", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/tca-logo.svg", "width": 3784, "height": 734 },
+    { "name": "Kapital Bank", "logo": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/about/kapitalbank-logo.svg", "width": 174, "height": 20 }
   ],
   "models": [
     {
@@ -163,7 +163,7 @@
           "price": 701200000,
           "voltsTrimCode": "AXAL64L-ANXGB-40",
           "hero": {
-            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/hero-rav4.avif",
+            "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/site/finance-calculator/hero-rav4-gibrid-angled.avif",
             "imageAlt": "Белый Toyota RAV4 Hybrid на городской улице Ташкента"
           },
           "badge": {
@@ -172,7 +172,7 @@
           },
           "images": [
             {
-              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/finance-calculator/rav4-premium-hybrid-front.avif",
+              "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/site/finance-calculator/rav4-premium-hybrid-front-retouched.avif",
               "imageAlt": "Toyota RAV4 Hybrid Премиум Гибрид спереди в три четверти"
             },
             {
@@ -427,6 +427,55 @@
               "swatch": "#c8c8c8"
             }
           ]
+        },
+        {
+          "name": "Люкс 2025",
+          "price": 1040000000, "voltsTrimCode": "TJA250L-GNZLZX-L1-2025",
+          "hero": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-prado.avif",
+            "imageAlt": "Toyota Land Cruiser Prado 250 на городской улице Ташкента"
+          },
+          "images": [
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-front.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Люкс спереди в три четверти"
+            },
+            {
+              "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/prado-luxury-rear.avif",
+              "imageAlt": "Toyota Land Cruiser Prado 250 Люкс сзади в три четверти"
+            }
+          ],
+          "initialColorIndex": 3,
+          "colors": [
+            {
+              "name": "Серый металлик",
+              "swatch": "#4a4a4a"
+            },
+            {
+              "name": "Тёмно-красный мика",
+              "swatch": "#c00000"
+            },
+            {
+              "name": "Драгоценный белый",
+              "swatch": "#e8e8e8"
+            },
+            {
+              "name": "Wind chill pear",
+              "swatch": "#ffffff"
+            },
+            {
+              "name": "Чёрный мика",
+              "swatch": "#111111"
+            },
+            {
+              "name": "Тёмно-синий мика",
+              "swatch": "#1a2a5e"
+            },
+            {
+              "name": "Серебристый металлик",
+              "swatch": "#c8c8c8"
+            }
+          ]
         }
       ]
     },
@@ -438,8 +487,8 @@
         "imageAlt": "Toyota Land Cruiser 300 спереди на тёмном фоне"
       },
       "nameImage": {
-        "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
-        "imageAlt": "Toyota Land Cruiser 300 Hybrid",
+        "image": "https://media.toyota-centralasia.com/tca-website/uzbekistan/financing/calculator/lockup-land-cruiser-300-petrol.webp",
+        "imageAlt": "Toyota Land Cruiser 300",
         "aspectRatio": "1273/218",
         "width": "44%"
       },
@@ -697,6 +746,10 @@
         {
           "name": "Гибрид",
           "price": 1562200000,
+          "nameImage": {
+            "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/lockup-land-cruiser-300.avif",
+            "imageAlt": "Toyota Land Cruiser 300 Hybrid"
+          },
           "voltsTrimCode": "VJH300L-GNVZZV-M1",
           "hero": {
             "image": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/financing/calculator/hero-land-cruiser-300.avif",

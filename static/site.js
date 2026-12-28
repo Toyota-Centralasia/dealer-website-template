@@ -666,9 +666,13 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
     const condition = conditions.find((o) => o.id === state.condition) || conditions[0];
     const sheetFor = (id) => model.rateSheets.find((s) => s.programmeId === id && (!bank || s.bankId === bank.id) && (!condition || s.conditionId === condition.id));
     const programme = (sheetFor(state.programme) && c.programmes.find((p) => p.id === state.programme)) || c.programmes.find((p) => sheetFor(p.id)) || c.programmes[0];
-    const sheet = sheetFor(programme.id), downs = sheet?.downPayments || [], terms = sheet?.terms || [], want = state.wanted[programme.id];
-    const downAt = nearest(downs, want.downPaymentPercent), termAt = nearest(terms, want.termMonths);
-    const down = downs[downAt] ?? 0, term = terms[termAt] ?? 0, rate = sheet?.rates[downAt]?.[termAt] ?? null;
+    const sheet = sheetFor(programme.id), downs = sheet?.downPayments || [], want = state.wanted[programme.id];
+    const downAt = nearest(downs, want.downPaymentPercent), row = sheet?.rates[downAt] || [];
+    // The term slider offers only the terms the bank gives at this down payment.
+    const allTerms = sheet?.terms || [], open = allTerms.map((t, i) => i).filter((i) => row[i] !== null && row[i] !== undefined);
+    const cols = open.length ? open : allTerms.map((t, i) => i), terms = cols.map((i) => allTerms[i]);
+    const termAt = nearest(terms, want.termMonths);
+    const down = downs[downAt] ?? 0, term = terms[termAt] ?? 0, rate = row[cols[termAt]] ?? null;
     const price = variant.price ?? null, downPayment = price === null ? null : (price * down) / 100, loan = price === null ? null : price - downPayment;
     return { model, variant, banks, bank, conditions, condition, sheetFor, programme, downs, terms, downAt, termAt, down, term, rate, price, downPayment, loan, monthly: rate === null || price === null ? null : annuity(loan, rate, term) };
   }
@@ -799,16 +803,36 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
   const watch = new ResizeObserver(fit);
   lists.forEach((list) => { watch.observe(list); $$('.calc-variant', list).forEach((b, k) => b.style.setProperty('--i', k)); });
 
+  // The red stops under the thumb's centre, which travels half a thumb in from either end.
+  function fill(input) {
+    const percent = ((Number(input.value) - Number(input.min)) / ((Number(input.max) - Number(input.min)) || 1)) * 100;
+    input.style.setProperty('--fill', `calc(${percent}% + ${(0.5 - percent / 100).toFixed(4)} * var(--thumb))`);
+  }
+
+  // The marks under a slider sit under the thumb's centre at each stop, each on a whole screen pixel: one between two would show blurred and thicker.
+  function placeTicks(ticks) {
+    const n = ticks.children.length; if (!n) return;
+    const box = ticks.getBoundingClientRect(), pad = parseFloat(getComputedStyle(ticks).paddingInlineStart) || 0, dpr = devicePixelRatio || 1;
+    const step = n > 1 ? (box.width - 2 * pad) / (n - 1) : 0;
+    [...ticks.children].forEach((t, k) => { const x = box.left + pad + k * step - 0.5; t.style.left = `${Math.round(x * dpr) / dpr - box.left}px`; t.style.width = `${Math.max(1, Math.floor(dpr * 0.75)) / dpr}px`; });
+  }
+  const tickWatch = new ResizeObserver((entries) => entries.forEach((e) => placeTicks(e.target)));
+  $$('.calc-ticks', box).forEach((t) => tickWatch.observe(t));
+
   function drawSlider(el, at, stops, value, rest, caption) {
-    const input = $('input', el), scale = $('.calc-scale', el), percent = stops.length > 1 ? (at / (stops.length - 1)) * 100 : 100;
+    const input = $('input', el), scale = $('.calc-scale', el);
     el.hidden = !stops.length;
     $('.calc-slider-value', el).innerHTML = `<b>${value}</b>${rest}`;
     input.max = Math.max(1, stops.length - 1);
+    input.step = 'any';
     input.disabled = stops.length < 2;
-    input.value = stops.length < 2 ? 1 : at;
     input.setAttribute('aria-valuetext', `${value}${rest}`);
-    // The red stops under the thumb's centre, which travels half a thumb in from either end.
-    input.style.setProperty('--fill', `calc(${percent}% + ${(0.5 - percent / 100).toFixed(4)} * var(--thumb))`);
+    // While it is held, the thumb stays where the pointer has it; otherwise it sits on the stop.
+    if (!el.held) { el.glide?.(); input.value = stops.length < 2 ? 1 : at; fill(input); }
+    const ticks = $('.calc-ticks', el), marks = stops.length > 1 ? stops.length : 0;
+    if (ticks.children.length !== marks) ticks.replaceChildren(...Array.from({ length: marks }, () => document.createElement('span')));
+    [...ticks.children].forEach((t, k) => t.classList.toggle('on', k <= at));
+    placeTicks(ticks);
     scale.hidden = !stops.length;
     scale.children[0].textContent = stops.length > 1 ? `${c.minLabel} ${caption(stops[0])}` : '';
     scale.children[1].textContent = stops.length ? `${c.maxLabel} ${caption(stops.at(-1))}` : '';
@@ -825,6 +849,9 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
     names.forEach((n, i) => {
       n.hidden = i !== state.model;
       $$('.calc-badge', n).forEach((b) => { b.hidden = Number(b.dataset.variant) !== state.variant; });
+      // The trim's own name picture when it has one (Land Cruiser 300 Hybrid), else the model's.
+      const own = $(`[data-lockup="${state.variant}"]`, n);
+      $$('[data-lockup]', n).forEach((img) => { img.hidden = own ? img !== own : img.dataset.lockup !== ''; });
     });
     showHero(r.variant.hero);
     showRenders.forEach((show, i) => show(r.variant.images[i]));
@@ -858,7 +885,41 @@ $$('[data-calculator]').forEach((box, boxIndex) => {
   modelButtons.forEach((b, i) => b.addEventListener('click', () => { state.model = i; state.variant = 0; update(); }));
   lists.forEach((list) => $$('.calc-variant', list).forEach((b, k) => b.addEventListener('click', () => { state.variant = k; update(); })));
   programmes.forEach((b) => b.addEventListener('click', () => { state.programme = b.dataset.programme; update(); }));
-  const slide = (el, key, stops) => $('input', el).addEventListener('input', (e) => { const r = compute(); state.wanted[r.programme.id][key] = r[stops][Number(e.target.value)]; update(); });
+  // A slider follows the pointer smoothly along its line. Moved even a little, it is headed for the next stop that way, and the figures show
+  // that stop at once; let go, and the thumb glides on to it by itself. The arrow keys, Page Up/Down, Home and End move it one stop at a time.
+  const slide = (el, key, stops) => {
+    const input = $('input', el);
+    const choose = (at) => { const r = compute(), list = r[stops], k = Math.max(0, Math.min(list.length - 1, at)); if (list[k] !== undefined && state.wanted[r.programme.id][key] !== list[k]) { state.wanted[r.programme.id][key] = list[k]; update(); } return k; };
+    const headed = (raw) => (raw > el.from + 0.03 ? Math.ceil(raw - 1e-6) : raw < el.from - 0.03 ? Math.floor(raw + 1e-6) : el.from);
+    const glide = (from, to) => {
+      el.glide?.();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(to - from) < 0.001) { input.value = to; fill(input); return; }
+      const start = performance.now(), duration = Math.min(560, 300 + 200 * Math.abs(to - from)); let stop = false;
+      el.glide = () => { stop = true; el.glide = null; };
+      const ease = (t) => 1 - (1 - t) ** 4;
+      const step = (now) => { if (stop) return; const t = Math.min(1, (now - start) / duration); input.value = from + (to - from) * ease(t); fill(input); if (t < 1) requestAnimationFrame(step); else el.glide = null; };
+      input.value = from; fill(input);
+      requestAnimationFrame(step);
+      // Where the page cannot draw frames (a tab in the background), it still arrives.
+      setTimeout(() => { if (!stop) { el.glide?.(); input.value = to; fill(input); } }, duration + 200);
+    };
+    const grab = () => { el.from = el.glide ? el.to : Math.round(Number(input.value)); el.glide?.(); el.held = true; el.to = el.from; };
+    const settle = () => { if (!el.held) return; el.held = false; glide(Number(input.value), el.to); };
+    input.addEventListener('pointerdown', grab);
+    input.addEventListener('input', () => { if (!el.held) grab(); fill(input); el.to = choose(headed(Number(input.value))); });
+    input.addEventListener('change', settle);
+    input.addEventListener('pointerup', settle);
+    input.addEventListener('pointercancel', settle);
+    input.addEventListener('keydown', (e) => {
+      const n = Number(input.max), at = Math.round(Number(input.value));
+      const to = { ArrowRight: at + 1, ArrowUp: at + 1, PageUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, PageDown: at - 1, Home: 0, End: n }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const from = Number(input.value);
+      el.held = true; const k = choose(Math.max(0, Math.min(n, to))); el.held = false;
+      glide(from, k);
+    });
+  };
   slide(sliders.down, 'downPaymentPercent', 'downs');
   slide(sliders.term, 'termMonths', 'terms');
   $$('.calc-lockup', box).forEach((img) => { img.style.width = img.dataset.width; });
