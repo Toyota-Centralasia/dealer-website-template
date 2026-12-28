@@ -226,6 +226,13 @@
         "column": 2
       },
       {
+        "key": "acceleration",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
+        "label": "0–100 km/soat tezlaniş vaqti",
+        "template": "{value} s",
+        "column": 2
+      },
+      {
         "key": "topSpeed",
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/top-speed.avif",
         "label": "Maksimal tezlik",
@@ -392,6 +399,12 @@
         "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/fuel.avif",
         "label": "Yoqilği baki hajmi",
         "template": "{value} l"
+      },
+      {
+        "key": "acceleration",
+        "icon": "https://media.toyota-centralasia.com/dealer-websites/royal-motors/site/spec-icons/acceleration.avif",
+        "label": "0–100 km/soat tezlaniş",
+        "template": "{value} s"
       },
       {
         "key": "topSpeed",
