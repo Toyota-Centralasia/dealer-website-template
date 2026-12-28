@@ -6,6 +6,7 @@
   "emptyValue": "---",
   "priceLabel": "от",
   "imageAlt": "Toyota {model}",
+  "photos": { "rav4-hev": "https://media.toyota-centralasia.com/tca-website/uzbekistan/models/rav4-hev-card-v5.avif" },
   "ctaText": "Подробнее",
   "specs": [
     {

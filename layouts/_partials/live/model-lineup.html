@@ -6,7 +6,7 @@
       {{- range partialCached "data/models.html" .page }}
       {{- $specs := partial "data/trim-specs.html" .base }}
       <article class="lineup-card">
-        <div class="lineup-card-img"><img src="{{ .image }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="1433" height="789" loading="lazy"></div>
+        <div class="lineup-card-img"><img src="{{ index ($c.photos | default dict) .slug | default .image }}" alt="{{ replace $c.imageAlt "{model}" .name }}" width="1433" height="789" loading="lazy"></div>
         <span class="lineup-card-bar" aria-hidden="true"></span>
         <div class="lineup-card-body">
           <h3>{{ .name }}</h3>
