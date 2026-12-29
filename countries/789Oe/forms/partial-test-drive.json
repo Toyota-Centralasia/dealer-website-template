@@ -17,7 +17,8 @@
   },
   "requiredContext": {
     "name": true,
-    "phone": true
+    "phone": true,
+    "vehicle": true
   },
   "tag": "div",
   "id": "container",
@@ -66,6 +67,29 @@
           "placeholder": "Telefon raqami",
           "require": "Telefon raqami majburiy.",
           "format": "Telefon raqami formati notöğri"
+        }
+      }
+    },
+    {
+      "name": "vehicle",
+      "useNamedValue": true,
+      "vehicleIdQueryParam": "model",
+      "vehicleApi": "/forms/test-drive.models.{lang}.json",
+      "localization": {
+        "en": {
+          "label": "Vehicle model",
+          "placeholder": "Choose a model",
+          "require": "Model is required"
+        },
+        "ru": {
+          "label": "Модель автомобиля",
+          "placeholder": "Выберите модель",
+          "require": "Требуется модель"
+        },
+        "uz": {
+          "label": "Avtomobil modeli",
+          "placeholder": "Modelni tanlang",
+          "require": "Model talab qilinadi"
         }
       }
     }

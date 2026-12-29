@@ -538,6 +538,20 @@ const scopeToCompany = (node, id) => (Array.isArray(node) ? node.map((n) => scop
   ? Object.fromEntries(Object.entries(node).map(([k, v]) => [k, k === 'branchApi' && typeof v === 'string' ? `${v}${v.includes('?') ? '&' : '?'}companyId=${id}`
     : k === 'vehicleApi' && typeof v === 'string' ? v.replace('{lang}', document.documentElement.lang) : scopeToCompany(v, id)])) : node);
 
+// A button about one model opens the test drive form with that model chosen. What the visitor picks in the form is what is sent, so the
+// button's own vehicle is left out, and its model details go along only while the pick is still that model.
+async function chosenVehicle(structure, { vehicle, additionalData: about, ...payload }) {
+  let api;
+  const find = (node) => { if (node?.name === 'vehicle') api = node; else (node?.children || []).forEach(find); };
+  find(structure);
+  if (!api) return { payload: { vehicle, additionalData: about, ...payload } };
+  if (!about?.modelId) return { payload: { ...payload, ...(about && { additionalData: about }) } };
+  const list = await fetch(api.vehicleApi).then((r) => r.json()).catch(() => []);
+  const own = list.filter((o) => (about.variantId ? String(o.ID) === String(about.variantId) : o.ModelID === String(about.modelId))).map((o) => o.Title);
+  if (own.length === 1) [api.defaultValue] = own;
+  return { payload, details: (picked) => (own.includes(picked) ? { additionalData: about } : {}) };
+}
+
 // Puts a form in slot and ties it to its submit button. `on` receives ready/loading/success events.
 const FORM_TAGS = { inquiry: 'general-inquiry-form', testDrive: 'test-drive-form', serviceBooking: 'service-booking-form' };
 async function mountForm(slot, button, { structure, sourceForm, subject, payload = {}, modal = false, type = 'inquiry', company = document.body.dataset.company, on = () => {} }) {
@@ -546,6 +560,7 @@ async function mountForm(slot, button, { structure, sourceForm, subject, payload
   slot.replaceChildren();
   slot.classList.remove('is-ready');
   const [, scoped] = await Promise.all([loadForms(), company ? fetch(`/forms/${structure}`).then((r) => r.json()).then((s) => scopeToCompany(s, company)).catch(() => null) : null]);
+  const asks = type === 'testDrive' && scoped ? await chosenVehicle(scoped, payload) : { payload };
   if (turn !== slot.turn) return;
   const form = document.createElement(FORM_TAGS[type] || FORM_TAGS.inquiry);
   form.className = `shift-form${modal ? ' modal-form' : ''}`;
@@ -554,13 +569,17 @@ async function mountForm(slot, button, { structure, sourceForm, subject, payload
   form.setAttribute('disable-scroll-to-top', 'true');
   if (scoped) form.structure = scoped;
   const website = document.body.dataset.site, asked = payload.subject || subject;
-  form.extraPayload = { website, sourceForm, sourcePage: location.pathname, ...payload };
+  form.extraPayload = { website, sourceForm, sourcePage: location.pathname, ...asks.payload };
   // The subject is all that staff see of a request in the CRM's list, so it also says which website and page.
   if (asked && type === 'inquiry') form.extraPayload.subject = `${asked} (${website}${location.pathname})`;
   form.formReadyCallback = () => { slot.classList.add('is-ready'); button.disabled = false; on('ready'); };
   form.loadingChanges = (loading) => { setBusy(button, loading); on('loading', loading); };
   form.successCallback = (response) => { on('success', response); return true; };
-  button.onclick = () => form.submit();
+  const sent = form.extraPayload;
+  button.onclick = async () => {
+    if (asks.details) form.extraPayload = { ...sent, ...asks.details((await form.getForm()).getValue('vehicle')) };
+    form.submit();
+  };
   slot.append(form);
 }
 
