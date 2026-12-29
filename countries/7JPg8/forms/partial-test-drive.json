@@ -17,7 +17,8 @@
   },
   "requiredContext": {
     "name": true,
-    "phone": true
+    "phone": true,
+    "vehicle": true
   },
   "tag": "div",
   "id": "container",
@@ -66,6 +67,29 @@
           "placeholder": "Рақами телефон",
           "require": "Рақами телефон ҳатмист.",
           "format": "Формати рақами телефон нодуруст аст"
+        }
+      }
+    },
+    {
+      "name": "vehicle",
+      "useNamedValue": true,
+      "vehicleIdQueryParam": "model",
+      "vehicleApi": "/forms/test-drive.models.{lang}.json",
+      "localization": {
+        "en": {
+          "label": "Vehicle model",
+          "placeholder": "Choose a model",
+          "require": "Model is required"
+        },
+        "ru": {
+          "label": "Модель автомобиля",
+          "placeholder": "Выберите модель",
+          "require": "Требуется модель"
+        },
+        "tg": {
+          "label": "Модели автомобил",
+          "placeholder": "Моделро интихоб кунед",
+          "require": "Модел лозим аст"
         }
       }
     }
